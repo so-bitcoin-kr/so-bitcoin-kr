@@ -53,16 +53,19 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  const kw=c.querySelector('.kw');
  if(k==0){kw.style.transform='scale(1)';kw.style.opacity=1;}
  else{const p=clamp(lt/0.38);kw.style.opacity=clamp(lt/0.1);kw.style.transform=`scale(${1.7-0.7*back(p)})`;}
- if(cfg.count){const q=eo(clamp((lt-(k==0?0:0.05))/(cfg.count.dur||0.9)));kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*q,cfg.count);}
+ if(cfg.count){const cd=cfg.count.dur||0.9;const q=eo(clamp((lt-(k==0?0:0.05))/cd));kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*q,cfg.count);if(k==0&&lt>cd)kw.style.transform=`scale(${1+0.14*(1-eo((lt-cd)/0.25))})`;}
  if(cfg.steps){let ts=-9,v=cfg.steps[0][1];for(const st of cfg.steps)if(lt>=st[0]){v=st[1];ts=st[0];}kw.textContent=v;if(ts>0){kw.style.transform=`scale(${1+0.18*(1-eo((lt-ts)/0.22))})`;}}
  if(cfg.logos){const tiles=c.querySelectorAll('.lt');let act=-1;cfg.logos.forEach((L,i)=>{const q=clamp((lt-L.t)/0.32);const e=tiles[i];e.style.opacity=q>0?1:0;e.style.transform=`scale(${0.2+0.8*back(q)}) rotate(${-14*(1-eo(q))}deg) translateY(${-40*(1-eo(q))}px)`;if(lt>=L.t)act=i;});cfg.logos.forEach((L,i)=>{const e=tiles[i];const on=i==act&&!(cfg.plus&&lt>=cfg.plus.t);e.style.borderColor=on?'#F7931A':'#333';e.style.boxShadow=on?'0 0 60px rgba(247,147,26,.7)':'none';});
   if(cfg.plus){const q=clamp((lt-cfg.plus.t)/0.3);const e=c.querySelector('.plus');e.style.opacity=q>0?1:0;e.style.transform=`scale(${back(q)})`;if(lt>=cfg.plus.t)tiles.forEach(e=>{e.style.borderColor='#F7931A';e.style.boxShadow='0 0 40px rgba(247,147,26,.45)';});}}
+ {const ws=c.querySelectorAll('.sub .w'),wt=cfg.wt;let cur=-1;ws.forEach((w,i)=>{if(lt>=wt[i])cur=i;});const done=lt>wt[wt.length-1]+0.45;
+  ws.forEach((w,i)=>{const q=clamp((lt-wt[i])/0.12);w.style.opacity=q;w.style.display='inline-block';w.style.transform=`translateY(${14*(1-eo(q))}px)`;w.style.color=(i==cur&&!done)?'#F7931A':'#fff';});
+  c.querySelector('.sub').style.opacity=lt>=wt[0]-0.05?1:0;}
  const h=c.querySelector('.h');if(h){h.style.opacity=k==0?1:clamp((lt-0.15)/0.25);h.style.transform=k==0?'none':`translateY(${30*(1-eo((lt-0.15)/0.3))}px)`;}
  const bang=c.querySelector('.bang');if(bang){const pp=lt%1.1;bang.style.transform=`scale(${1+0.07*Math.max(0,Math.sin(Math.min(1,pp/0.25)*Math.PI))}) rotate(${lt<0.6&&k==0?Math.sin(lt*40)*2*(1-lt/0.6):0}deg)`;}
  const mid=c.querySelector('.mid,.chartmid');
- let sx=0,sy=0;if(fx.includes('shake')){const a=(k==0?22:14)*Math.max(0,1-lt/0.7);sx=Math.sin(lt*73)*a;sy=Math.cos(lt*61)*a*0.6;}
+ const lf=lt-(cfg.fx_at||0);let sx=0,sy=0;if(fx.includes('shake')&&lf>=0){const a=(k==0?22:14)*Math.max(0,1-lf/0.7);sx=Math.sin(lf*73)*a;sy=Math.cos(lf*61)*a*0.6;}
  const slide=k==0?0:60*(1-eo(lt/0.28));mid.style.transform=`translate(${sx+slide}px,${sy}px)`;
- const fl=c.querySelector('.fxflash');if(fl){fl.style.opacity=fx.includes('flash')&&lt>0.06?0.45*Math.max(0,1-(lt-0.06)/0.3):0;}
+ const fl=c.querySelector('.fxflash');if(fl){fl.style.opacity=fx.includes('flash')&&lf>0.06?0.45*Math.max(0,1-(lf-0.06)/0.3):0;}
  const wp=c.querySelector('.wipe');if(wp){const q=clamp(lt/0.35);wp.style.opacity=k==0?0:(q<1?0.9:0);wp.style.left=(-260+1400*q)+'px';}
  const art=c.querySelector('.art');if(art){art.style.transform=`translate(${-20*Math.min(1,lt/D[k])}px,0) scale(${1.02+0.08*Math.min(1,lt/D[k])})`;art.style.transformOrigin='70% 30%';}
  c.querySelectorAll('.draw').forEach(x=>x.style.strokeDashoffset=3000*(1-eo(lt/0.9)));
@@ -87,6 +90,55 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  document.getElementById('bar').style.width=(t/T*1080)+'px';}
 window.render=render;
 """
+import re
+def voiced_segments(path,dur):
+    out=subprocess.run(['ffmpeg','-v','info','-i',path,'-af','silencedetect=n=-32dB:d=0.04','-f','null','-'],capture_output=True,text=True).stderr
+    st=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',out)];en=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',out)]
+    segs=[];cur=0.0
+    for a,b in zip(st,en+[dur]*(len(st)-len(en))):
+        if a>cur:segs.append((cur,a))
+        cur=b
+    if cur<dur:segs.append((cur,dur))
+    return [x for x in segs if x[1]-x[0]>0.02] or [(0,dur)]
+def tok_weight(t):
+    t=re.sub('<[^>]+>','',t);w=0.0
+    for run in re.findall(r'\d[\d,]*|[가-힣]|[A-Za-z]|%|.',t):
+        if run[0].isdigit():w+=1.3*len(run.replace(',',''))
+        elif re.match('[가-힣]',run):w+=1
+        elif re.match('[A-Za-z]',run):w+=1.4
+        elif run=='%':w+=2.5
+    return max(w,0.5)
+def silences(path):
+    out=subprocess.run(['ffmpeg','-v','info','-i',path,'-af','silencedetect=n=-32dB:d=0.04','-f','null','-'],capture_output=True,text=True).stderr
+    st=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',out)];en=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',out)]
+    return list(zip(st,en))
+def word_times(sub,wav,dur,lead=0.12):
+    """음성 무음 구간에 맞춰 단어 시작 시각을 추정(쉼표·마침표 뒤는 무음 끝에 맞춤)."""
+    lines=[l.split() for l in sub.split('<br>')];toks=[t for l in lines for t in l]
+    ws=[tok_weight(t) for t in toks];sil=silences(wav)
+    segs=voiced_segments(wav,dur)
+    def vt_between(t0):  # t0 이후 남은 발화 시간
+        return sum(max(0,b-max(a,t0)) for a,b in segs)
+    def adv(t0,v):
+        for a,b in segs:
+            if b<=t0:continue
+            a=max(a,t0)
+            if v<=b-a:return a+v
+            v-=b-a
+        return dur
+    starts=[];t=segs[0][0]
+    for i,w in enumerate(ws):
+        starts.append(t)
+        if i==len(ws)-1:break
+        rem=sum(ws[i:]);est=adv(t,w/rem*vt_between(t))
+        punct=toks[i][-1] in ',.?!'
+        for s_,e in sil:
+            if s_<est<e and e-s_>=0.1:est=e
+        cands=[e for s_,e in sil if e-s_>=(0.15 if punct else 0.16) and e>t+0.12 and est-(0.45 if punct else 0.3)<=e<=est+(0.85 if punct else 0.35)]
+        t=min(cands,key=lambda e:abs(e-est)) if cands else est
+    out=[round(lead+x-0.04,3) for x in starts]
+    html='<br>'.join(' '.join(f"<span class='w'>{t}</span>" for t in l) for l in lines)
+    return html,out
 def build(spec,workdir):
     os.chdir(workdir)
     T_DIR=os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +150,9 @@ def build(spec,workdir):
     for i,s in enumerate(sc):
         if s.get('min_dur'):D[i]=max(D[i],s['min_dur'])
     D[-1]+=1.2;S=[sum(D[:i]) for i in range(n)];T=sum(D)
+    WT=[];SUBH=[]
+    for i,s_ in enumerate(sc):
+        hh,tt=word_times(s_['sub'],f'v/f{i+1}.wav',V[i]);SUBH.append(hh);WT.append(tt)
     DISC=spec.get('disc',"정보 제공용이며 투자 권유가 아닙니다")
     h=[f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css}</style></head><body><div id='v'>"]
     for k,s in enumerate(sc):
@@ -115,8 +170,9 @@ def build(spec,workdir):
             artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>" if s.get('art') else ''
             if s.get('logos'):
                 artd+="<div class='logos'>"+''.join(f"<div class='lt {L['name']}' style='background:{L['bg']}'><img src='{L['src']}'></div>" for L in s['logos'])+(f"<div class='plus'>{s['plus']['text']}</div>" if s.get('plus') else '')+"</div>"
-        h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{s['sub']}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
-    cfg=[{k:v for k,v in s.items() if k in('fx','count','layout','chart','logos','plus','steps')} for s in sc]
+        h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{SUBH[k]}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
+    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps')} for s in sc]
+    for i in range(n):cfg[i]['wt']=WT[i]
     h.append(f"<div class='bar' id='bar'></div></div><script>const S={json.dumps(S)},D={json.dumps(D)},T={T},CFG={json.dumps(cfg,ensure_ascii=False)};{JS};render(0);</script></body></html>")
     open('reel.html','w').write(''.join(h))
     from playwright.sync_api import sync_playwright
@@ -132,6 +188,7 @@ def build(spec,workdir):
         sh=Image.new('RGB',(n*280+10,500),'#444');[sh.paste(im,(10+i*280,10)) for i,im in enumerate(ims)];sh.save('sheet.png')
         if errs:print('JS ERR',errs)
         if spec.get('preview_only'):b.close();return T
+        pg.evaluate(f'render({S[1]-0.06 if n>1 else 0})');pg.screenshot(path='cover.jpg',type='jpeg',quality=92)
         for i in range(int(T*30)):
             pg.evaluate(f'render({i/30})');pg.screenshot(path=f'fr/{i:04d}.jpg',type='jpeg',quality=90)
         b.close()
@@ -149,7 +206,7 @@ def build(spec,workdir):
     sr=48000;fxs=np.zeros(int(T*sr)+sr)
     for k,s in enumerate(sc):
         if 'shake' in (s.get('fx') or []) or s.get('layout')=='chart':
-            t0=S[k]+(2.4 if s.get('layout')=='chart' else 0.02);i0=int(t0*sr);L2=int(0.6*sr);tt=np.arange(L2)/sr
+            t0=S[k]+(2.4 if s.get('layout')=='chart' else 0.02+s.get('fx_at',0));i0=int(t0*sr);L2=int(0.6*sr);tt=np.arange(L2)/sr
             boom=np.sin(2*np.pi*(55*np.exp(-tt*3))*tt)*np.exp(-tt*6)*0.9+np.random.default_rng(k).normal(0,1,L2)*np.exp(-tt*30)*0.25
             fxs[i0:i0+L2]+=boom[:len(fxs[i0:i0+L2])]
     for k,s in enumerate(sc):
@@ -162,7 +219,6 @@ def build(spec,workdir):
      f"[1:a]aresample=48000,atrim=0:{T:.3f},afade=t=out:st={T-2:.2f}:d=2,volume=0.22[b];[0:a]aresample=48000,asplit[v1][v2];[b][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];[2:a]volume=0.55[fx];[v1][bd][fx]amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-1.5[out]",
      '-map','[out]','-ar','48000','-ac','2','mix.wav'],check=True)
     subprocess.run(['ffmpeg','-y','-v','error','-framerate','30','-i','fr/%04d.jpg','-i','mix.wav','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',spec['out']],check=True)
-    shutil.copy('fr/0000.jpg','cover.jpg')
     return T
 if __name__=='__main__':
     spec=json.load(open(sys.argv[1]));print(build(spec,os.path.dirname(os.path.abspath(sys.argv[1]))))
