@@ -18,6 +18,11 @@ CSS_ADD = """
 .chartwrap{position:absolute;left:40px;right:40px;top:740px;height:520px;z-index:2}
 .chartmid{position:absolute;top:330px;left:90px;right:90px;z-index:2}
 .chartmid .kw{font-size:230px}
+.logos{position:absolute;top:300px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:28px;z-index:3}
+.lt{width:190px;height:190px;border-radius:34px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:5px solid #333;box-sizing:border-box;opacity:0}
+.lt img{width:84%;height:84%;object-fit:contain}
+.lt.apple img{width:100%;height:100%;object-fit:cover}
+.plus{width:130px;height:130px;border-radius:50%;background:#F7931A;color:#0b0b0b;font:900 64px 'Noto Sans CJK KR';display:flex;align-items:center;justify-content:center;opacity:0}
 .plabel{font:900 44px 'Noto Sans CJK KR';fill:#fff}
 """
 def chart_svg(c):
@@ -49,6 +54,9 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  if(k==0){kw.style.transform='scale(1)';kw.style.opacity=1;}
  else{const p=clamp(lt/0.38);kw.style.opacity=clamp(lt/0.1);kw.style.transform=`scale(${1.7-0.7*back(p)})`;}
  if(cfg.count){const q=eo(clamp((lt-(k==0?0:0.05))/(cfg.count.dur||0.9)));kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*q,cfg.count);}
+ if(cfg.steps){let ts=-9,v=cfg.steps[0][1];for(const st of cfg.steps)if(lt>=st[0]){v=st[1];ts=st[0];}kw.textContent=v;if(ts>0){kw.style.transform=`scale(${1+0.18*(1-eo((lt-ts)/0.22))})`;}}
+ if(cfg.logos){const tiles=c.querySelectorAll('.lt');let act=-1;cfg.logos.forEach((L,i)=>{const q=clamp((lt-L.t)/0.32);const e=tiles[i];e.style.opacity=q>0?1:0;e.style.transform=`scale(${0.2+0.8*back(q)}) rotate(${-14*(1-eo(q))}deg) translateY(${-40*(1-eo(q))}px)`;if(lt>=L.t)act=i;});cfg.logos.forEach((L,i)=>{const e=tiles[i];const on=i==act&&!(cfg.plus&&lt>=cfg.plus.t);e.style.borderColor=on?'#F7931A':'#333';e.style.boxShadow=on?'0 0 60px rgba(247,147,26,.7)':'none';});
+  if(cfg.plus){const q=clamp((lt-cfg.plus.t)/0.3);const e=c.querySelector('.plus');e.style.opacity=q>0?1:0;e.style.transform=`scale(${back(q)})`;if(lt>=cfg.plus.t)tiles.forEach(e=>{e.style.borderColor='#F7931A';e.style.boxShadow='0 0 40px rgba(247,147,26,.45)';});}}
  const h=c.querySelector('.h');if(h){h.style.opacity=k==0?1:clamp((lt-0.15)/0.25);h.style.transform=k==0?'none':`translateY(${30*(1-eo((lt-0.15)/0.3))}px)`;}
  const bang=c.querySelector('.bang');if(bang){const pp=lt%1.1;bang.style.transform=`scale(${1+0.07*Math.max(0,Math.sin(Math.min(1,pp/0.25)*Math.PI))}) rotate(${lt<0.6&&k==0?Math.sin(lt*40)*2*(1-lt/0.6):0}deg)`;}
  const mid=c.querySelector('.mid,.chartmid');
@@ -104,9 +112,11 @@ def build(spec,workdir):
         else:
             cls='mid hero' if s.get('layout')=='hero' else 'mid'
             body=f"<div class='{cls}'>{eye}<div class='kw'>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
-            artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>"
+            artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>" if s.get('art') else ''
+            if s.get('logos'):
+                artd+="<div class='logos'>"+''.join(f"<div class='lt {L['name']}' style='background:{L['bg']}'><img src='{L['src']}'></div>" for L in s['logos'])+(f"<div class='plus'>{s['plus']['text']}</div>" if s.get('plus') else '')+"</div>"
         h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{s['sub']}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
-    cfg=[{k:v for k,v in s.items() if k in('fx','count','layout','chart')} for s in sc]
+    cfg=[{k:v for k,v in s.items() if k in('fx','count','layout','chart','logos','plus','steps')} for s in sc]
     h.append(f"<div class='bar' id='bar'></div></div><script>const S={json.dumps(S)},D={json.dumps(D)},T={T},CFG={json.dumps(cfg,ensure_ascii=False)};{JS};render(0);</script></body></html>")
     open('reel.html','w').write(''.join(h))
     from playwright.sync_api import sync_playwright
@@ -142,6 +152,11 @@ def build(spec,workdir):
             t0=S[k]+(2.4 if s.get('layout')=='chart' else 0.02);i0=int(t0*sr);L2=int(0.6*sr);tt=np.arange(L2)/sr
             boom=np.sin(2*np.pi*(55*np.exp(-tt*3))*tt)*np.exp(-tt*6)*0.9+np.random.default_rng(k).normal(0,1,L2)*np.exp(-tt*30)*0.25
             fxs[i0:i0+L2]+=boom[:len(fxs[i0:i0+L2])]
+    for k,s in enumerate(sc):
+        for tp in [L['t'] for L in s.get('logos',[])]+([s['plus']['t']] if s.get('plus') else []):
+            i0=int((S[k]+tp)*sr);L2=int(0.18*sr);tt=np.arange(L2)/sr
+            pop=np.sin(2*np.pi*(900*np.exp(-tt*25)+180)*tt)*np.exp(-tt*28)*0.5
+            fxs[i0:i0+L2]+=pop[:len(fxs[i0:i0+L2])]
     wavfile.write('fx.wav',sr,(np.clip(fxs[:int(T*sr)],-1,1)*20000).astype(np.int16))
     subprocess.run(['ffmpeg','-y','-v','error','-i','voice.wav','-i','bgm.wav','-i','fx.wav','-filter_complex',
      f"[1:a]aresample=48000,atrim=0:{T:.3f},afade=t=out:st={T-2:.2f}:d=2,volume=0.22[b];[0:a]aresample=48000,asplit[v1][v2];[b][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];[2:a]volume=0.55[fx];[v1][bd][fx]amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-1.5[out]",
