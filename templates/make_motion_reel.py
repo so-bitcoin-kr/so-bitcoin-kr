@@ -1,0 +1,153 @@
+"""모션 강화 음성 해설 릴스 생성기 (2026-12-04 Wonki 님 요청: 포인트마다 움직임, 숫자 카운트, 그래프 하락 모션).
+사용: python3 make_motion_reel.py spec.json   (작업 폴더에 v/f1~fN.wav)
+장면 키: eye, eye_big, kw, h, note, sub, art(make_voice_reel의 그림 이름), fx(["shake","flash"]),
+        count({"from":59000,"to":50730,"pre":"$","suf":"","dur":0.9,"dec":0}),
+        layout:"chart" + chart({"points":[[x,price],...],"labels":[[x,"글자"],...],"peak":126000,"low":50730})
+        layout:"hero" (첫 장면 강조형: kw 300px + 빨간 '폭락' 박스 h, h2 보조 문구)
+"""
+import json,subprocess,sys,os,shutil
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from make_voice_reel import art, O, R
+CSS_ADD = """
+.kw{will-change:transform}
+.fxflash{position:absolute;inset:0;background:#e0483e;opacity:0;z-index:5;pointer-events:none}
+.wipe{position:absolute;top:0;bottom:0;width:240px;background:linear-gradient(90deg,transparent,rgba(247,147,26,.55),transparent);z-index:6;opacity:0}
+.hero .kw{font-size:300px;letter-spacing:-12px}
+.bang{display:inline-block;background:#e0483e;color:#fff;padding:4px 26px 10px;border-radius:16px;transform-origin:left center}
+.h2{font-size:72px;font-weight:900;color:#F7931A;margin-top:26px;letter-spacing:-2px}
+.chartwrap{position:absolute;left:40px;right:40px;top:740px;height:520px;z-index:2}
+.chartmid{position:absolute;top:330px;left:90px;right:90px;z-index:2}
+.chartmid .kw{font-size:230px}
+.plabel{font:900 44px 'Noto Sans CJK KR';fill:#fff}
+"""
+def chart_svg(c):
+    W,H=1000,540; pad_l,pad_r,pad_t,pad_b=20,50,60,70
+    pmax=c['peak']*1.04; pmin=c['low']*0.85
+    X=lambda x:pad_l+x*(W-pad_l-pad_r); Y=lambda p:pad_t+(pmax-p)/(pmax-pmin)*(H-pad_t-pad_b)
+    pts=' '.join(f"{X(x):.1f},{Y(p):.1f}" for x,p in c['points'])
+    grid=''.join(f"<line x1='{pad_l}' x2='{W-pad_r}' y1='{Y(v):.1f}' y2='{Y(v):.1f}' stroke='#262626' stroke-width='2'/><text x='{W-pad_r}' y='{Y(v)-8:.1f}' font-size='26' fill='#666' text-anchor='end'>${v//1000}K</text>" for v in c.get('grid',[]))
+    lab=''.join(f"<text x='{X(x):.1f}' y='{H-20}' font-size='28' fill='#888' text-anchor='{a}' font-weight='700'>{t}</text>" for x,t,a in c['labels'])
+    peak=c['points'][0]
+    return f"""<svg viewBox='0 0 {W} {H}' width='100%' height='100%'>
+<defs><linearGradient id='rf' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#e0483e' stop-opacity='.45'/><stop offset='1' stop-color='#e0483e' stop-opacity='0'/></linearGradient>
+<clipPath id='cp'><rect id='cprect' x='0' y='0' width='0' height='{H}'/></clipPath></defs>
+{grid}
+<polygon points='{X(c['points'][0][0]):.1f},{H-pad_b} {pts} {X(c['points'][-1][0]):.1f},{H-pad_b}' fill='url(#rf)' clip-path='url(#cp)'/>
+<polyline id='cline' points='{pts}' fill='none' stroke='#e0483e' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>고점 ${peak[1]:,}</text>
+<g id='cdot'><circle r='18' fill='#e0483e'/><circle id='cring' r='18' fill='none' stroke='#e0483e' stroke-width='5'/><text id='cprice' y='-34' class='plabel' text-anchor='middle'></text></g>
+{lab}</svg>"""
+JS = r"""
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function fmt(v,c){let s=c.dec?v.toFixed(c.dec):Math.round(v).toString();if(c.sep!==false&&!c.dec)s=Math.round(v).toLocaleString('en-US');return (c.pre||'')+s+(c.suf||'');}
+let LEN=null;
+function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+ document.querySelectorAll('.sc').forEach((e,i)=>e.style.opacity=i==k?1:0);
+ const lt=t-S[k],c=document.getElementById('c'+k),cfg=CFG[k],fx=cfg.fx||[];
+ const kw=c.querySelector('.kw');
+ if(k==0){kw.style.transform='scale(1)';kw.style.opacity=1;}
+ else{const p=clamp(lt/0.38);kw.style.opacity=clamp(lt/0.1);kw.style.transform=`scale(${1.7-0.7*back(p)})`;}
+ if(cfg.count){const q=eo(clamp((lt-(k==0?0:0.05))/(cfg.count.dur||0.9)));kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*q,cfg.count);}
+ const h=c.querySelector('.h');if(h){h.style.opacity=k==0?1:clamp((lt-0.15)/0.25);h.style.transform=k==0?'none':`translateY(${30*(1-eo((lt-0.15)/0.3))}px)`;}
+ const bang=c.querySelector('.bang');if(bang){const pp=lt%1.1;bang.style.transform=`scale(${1+0.07*Math.max(0,Math.sin(Math.min(1,pp/0.25)*Math.PI))}) rotate(${lt<0.6&&k==0?Math.sin(lt*40)*2*(1-lt/0.6):0}deg)`;}
+ const mid=c.querySelector('.mid,.chartmid');
+ let sx=0,sy=0;if(fx.includes('shake')){const a=(k==0?22:14)*Math.max(0,1-lt/0.7);sx=Math.sin(lt*73)*a;sy=Math.cos(lt*61)*a*0.6;}
+ const slide=k==0?0:60*(1-eo(lt/0.28));mid.style.transform=`translate(${sx+slide}px,${sy}px)`;
+ const fl=c.querySelector('.fxflash');if(fl){fl.style.opacity=fx.includes('flash')&&lt>0.06?0.45*Math.max(0,1-(lt-0.06)/0.3):0;}
+ const wp=c.querySelector('.wipe');if(wp){const q=clamp(lt/0.35);wp.style.opacity=k==0?0:(q<1?0.9:0);wp.style.left=(-260+1400*q)+'px';}
+ const art=c.querySelector('.art');if(art){art.style.transform=`translate(${-20*Math.min(1,lt/D[k])}px,0) scale(${1.02+0.08*Math.min(1,lt/D[k])})`;art.style.transformOrigin='70% 30%';}
+ c.querySelectorAll('.draw').forEach(x=>x.style.strokeDashoffset=3000*(1-eo(lt/0.9)));
+ c.querySelectorAll('.fall').forEach(g=>{const d=+g.dataset.d,q=Math.max(0,Math.min(1,(lt-0.3-d)/0.6));g.setAttribute('transform',`translate(0,${q*q*500})`);g.style.opacity=1-q*0.8;});
+ c.querySelectorAll('.fall2').forEach(g=>{const d=+g.dataset.d,q=clamp((lt-0.1-d)/0.22);g.style.opacity=q;g.style.transformBox='fill-box';g.style.transformOrigin='center';g.style.transform=`scale(${back(q)})`;});
+ const tl=c.querySelector('.tilt');if(tl)tl.setAttribute('transform',`rotate(${-10*eo(lt/0.8)} 790 750)`);
+ const cr=c.querySelector('.crack');if(cr){cr.style.opacity=clamp(lt/0.2);cr.setAttribute('transform',`translate(${Math.sin(lt*50)*6*Math.max(0,1-lt/0.6)},0)`);}
+ c.querySelectorAll('.dom').forEach(d=>{const i=+d.dataset.i,q=clamp((lt-0.2-i*0.14)/0.25);d.setAttribute('transform',`rotate(${75*eo(q)} ${605+i*90} 700)`);});
+ const sp=c.querySelector('.spin');if(sp)sp.setAttribute('transform',`rotate(${lt*60} 800 540)`);
+ const sand=c.querySelector('.sand');if(sand){sand.style.transformBox='fill-box';sand.style.transformOrigin='center top';sand.style.transform=`scaleY(${1-0.7*clamp(lt/D[k])})`;}
+ const hg=c.querySelector('.hgl');if(hg)hg.setAttribute('transform',`rotate(${lt<0.5?180*(1-eo(lt/0.5)):0} 800 540)`);
+ const lk=c.querySelector('.lockg');if(lk)lk.setAttribute('transform',`rotate(${Math.sin(lt*18)*6*Math.max(0,1-lt/1.2)} 800 640)`);
+ const pu=c.querySelector('.pulse');if(pu)pu.setAttribute('r',170+14*Math.sin(lt*5));
+ if(cfg.layout=='chart'){const line=c.querySelector('#cline');if(LEN===null)LEN=line.getTotalLength();
+   const q=clamp((lt-0.2)/2.2),qe=q*q*(3-2*q);line.style.strokeDasharray=LEN;line.style.strokeDashoffset=LEN*(1-qe);
+   const pt=line.getPointAtLength(LEN*qe);const dot=c.querySelector('#cdot');dot.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+   c.querySelector('#cprect').setAttribute('width',pt.x);
+   const ch=cfg.chart;const cp=c.querySelector('#cprice');cp.style.opacity=clamp((q-0.06)/0.06);cp.setAttribute('text-anchor',pt.x>780?'end':'middle');cp.setAttribute('x',pt.x>780?-24:0);cp.textContent='$'+Math.round(ch.peak+(ch.low-ch.peak)*qe).toLocaleString('en-US');
+   const ring=c.querySelector('#cring');const rq=q>=1?((lt-2.4)%0.9)/0.9:0;ring.setAttribute('r',18+40*rq);ring.style.opacity=q>=1?1-rq:0;
+   if(q>=1&&lt<2.9){const a=10*(1-(lt-2.4)/0.5);mid.style.transform=`translate(${Math.sin(lt*70)*a}px,0)`;}
+ }
+ document.getElementById('bar').style.width=(t/T*1080)+'px';}
+window.render=render;
+"""
+def build(spec,workdir):
+    os.chdir(workdir)
+    T_DIR=os.path.dirname(os.path.abspath(__file__))
+    src=open(os.path.join(T_DIR,'reel_hook_halfdrop.html')).read()
+    css=src[src.index('<style>')+7:src.index('</style>')]+".draw{stroke-dasharray:3000;stroke-dashoffset:3000}"+CSS_ADD
+    sc=spec['scenes'];n=len(sc)
+    V=[float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'v/f{i}.wav']).strip()) for i in range(1,n+1)]
+    D=[0.12+v+0.25 for v in V]
+    for i,s in enumerate(sc):
+        if s.get('min_dur'):D[i]=max(D[i],s['min_dur'])
+    D[-1]+=1.2;S=[sum(D[:i]) for i in range(n)];T=sum(D)
+    DISC=spec.get('disc',"정보 제공용이며 투자 권유가 아닙니다")
+    h=[f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css}</style></head><body><div id='v'>"]
+    for k,s in enumerate(sc):
+        eye=f"<div class='eye' style='font-size:92px;color:#fff;font-weight:900;letter-spacing:-3px;margin-bottom:10px'>{s['eye']}</div>" if s.get('eye_big') else f"<div class='eye'>{s['eye']}</div>"
+        tag='' if k==0 else f"<div class='tag'>{k+1} / {n}</div>"
+        note=f"<div class=note>{s['note']}</div>" if s.get('note') else ''
+        h2=f"<div class='h2'>{s['h2']}</div>" if s.get('h2') else ''
+        kwtxt=s['kw']
+        if s.get('layout')=='chart':
+            body=f"<div class='chartmid'>{eye}<div class='kw'>{kwtxt}</div>{note}</div><div class='chartwrap'>{chart_svg(s['chart'])}</div>"
+            artd=''
+        else:
+            cls='mid hero' if s.get('layout')=='hero' else 'mid'
+            body=f"<div class='{cls}'>{eye}<div class='kw'>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
+            artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>"
+        h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{s['sub']}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
+    cfg=[{k:v for k,v in s.items() if k in('fx','count','layout','chart')} for s in sc]
+    h.append(f"<div class='bar' id='bar'></div></div><script>const S={json.dumps(S)},D={json.dumps(D)},T={T},CFG={json.dumps(cfg,ensure_ascii=False)};{JS};render(0);</script></body></html>")
+    open('reel.html','w').write(''.join(h))
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    shutil.rmtree('fr',ignore_errors=True);os.makedirs('fr')
+    with sync_playwright() as p:
+        b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1920})
+        errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        pg.goto('file://'+os.path.abspath('reel.html'));pg.wait_for_timeout(800)
+        ims=[]
+        for k in range(n):
+            pg.evaluate(f'render({0 if k==0 else S[k]+ (2.6 if sc[k].get("layout")=="chart" else 1.3)})');pg.screenshot(path=f'chk{k}.png');ims.append(Image.open(f'chk{k}.png').resize((270,480)))
+        sh=Image.new('RGB',(n*280+10,500),'#444');[sh.paste(im,(10+i*280,10)) for i,im in enumerate(ims)];sh.save('sheet.png')
+        if errs:print('JS ERR',errs)
+        if spec.get('preview_only'):b.close();return T
+        for i in range(int(T*30)):
+            pg.evaluate(f'render({i/30})');pg.screenshot(path=f'fr/{i:04d}.jpg',type='jpeg',quality=90)
+        b.close()
+    import bgm_library as L
+    fn=[f for nm,f in L.LIBRARY if nm==spec['bgm']][0];L.to_wav('bgm.wav',fn())
+    inputs=[];filt=[]
+    for i,s in enumerate(S):
+        inputs+=['-i',f'v/f{i+1}.wav'];d=int((s+0.12)*1000);filt.append(f'[{i}:a]aresample=48000,adelay={d}|{d}[a{i}]')
+    hits=spec.get('hits',[])
+    filt.append(''.join(f'[a{i}]' for i in range(n))+f"amix=inputs={n}:normalize=0,apad,atrim=0:{T:.3f}[voice]")
+    subprocess.run(['ffmpeg','-y','-v','error',*inputs,'-filter_complex',';'.join(filt),'-map','[voice]','-ac','1','voice.wav'],check=True)
+    # 효과음(쿵): 장면 시작 강조 지점
+    import numpy as np
+    from scipy.io import wavfile
+    sr=48000;fxs=np.zeros(int(T*sr)+sr)
+    for k,s in enumerate(sc):
+        if 'shake' in (s.get('fx') or []) or s.get('layout')=='chart':
+            t0=S[k]+(2.4 if s.get('layout')=='chart' else 0.02);i0=int(t0*sr);L2=int(0.6*sr);tt=np.arange(L2)/sr
+            boom=np.sin(2*np.pi*(55*np.exp(-tt*3))*tt)*np.exp(-tt*6)*0.9+np.random.default_rng(k).normal(0,1,L2)*np.exp(-tt*30)*0.25
+            fxs[i0:i0+L2]+=boom[:len(fxs[i0:i0+L2])]
+    wavfile.write('fx.wav',sr,(np.clip(fxs[:int(T*sr)],-1,1)*20000).astype(np.int16))
+    subprocess.run(['ffmpeg','-y','-v','error','-i','voice.wav','-i','bgm.wav','-i','fx.wav','-filter_complex',
+     f"[1:a]aresample=48000,atrim=0:{T:.3f},afade=t=out:st={T-2:.2f}:d=2,volume=0.22[b];[0:a]aresample=48000,asplit[v1][v2];[b][v2]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];[2:a]volume=0.55[fx];[v1][bd][fx]amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-1.5[out]",
+     '-map','[out]','-ar','48000','-ac','2','mix.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-v','error','-framerate','30','-i','fr/%04d.jpg','-i','mix.wav','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',spec['out']],check=True)
+    shutil.copy('fr/0000.jpg','cover.jpg')
+    return T
+if __name__=='__main__':
+    spec=json.load(open(sys.argv[1]));print(build(spec,os.path.dirname(os.path.abspath(sys.argv[1]))))
