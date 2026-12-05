@@ -115,6 +115,7 @@ LIBRARY = [
     ('calm_03_f장조_78', lambda: calm(53, 'd', 78, pattern=(0, 2, 3, 2, 1, 2, 3, 2), bright=2200)),
     ('calm_04_e단조_68', lambda: calm(52, 'c', 68, pattern=(3, 2, 1, 0, 1, 2, 1, 2))),
     ('calm_05_c단조_70', lambda: calm(48, 'a', 70, pattern=(0, 3, 1, 2, 0, 3, 2, 1), bright=1400)),
+    ('calm_06_g단조_74', lambda: calm(55, 'c', 74, pattern=(0, 2, 1, 3, 0, 1, 3, 2), bright=1600)),
     ('epic_01_c단조_96', lambda: epic(48, 'c', 96)),
     ('epic_02_d단조_88', lambda: epic(50, 'b', 88, ostinato=(0, 2, 0, 3, 0, 2, 1, 2))),
     ('epic_03_g단조_104', lambda: epic(55, 'a', 104, ostinato=(0, 1, 2, 1, 0, 1, 2, 3))),

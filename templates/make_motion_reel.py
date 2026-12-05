@@ -23,6 +23,7 @@ CSS_ADD = """
 .lt img{width:84%;height:84%;object-fit:contain}
 .lt.apple img{width:100%;height:100%;object-fit:cover}
 .plus{width:130px;height:130px;border-radius:50%;background:#F7931A;color:#0b0b0b;font:900 64px 'Noto Sans CJK KR';display:flex;align-items:center;justify-content:center;opacity:0}
+.gauge{position:absolute;top:280px;right:60px;width:460px;height:290px;z-index:3}
 .plabel{font:900 44px 'Noto Sans CJK KR';fill:#fff}
 """
 def chart_svg(c):
@@ -42,6 +43,16 @@ def chart_svg(c):
 <circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>고점 ${peak[1]:,}</text>
 <g id='cdot'><circle r='18' fill='#e0483e'/><circle id='cring' r='18' fill='none' stroke='#e0483e' stroke-width='5'/><text id='cprice' y='-34' class='plabel' text-anchor='middle'></text></g>
 {lab}</svg>"""
+import math
+def gauge_svg():
+    cx,cy,r=230,240,190;segs=[(0,25,'#e0483e'),(25,45,'#F7931A'),(45,55,'#666'),(55,75,'#7cb342'),(75,100,'#2e7d32')]
+    P=lambda v,rr:(cx+rr*math.cos(math.pi*(1-v/100)),cy-rr*math.sin(math.pi*(1-v/100)))
+    arcs=''
+    for a,b,c in segs:
+        x1,y1=P(a+0.6,r);x2,y2=P(b-0.6,r);arcs+=f"<path d='M{x1:.1f},{y1:.1f} A{r},{r} 0 0 1 {x2:.1f},{y2:.1f}' stroke='{c}' stroke-width='34' fill='none'/>"
+    return f"""<svg viewBox='0 0 460 290' width='100%' height='100%'>{arcs}
+<text x='40' y='285' font-size='26' fill='#e0483e' font-weight='800'>극단적 공포</text><text x='420' y='285' font-size='26' fill='#7cb342' font-weight='800' text-anchor='end'>극단적 탐욕</text>
+<g class='needle'><polygon points='224,240 236,240 230,70' fill='#fff'/></g><circle cx='230' cy='240' r='18' fill='#fff'/></svg>"""
 JS = r"""
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const eo=x=>1-Math.pow(1-clamp(x),3);
 const back=x=>{x=clamp(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -60,6 +71,7 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  {const ws=c.querySelectorAll('.sub .w'),wt=cfg.wt;let cur=-1;ws.forEach((w,i)=>{if(lt>=wt[i])cur=i;});const done=lt>wt[wt.length-1]+0.45;
   ws.forEach((w,i)=>{const q=clamp((lt-wt[i])/0.12);w.style.opacity=q;w.style.display='inline-block';w.style.transform=`translateY(${14*(1-eo(q))}px)`;w.style.color=(i==cur&&!done)?'#F7931A':'#fff';});
   c.querySelector('.sub').style.opacity=lt>=wt[0]-0.05?1:0;}
+ if(cfg.gauge){const g=cfg.gauge,q=clamp((lt-0.05)/g.dur);let v=g.from+(g.to-g.from)*eo(q);if(q>=1){const z=lt-0.05-g.dur;v=g.to+Math.sin(z*22)*2.2*Math.max(0,1-z/0.9);}c.querySelector('.needle').setAttribute('transform',`rotate(${-90+v*1.8} 230 240)`);}
  const h=c.querySelector('.h');if(h){h.style.opacity=k==0?1:clamp((lt-0.15)/0.25);h.style.transform=k==0?'none':`translateY(${30*(1-eo((lt-0.15)/0.3))}px)`;}
  const bang=c.querySelector('.bang');if(bang){const pp=lt%1.1;bang.style.transform=`scale(${1+0.07*Math.max(0,Math.sin(Math.min(1,pp/0.25)*Math.PI))}) rotate(${lt<0.6&&k==0?Math.sin(lt*40)*2*(1-lt/0.6):0}deg)`;}
  const mid=c.querySelector('.mid,.chartmid');
@@ -82,7 +94,7 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  if(cfg.layout=='chart'){const line=c.querySelector('#cline');if(LEN===null)LEN=line.getTotalLength();
    const q=clamp((lt-0.2)/2.2),qe=q*q*(3-2*q);line.style.strokeDasharray=LEN;line.style.strokeDashoffset=LEN*(1-qe);
    const pt=line.getPointAtLength(LEN*qe);const dot=c.querySelector('#cdot');dot.setAttribute('transform',`translate(${pt.x},${pt.y})`);
-   c.querySelector('#cprect').setAttribute('width',pt.x);
+   c.querySelector('#cprect').setAttribute('width',pt.x);if(cfg.count)kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*qe,cfg.count);
    const ch=cfg.chart;const cp=c.querySelector('#cprice');cp.style.opacity=clamp((q-0.06)/0.06);cp.setAttribute('text-anchor',pt.x>780?'end':'middle');cp.setAttribute('x',pt.x>780?-24:0);cp.textContent='$'+Math.round(ch.peak+(ch.low-ch.peak)*qe).toLocaleString('en-US');
    const ring=c.querySelector('#cring');const rq=q>=1?((lt-2.4)%0.9)/0.9:0;ring.setAttribute('r',18+40*rq);ring.style.opacity=q>=1?1-rq:0;
    if(q>=1&&lt<2.9){const a=10*(1-(lt-2.4)/0.5);mid.style.transform=`translate(${Math.sin(lt*70)*a}px,0)`;}
@@ -161,17 +173,19 @@ def build(spec,workdir):
         note=f"<div class=note>{s['note']}</div>" if s.get('note') else ''
         h2=f"<div class='h2'>{s['h2']}</div>" if s.get('h2') else ''
         kwtxt=s['kw']
+        kwst=f" style='font-size:{s['kw_size']}px'" if s.get('kw_size') else ''
         if s.get('layout')=='chart':
-            body=f"<div class='chartmid'>{eye}<div class='kw'>{kwtxt}</div>{note}</div><div class='chartwrap'>{chart_svg(s['chart'])}</div>"
+            body=f"<div class='chartmid'>{eye}<div class='kw'{kwst}>{kwtxt}</div>{note}</div><div class='chartwrap'>{chart_svg(s['chart'])}</div>"
             artd=''
         else:
             cls='mid hero' if s.get('layout')=='hero' else 'mid'
-            body=f"<div class='{cls}'>{eye}<div class='kw'>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
+            body=f"<div class='{cls}'>{eye}<div class='kw'{kwst}>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
             artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>" if s.get('art') else ''
+            if s.get('gauge'):artd+=f"<div class='gauge'>{gauge_svg()}</div>"
             if s.get('logos'):
                 artd+="<div class='logos'>"+''.join(f"<div class='lt {L['name']}' style='background:{L['bg']}'><img src='{L['src']}'></div>" for L in s['logos'])+(f"<div class='plus'>{s['plus']['text']}</div>" if s.get('plus') else '')+"</div>"
         h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{SUBH[k]}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
-    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps')} for s in sc]
+    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps','gauge')} for s in sc]
     for i in range(n):cfg[i]['wt']=WT[i]
     h.append(f"<div class='bar' id='bar'></div></div><script>const S={json.dumps(S)},D={json.dumps(D)},T={T},CFG={json.dumps(cfg,ensure_ascii=False)};{JS};render(0);</script></body></html>")
     open('reel.html','w').write(''.join(h))
