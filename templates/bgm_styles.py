@@ -1,4 +1,4 @@
-"""그래서비트 배경음악 확장 생성기 — 장르를 넓혀 곡 목록을 늘립니다 (직접 만든 곡, 저작권 문제 없음).
+"""그래서비트 배경음악 확장 생성기 (2026-12-07 Wonki 님 요청으로 전 곡 템포 약 +15%) — 장르를 넓혀 곡 목록을 늘립니다 (직접 만든 곡, 저작권 문제 없음).
 장르: lofi(로파이 힙합) · trap(트랩) · synth(신스웨이브) · house(하우스) · tension(긴장감 시네마틱) · ballad(피아노)
 사용: python3 bgm_styles.py --out /home/claude/bgmlib  → 곡 전부 생성 + 미리듣기 묶음
 곡 사용 기록은 assets/bgm/usage.json (한 번 쓴 곡은 다시 쓰지 않음).
@@ -148,12 +148,12 @@ STYLES={'lofi':lofi,'trap':trap,'synth':synth,'house':house,'tension':tension,'b
 NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
 def nm(style,key,bpm,i):return f'{style}_{i:02d}_{NOTE[key%12]}_{bpm}'
 # (장르, 키(MIDI), BPM, 진행, 시드) — 장르별 4곡씩 24곡
-SPEC=[('lofi',57,78,'lofi1',1),('lofi',60,84,'lofi2',2),('lofi',53,72,'lofi3',3),('lofi',62,88,'lofi1',4),
- ('trap',49,140,'dark1',5),('trap',52,150,'dark2',6),('trap',55,136,'dark3',7),('trap',47,145,'dark1',8),
- ('synth',57,110,'dark2',9),('synth',52,118,'epicm',10),('synth',60,104,'bright',11),('synth',55,124,'dark3',12),
- ('house',57,122,'lofi2',13),('house',50,124,'dark1',14),('house',60,120,'bright',15),('house',53,126,'lofi3',16),
- ('tension',45,96,'dark1',17),('tension',48,100,'dark3',18),('tension',43,92,'epicm',19),('tension',50,104,'dark2',20),
- ('ballad',60,70,'bright',21),('ballad',57,66,'dark2',22),('ballad',64,74,'lofi3',23),('ballad',55,68,'dark3',24)]
+SPEC=[('lofi',57,90,'lofi1',1),('lofi',60,96,'lofi2',2),('lofi',53,84,'lofi3',3),('lofi',62,100,'lofi1',4),
+ ('trap',49,155,'dark1',5),('trap',52,165,'dark2',6),('trap',55,150,'dark3',7),('trap',47,160,'dark1',8),
+ ('synth',57,126,'dark2',9),('synth',52,135,'epicm',10),('synth',60,120,'bright',11),('synth',55,140,'dark3',12),
+ ('house',57,128,'lofi2',13),('house',50,130,'dark1',14),('house',60,126,'bright',15),('house',53,132,'lofi3',16),
+ ('tension',45,112,'dark1',17),('tension',48,116,'dark3',18),('tension',43,106,'epicm',19),('tension',50,120,'dark2',20),
+ ('ballad',60,82,'bright',21),('ballad',57,76,'dark2',22),('ballad',64,86,'lofi3',23),('ballad',55,78,'dark3',24)]
 LIBRARY=[(nm(s,k,bp,i+1),(lambda s=s,k=k,bp=bp,p=p,sd=sd:STYLES[s](k,bp,p,sd))) for i,(s,k,bp,p,sd) in enumerate(SPEC)]
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--out',default='/home/claude/bgmlib');a=ap.parse_args()
