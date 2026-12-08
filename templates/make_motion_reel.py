@@ -24,24 +24,26 @@ CSS_ADD = """
 .lt.apple img{width:100%;height:100%;object-fit:cover}
 .plus{width:130px;height:130px;border-radius:50%;background:#F7931A;color:#0b0b0b;font:900 64px 'Noto Sans CJK KR';display:flex;align-items:center;justify-content:center;opacity:0}
 .gauge{position:absolute;top:280px;right:60px;width:460px;height:290px;z-index:3}
+.chips{position:absolute;top:290px;left:60px;right:60px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 14px;z-index:3}
+.chip{font:900 40px 'Noto Sans CJK KR';color:#0b0b0b;background:#F7931A;border-radius:40px;padding:8px 28px;opacity:0}
 .plabel{font:900 44px 'Noto Sans CJK KR';fill:#fff}
 """
 def chart_svg(c):
     W,H=1000,540; pad_l,pad_r,pad_t,pad_b=20,50,60,70
-    pmax=c['peak']*1.04; pmin=c['low']*0.85
+    vals=[q for _,q in c['points']]; pmax=max(vals)*1.04; pmin=min(vals)*0.85; col=c.get('color','#e0483e')
     X=lambda x:pad_l+x*(W-pad_l-pad_r); Y=lambda p:pad_t+(pmax-p)/(pmax-pmin)*(H-pad_t-pad_b)
     pts=' '.join(f"{X(x):.1f},{Y(p):.1f}" for x,p in c['points'])
     grid=''.join(f"<line x1='{pad_l}' x2='{W-pad_r}' y1='{Y(v):.1f}' y2='{Y(v):.1f}' stroke='#262626' stroke-width='2'/><text x='{W-pad_r}' y='{Y(v)-8:.1f}' font-size='26' fill='#666' text-anchor='end'>${v//1000}K</text>" for v in c.get('grid',[]))
     lab=''.join(f"<text x='{X(x):.1f}' y='{H-20}' font-size='28' fill='#888' text-anchor='{a}' font-weight='700'>{t}</text>" for x,t,a in c['labels'])
     peak=c['points'][0]
     return f"""<svg viewBox='0 0 {W} {H}' width='100%' height='100%'>
-<defs><linearGradient id='rf' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#e0483e' stop-opacity='.45'/><stop offset='1' stop-color='#e0483e' stop-opacity='0'/></linearGradient>
+<defs><linearGradient id='rf' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='{col}' stop-opacity='.45'/><stop offset='1' stop-color='{col}' stop-opacity='0'/></linearGradient>
 <clipPath id='cp'><rect id='cprect' x='0' y='0' width='0' height='{H}'/></clipPath></defs>
 {grid}
 <polygon points='{X(c['points'][0][0]):.1f},{H-pad_b} {pts} {X(c['points'][-1][0]):.1f},{H-pad_b}' fill='url(#rf)' clip-path='url(#cp)'/>
-<polyline id='cline' points='{pts}' fill='none' stroke='#e0483e' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/>
-<circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>고점 ${peak[1]:,}</text>
-<g id='cdot'><circle r='18' fill='#e0483e'/><circle id='cring' r='18' fill='none' stroke='#e0483e' stroke-width='5'/><text id='cprice' y='-34' class='plabel' text-anchor='middle'></text></g>
+<polyline id='cline' points='{pts}' fill='none' stroke='{col}' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/>
+<circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>{c.get('start_label','고점')} ${peak[1]:,}</text>
+<g id='cdot'><circle r='18' fill='{col}'/><circle id='cring' r='18' fill='none' stroke='{col}' stroke-width='5'/><text id='cprice' y='-34' class='plabel' text-anchor='middle'></text></g>
 {lab}</svg>"""
 import math
 def gauge_svg():
@@ -71,6 +73,7 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  {const ws=c.querySelectorAll('.sub .w'),wt=cfg.wt;let cur=-1;ws.forEach((w,i)=>{if(lt>=wt[i])cur=i;});const done=lt>wt[wt.length-1]+0.45;
   ws.forEach((w,i)=>{const q=clamp((lt-wt[i])/0.12);w.style.opacity=q;w.style.display='inline-block';w.style.transform=`translateY(${14*(1-eo(q))}px)`;w.style.color=(i==cur&&!done)?'#F7931A':'#fff';});
   c.querySelector('.sub').style.opacity=lt>=wt[0]-0.05?1:0;}
+ if(cfg.chips){c.querySelectorAll('.chip').forEach((e,i)=>{const q=clamp((lt-cfg.chips[i].t)/0.25);e.style.opacity=q;e.style.transform=`scale(${0.3+0.7*back(q)})`;e.style.display='inline-block';});}
  if(cfg.gauge){const g=cfg.gauge,q=clamp((lt-0.05)/g.dur);let v=g.from+(g.to-g.from)*eo(q);if(q>=1){const z=lt-0.05-g.dur;v=g.to+Math.sin(z*22)*2.2*Math.max(0,1-z/0.9);}c.querySelector('.needle').setAttribute('transform',`rotate(${-90+v*1.8} 230 240)`);}
  const h=c.querySelector('.h');if(h){h.style.opacity=k==0?1:clamp((lt-0.15)/0.25);h.style.transform=k==0?'none':`translateY(${30*(1-eo((lt-0.15)/0.3))}px)`;}
  const bang=c.querySelector('.bang');if(bang){const pp=lt%1.1;bang.style.transform=`scale(${1+0.07*Math.max(0,Math.sin(Math.min(1,pp/0.25)*Math.PI))}) rotate(${lt<0.6&&k==0?Math.sin(lt*40)*2*(1-lt/0.6):0}deg)`;}
@@ -181,11 +184,12 @@ def build(spec,workdir):
             cls='mid hero' if s.get('layout')=='hero' else 'mid'
             body=f"<div class='{cls}'>{eye}<div class='kw'{kwst}>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
             artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>" if s.get('art') else ''
+            if s.get('chips'):artd+="<div class='chips'>"+''.join(f"<span class='chip'>{c_['text']}</span>" for c_ in s['chips'])+"</div>"
             if s.get('gauge'):artd+=f"<div class='gauge'>{gauge_svg()}</div>"
             if s.get('logos'):
                 artd+="<div class='logos'>"+''.join(f"<div class='lt {L['name']}' style='background:{L['bg']}'><img src='{L['src']}'></div>" for L in s['logos'])+(f"<div class='plus'>{s['plus']['text']}</div>" if s.get('plus') else '')+"</div>"
         h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{SUBH[k]}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
-    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps','gauge')} for s in sc]
+    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps','gauge','chips')} for s in sc]
     for i in range(n):cfg[i]['wt']=WT[i]
     h.append(f"<div class='bar' id='bar'></div></div><script>const S={json.dumps(S)},D={json.dumps(D)},T={T},CFG={json.dumps(cfg,ensure_ascii=False)};{JS};render(0);</script></body></html>")
     open('reel.html','w').write(''.join(h))
@@ -207,7 +211,10 @@ def build(spec,workdir):
             pg.evaluate(f'render({i/30})');pg.screenshot(path=f'fr/{i:04d}.jpg',type='jpeg',quality=90)
         b.close()
     import bgm_library as L
-    fn=[f for nm,f in L.LIBRARY if nm==spec['bgm']][0];L.to_wav('bgm.wav',fn())
+    if spec.get('bgm'):
+        fn=[f for nm,f in L.LIBRARY if nm==spec['bgm']][0];L.to_wav('bgm.wav',fn())
+    else:
+        subprocess.run(['ffmpeg','-y','-v','error','-f','lavfi','-i',f'anullsrc=r=44100:cl=stereo','-t',f'{T+1:.2f}','bgm.wav'],check=True)
     inputs=[];filt=[]
     for i,s in enumerate(S):
         inputs+=['-i',f'v/f{i+1}.wav'];d=int((s+0.12)*1000);filt.append(f'[{i}:a]aresample=48000,adelay={d}|{d}[a{i}]')
