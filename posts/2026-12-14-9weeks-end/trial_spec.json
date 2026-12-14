@@ -1,0 +1,180 @@
+{
+ "bgm": null,
+ "lead0": 0.04,
+ "gap": 0.22,
+ "end_hold": 1.0,
+ "disc": "정보 제공용이며 투자 권유가 아닙니다 · 과거 가격이 미래 수익을 보장하지 않습니다",
+ "preview_only": false,
+ "out": "B_2022경고.mp4",
+ "scenes": [
+  {
+   "eye": "2022년의 비트코인",
+   "eye_big": true,
+   "kw": "-40%",
+   "layout": "chart",
+   "chart": {
+    "pct": true,
+    "points": [
+     [
+      0,
+      100
+     ],
+     [
+      0.12,
+      99
+     ],
+     [
+      0.3,
+      93
+     ],
+     [
+      0.45,
+      88
+     ],
+     [
+      0.58,
+      78
+     ],
+     [
+      0.7,
+      72
+     ],
+     [
+      0.82,
+      66
+     ],
+     [
+      1,
+      60
+     ]
+    ],
+    "labels": [
+     [
+      0,
+      "6월 초",
+      "start"
+     ],
+     [
+      1,
+      "6월 18일",
+      "end"
+     ]
+    ],
+    "peak": 100,
+    "low": 60,
+    "start_label": "9주 하락 끝난 직후",
+    "end_word": 3,
+    "t0": 0.0
+   },
+   "note": "2022년 6월 · 출처: 코인텔레그래프 · 흐름 단순화",
+   "sub": "비트코인, 2022년엔 여기서<br>40%가 더 빠졌습니다."
+  },
+  {
+   "eye": "그리고 오늘 아침, 비트코인",
+   "eye_big": false,
+   "kw": "1주",
+   "layout": "hero",
+   "steps": [
+    [
+     0,
+     "1주"
+    ],
+    [
+     0,
+     "2주"
+    ],
+    [
+     0.04,
+     "3주"
+    ],
+    [
+     0.115,
+     "4주"
+    ],
+    [
+     0.19,
+     "5주"
+    ],
+    [
+     0.265,
+     "6주"
+    ],
+    [
+     0.34,
+     "7주"
+    ],
+    [
+     0.415,
+     "8주"
+    ],
+    [
+     0.49,
+     "9주"
+    ]
+   ],
+   "h": "<span class='bang'>연속 하락</span>",
+   "swap": {
+    "word": 7,
+    "h": "<span class='bang' style='background:#2e9e6a'>연속 하락 끝</span><div class='h2'>10주 만의 첫 상승 마감</div><div class='note'>주간 종가 $47,587 · 코인마켓캡(코인텔레그래프 보도)</div>"
+   },
+   "fx": [
+    "shake",
+    "flashg"
+   ],
+   "fx_word": 7,
+   "candles": {
+    "n": 9,
+    "green_word": 7
+   },
+   "sub": "오늘 아침, 비트코인이 그때처럼<br>9주 연속 하락을 끊었거든요."
+  },
+  {
+   "eye": "미국 1월 금리 또 인상 확률",
+   "kw": "76%",
+   "count": {
+    "from": 0,
+    "to": 76,
+    "suf": "%",
+    "dur": 1.0
+   },
+   "h": "다음 발표<br><span class='o'>1월 28일 새벽 4시</span>",
+   "fx": [
+    "shake"
+   ],
+   "fx_word": 8,
+   "note": "12/9 4.00~4.25%로 인상 · 11월 물가 3.7%<br>확률: CME 페드워치 75.8%(12/10)·폴리마켓 76.5%(12/13)",
+   "sub": "미국은 지난주 금리를 올렸는데,<br>1월에 또 올릴 확률이 76%예요.",
+   "art_svg": "<g opacity='.75'><circle class='pulse' cx='890' cy='420' r='125' fill='#2e7d32'/><text x='890' y='478' font-size='160' font-weight='900' fill='#fff' text-anchor='middle'>$</text></g>"
+  },
+  {
+   "eye": "일본 기준금리",
+   "kw": "1.25%",
+   "step_words": [
+    [
+     null,
+     "1.25%"
+    ],
+    [
+     6,
+     "1.5%"
+    ]
+   ],
+   "h": "<span class='o'>금요일(12/18) 점심쯤</span><br>발표",
+   "fx": [
+    "shake"
+   ],
+   "fx_word": 6,
+   "art_svg": "<g opacity='.8'><circle class='pulse' cx='880' cy='420' r='125' fill='#c0392b'/><text x='880' y='478' font-size='160' font-weight='900' fill='#fff' text-anchor='middle'>¥</text></g>",
+   "note": "인상 예상 · 교도통신·로이터 설문(블록미디어 보도)",
+   "sub": "이번 주엔 금요일 점심쯤,<br>일본이 금리를 1.5%로 올릴지 발표합니다."
+  },
+  {
+   "eye": "일본 금리 결과",
+   "kw": "금요일 저녁",
+   "kw_size": 170,
+   "h": "<span class='o'>팔로우</span>하고 받아보기",
+   "art_svg": "<g opacity='.75' class='lockg'><rect x='808' y='262' width='24' height='38' rx='10' fill='#F7931A'/><path d='M820 295 c-70 0 -120 55 -120 135 v90 l-40 55 h320 l-40 -55 v-90 c0 -80 -50 -135 -120 -135z' fill='#F7931A'/><circle cx='820' cy='612' r='32' fill='#F7931A'/></g>",
+   "sub": "결과 나오면,<br>금요일 저녁에 정리해 드릴게요."
+  }
+ ]
+}

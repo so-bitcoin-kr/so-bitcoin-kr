@@ -42,9 +42,19 @@ def chart_svg(c):
 {grid}
 <polygon points='{X(c['points'][0][0]):.1f},{H-pad_b} {pts} {X(c['points'][-1][0]):.1f},{H-pad_b}' fill='url(#rf)' clip-path='url(#cp)'/>
 <polyline id='cline' points='{pts}' fill='none' stroke='{col}' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/>
-<circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>{c.get('start_label','고점')} ${peak[1]:,}</text>
+<circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>{c.get('start_label','고점')}{'' if c.get('pct') else f' ${peak[1]:,}'}</text>
 <g id='cdot'><circle r='18' fill='{col}'/><circle id='cring' r='18' fill='none' stroke='{col}' stroke-width='5'/><text id='cprice' y='-34' class='plabel' text-anchor='middle'></text></g>
 {lab}</svg>"""
+def candles_svg(n_red=9,green_d=1.8,x0=560,x1=1050,ytop=330,d0=-0.32,dstep=0.075):
+    import random
+    rng=random.Random(7);step=(x1-x0)/(n_red+1);w=step*0.7;lvl=ytop;parts=[]
+    for i in range(n_red):
+        o=lvl;c=lvl+rng.uniform(48,70);hi=o-rng.uniform(10,26);lo=c+rng.uniform(10,28);x=x0+i*step
+        parts.append(f"<g class='fall2' data-d='{d0+i*dstep:.3f}'><line x1='{x+w/2:.1f}' x2='{x+w/2:.1f}' y1='{hi:.1f}' y2='{lo:.1f}' stroke='#e0483e' stroke-width='6'/><rect x='{x:.1f}' y='{o:.1f}' width='{w:.1f}' height='{c-o:.1f}' rx='4' fill='#e0483e'/></g>")
+        lvl=c-rng.uniform(0,8)
+    x=x0+n_red*step;o=lvl+6;c=o-96
+    parts.append(f"<g class='fall2' data-d='{green_d:.2f}' style='filter:drop-shadow(0 0 22px rgba(46,204,113,.9))'><line x1='{x+w/2:.1f}' x2='{x+w/2:.1f}' y1='{c-20:.1f}' y2='{o+14:.1f}' stroke='#2ecc71' stroke-width='5'/><rect x='{x:.1f}' y='{c:.1f}' width='{w:.1f}' height='{o-c:.1f}' rx='4' fill='#2ecc71'/></g>")
+    return "<svg class='bg' viewBox='0 0 1080 1920'><g opacity='.95'>"+''.join(parts)+"</g></svg>"
 import math
 def gauge_svg():
     cx,cy,r=230,240,190;segs=[(0,25,'#e0483e'),(25,45,'#F7931A'),(45,55,'#666'),(55,75,'#7cb342'),(75,100,'#2e7d32')]
@@ -77,10 +87,11 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  if(cfg.gauge){const g=cfg.gauge,q=clamp((lt-0.05)/g.dur);let v=g.from+(g.to-g.from)*eo(q);if(q>=1){const z=lt-0.05-g.dur;v=g.to+Math.sin(z*22)*2.2*Math.max(0,1-z/0.9);}c.querySelector('.needle').setAttribute('transform',`rotate(${-90+v*1.8} 230 240)`);}
  const h=c.querySelector('.h');if(h){h.style.opacity=k==0?1:clamp((lt-0.15)/0.25);h.style.transform=k==0?'none':`translateY(${30*(1-eo((lt-0.15)/0.3))}px)`;}
  const bang=c.querySelector('.bang');if(bang){const pp=lt%1.1;bang.style.transform=`scale(${1+0.07*Math.max(0,Math.sin(Math.min(1,pp/0.25)*Math.PI))}) rotate(${lt<0.6&&k==0?Math.sin(lt*40)*2*(1-lt/0.6):0}deg)`;}
+ if(cfg.swap&&h){if(h.dataset.a===undefined)h.dataset.a=h.innerHTML;const on=lt>=cfg.swap.t;const st=on?'b':'a';if(h.dataset.cur!==st){h.innerHTML=on?cfg.swap.h:h.dataset.a;h.dataset.cur=st;}if(on){const q=clamp((lt-cfg.swap.t)/0.3);h.style.transformOrigin='left center';h.style.transform=`scale(${1.3-0.3*back(q)})`;}}
  const mid=c.querySelector('.mid,.chartmid');
  const lf=lt-(cfg.fx_at||0);let sx=0,sy=0;if(fx.includes('shake')&&lf>=0){const a=(k==0?22:14)*Math.max(0,1-lf/0.7);sx=Math.sin(lf*73)*a;sy=Math.cos(lf*61)*a*0.6;}
  const slide=k==0?0:60*(1-eo(lt/0.28));mid.style.transform=`translate(${sx+slide}px,${sy}px)`;
- const fl=c.querySelector('.fxflash');if(fl){fl.style.opacity=fx.includes('flash')&&lf>0.06?0.45*Math.max(0,1-(lf-0.06)/0.3):0;}
+ const fl=c.querySelector('.fxflash');if(fl){const fg=fx.includes('flashg');fl.style.background=fg?'#2ecc71':'#e0483e';fl.style.opacity=(fx.includes('flash')||fg)&&lf>0.06?0.45*Math.max(0,1-(lf-0.06)/0.3):0;}
  const wp=c.querySelector('.wipe');if(wp){const q=clamp(lt/0.35);wp.style.opacity=k==0?0:(q<1?0.9:0);wp.style.left=(-260+1400*q)+'px';}
  const art=c.querySelector('.art');if(art){art.style.transform=`translate(${-20*Math.min(1,lt/D[k])}px,0) scale(${1.02+0.08*Math.min(1,lt/D[k])})`;art.style.transformOrigin='70% 30%';}
  c.querySelectorAll('.draw').forEach(x=>x.style.strokeDashoffset=3000*(1-eo(lt/0.9)));
@@ -95,12 +106,12 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  const lk=c.querySelector('.lockg');if(lk)lk.setAttribute('transform',`rotate(${Math.sin(lt*18)*6*Math.max(0,1-lt/1.2)} 800 640)`);
  const pu=c.querySelector('.pulse');if(pu)pu.setAttribute('r',170+14*Math.sin(lt*5));
  if(cfg.layout=='chart'){const line=c.querySelector('#cline');if(LEN===null)LEN=line.getTotalLength();
-   const q=clamp((lt-0.2)/2.2),qe=q*q*(3-2*q);line.style.strokeDasharray=LEN;line.style.strokeDashoffset=LEN*(1-qe);
+   const ct0=(cfg.chart_t0!=null?cfg.chart_t0:0.2),cdu=(cfg.chart_dur!=null?cfg.chart_dur:2.2),cend=ct0+cdu;const q=clamp((lt-ct0)/cdu),qe=q*q*(3-2*q);line.style.strokeDasharray=LEN;line.style.strokeDashoffset=LEN*(1-qe);
    const pt=line.getPointAtLength(LEN*qe);const dot=c.querySelector('#cdot');dot.setAttribute('transform',`translate(${pt.x},${pt.y})`);
    c.querySelector('#cprect').setAttribute('width',pt.x);if(cfg.count)kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*qe,cfg.count);
-   const ch=cfg.chart;const cp=c.querySelector('#cprice');cp.style.opacity=clamp((q-0.06)/0.06);cp.setAttribute('text-anchor',pt.x>780?'end':'middle');cp.setAttribute('x',pt.x>780?-24:0);cp.textContent='$'+Math.round(ch.peak+(ch.low-ch.peak)*qe).toLocaleString('en-US');
-   const ring=c.querySelector('#cring');const rq=q>=1?((lt-2.4)%0.9)/0.9:0;ring.setAttribute('r',18+40*rq);ring.style.opacity=q>=1?1-rq:0;
-   if(q>=1&&lt<2.9){const a=10*(1-(lt-2.4)/0.5);mid.style.transform=`translate(${Math.sin(lt*70)*a}px,0)`;}
+   const ch=cfg.chart;const cp=c.querySelector('#cprice');cp.style.opacity=clamp((q-0.06)/0.06);cp.setAttribute('text-anchor',pt.x>780?'end':'middle');cp.setAttribute('x',pt.x>780?-24:0);cp.textContent=ch.pct?(Math.round((ch.low-ch.peak)/ch.peak*100*qe)+'%'):('$'+Math.round(ch.peak+(ch.low-ch.peak)*qe).toLocaleString('en-US'));
+   const ring=c.querySelector('#cring');const rq=q>=1?((lt-cend)%0.9)/0.9:0;ring.setAttribute('r',18+40*rq);ring.style.opacity=q>=1?1-rq:0;
+   if(q>=1&&lt<cend+0.5){const a=10*(1-(lt-cend)/0.5);mid.style.transform=`translate(${Math.sin(lt*70)*a}px,0)`;}
  }
  document.getElementById('bar').style.width=(t/T*1080)+'px';}
 window.render=render;
@@ -161,13 +172,23 @@ def build(spec,workdir):
     css=src[src.index('<style>')+7:src.index('</style>')]+".draw{stroke-dasharray:3000;stroke-dashoffset:3000}"+CSS_ADD
     sc=spec['scenes'];n=len(sc)
     V=[float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'v/f{i}.wav']).strip()) for i in range(1,n+1)]
-    D=[0.12+v+0.25 for v in V]
+    LEAD=[spec.get('lead0',0.12)]+[0.12]*(n-1);GAP=spec.get('gap',0.25)
+    D=[LEAD[i]+v+GAP for i,v in enumerate(V)]
     for i,s in enumerate(sc):
         if s.get('min_dur'):D[i]=max(D[i],s['min_dur'])
-    D[-1]+=1.2;S=[sum(D[:i]) for i in range(n)];T=sum(D)
+    D[-1]+=spec.get('end_hold',1.2);S=[sum(D[:i]) for i in range(n)];T=sum(D)
     WT=[];SUBH=[]
     for i,s_ in enumerate(sc):
-        hh,tt=word_times(s_['sub'],f'v/f{i+1}.wav',V[i]);SUBH.append(hh);WT.append(tt)
+        hh,tt=word_times(s_['sub'],f'v/f{i+1}.wav',V[i],lead=LEAD[i]);SUBH.append(hh);WT.append(tt)
+    for i,s_ in enumerate(sc):
+        wt=WT[i]
+        if 'fx_word' in s_:s_['fx_at']=max(0,wt[s_['fx_word']]-0.02)
+        if 'swap' in s_ and 'word' in s_['swap']:s_['swap']['t']=wt[s_['swap']['word']]
+        if 'step_words' in s_:s_['steps']=[[0 if w_ is None else wt[w_],txt] for w_,txt in s_['step_words']]
+        if 'candles' in s_:s_['candles']['green_d']=wt[s_['candles']['green_word']]-0.1
+        if s_.get('layout')=='chart':
+            ch=s_['chart'];s_['chart_t0']=ch.get('t0',0.2)
+            s_['chart_dur']=max(0.6,wt[ch['end_word']]+0.15-s_['chart_t0']) if 'end_word' in ch else ch.get('dur',2.2)
     DISC=spec.get('disc',"정보 제공용이며 투자 권유가 아닙니다")
     h=[f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css}</style></head><body><div id='v'>"]
     for k,s in enumerate(sc):
@@ -184,12 +205,14 @@ def build(spec,workdir):
             cls='mid hero' if s.get('layout')=='hero' else 'mid'
             body=f"<div class='{cls}'>{eye}<div class='kw'{kwst}>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
             artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>" if s.get('art') else ''
+            if s.get('art_svg'):artd=f"<div class='art'><svg class='bg' viewBox='0 0 1080 1920'>{s['art_svg']}</svg></div><div class='shade'></div>"
+            if s.get('candles'):artd=f"<div class='art'>{candles_svg(s['candles'].get('n',9),s['candles']['green_d'])}</div><div class='shade' style='background:linear-gradient(90deg,rgba(11,11,11,.85) 0%,rgba(11,11,11,.35) 50%,rgba(11,11,11,0) 70%)'></div>"
             if s.get('chips'):artd+="<div class='chips'>"+''.join(f"<span class='chip'>{c_['text']}</span>" for c_ in s['chips'])+"</div>"
             if s.get('gauge'):artd+=f"<div class='gauge'>{gauge_svg()}</div>"
             if s.get('logos'):
                 artd+="<div class='logos'>"+''.join(f"<div class='lt {L['name']}' style='background:{L['bg']}'><img src='{L['src']}'></div>" for L in s['logos'])+(f"<div class='plus'>{s['plus']['text']}</div>" if s.get('plus') else '')+"</div>"
         h.append(f"<div class='sc' id='c{k}'>{artd}<div class='brand'>그래서비트</div>{tag}{body}<div class='sub'>{SUBH[k]}</div><div class='disc'>{DISC}</div><div class='fxflash'></div><div class='wipe'></div></div>")
-    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps','gauge','chips')} for s in sc]
+    cfg=[{k:v for k,v in s.items() if k in('fx','fx_at','count','layout','chart','logos','plus','steps','gauge','chips','swap','chart_t0','chart_dur')} for s in sc]
     for i in range(n):cfg[i]['wt']=WT[i]
     h.append(f"<div class='bar' id='bar'></div></div><script>const S={json.dumps(S)},D={json.dumps(D)},T={T},CFG={json.dumps(cfg,ensure_ascii=False)};{JS};render(0);</script></body></html>")
     open('reel.html','w').write(''.join(h))
@@ -217,7 +240,7 @@ def build(spec,workdir):
         subprocess.run(['ffmpeg','-y','-v','error','-f','lavfi','-i',f'anullsrc=r=44100:cl=stereo','-t',f'{T+1:.2f}','bgm.wav'],check=True)
     inputs=[];filt=[]
     for i,s in enumerate(S):
-        inputs+=['-i',f'v/f{i+1}.wav'];d=int((s+0.12)*1000);filt.append(f'[{i}:a]aresample=48000,adelay={d}|{d}[a{i}]')
+        inputs+=['-i',f'v/f{i+1}.wav'];d=int((s+LEAD[i])*1000);filt.append(f'[{i}:a]aresample=48000,adelay={d}|{d}[a{i}]')
     hits=spec.get('hits',[])
     filt.append(''.join(f'[a{i}]' for i in range(n))+f"amix=inputs={n}:normalize=0,apad,atrim=0:{T:.3f}[voice]")
     subprocess.run(['ffmpeg','-y','-v','error',*inputs,'-filter_complex',';'.join(filt),'-map','[voice]','-ac','1','voice.wav'],check=True)
@@ -227,7 +250,7 @@ def build(spec,workdir):
     sr=48000;fxs=np.zeros(int(T*sr)+sr)
     for k,s in enumerate(sc):
         if 'shake' in (s.get('fx') or []) or s.get('layout')=='chart':
-            t0=S[k]+(2.4 if s.get('layout')=='chart' else 0.02+s.get('fx_at',0));i0=int(t0*sr);L2=int(0.6*sr);tt=np.arange(L2)/sr
+            t0=S[k]+(s.get('chart_t0',0.2)+s.get('chart_dur',2.2) if s.get('layout')=='chart' else 0.02+s.get('fx_at',0));i0=int(t0*sr);L2=int(0.6*sr);tt=np.arange(L2)/sr
             boom=np.sin(2*np.pi*(55*np.exp(-tt*3))*tt)*np.exp(-tt*6)*0.9+np.random.default_rng(k).normal(0,1,L2)*np.exp(-tt*30)*0.25
             fxs[i0:i0+L2]+=boom[:len(fxs[i0:i0+L2])]
     for k,s in enumerate(sc):
