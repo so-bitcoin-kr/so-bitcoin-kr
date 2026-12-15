@@ -45,15 +45,18 @@ def chart_svg(c):
 <circle cx='{X(peak[0]):.1f}' cy='{Y(peak[1]):.1f}' r='12' fill='#fff'/><text x='{X(peak[0])+22:.1f}' y='{Y(peak[1])+12:.1f}' class='plabel' style='font-size:34px;fill:#bbb'>{c.get('start_label','고점')}{'' if c.get('pct') else f' ${peak[1]:,}'}</text>
 <g id='cdot'><circle r='18' fill='{col}'/><circle id='cring' r='18' fill='none' stroke='{col}' stroke-width='5'/><text id='cprice' y='-34' class='plabel' text-anchor='middle'></text></g>
 {lab}</svg>"""
-def candles_svg(n_red=9,green_d=1.8,x0=560,x1=1050,ytop=330,d0=-0.32,dstep=0.075):
+def candles_svg(n_red=9,green_d=1.8,x0=560,x1=1050,ytop=330,d0=-0.32,dstep=0.075,crash=None):
     import random
-    rng=random.Random(7);step=(x1-x0)/(n_red+1);w=step*0.7;lvl=ytop;parts=[]
+    rng=random.Random(7);step=(x1-x0)/(n_red+(2 if crash else 1));w=step*0.7;lvl=ytop;parts=[]
     for i in range(n_red):
         o=lvl;c=lvl+rng.uniform(48,70);hi=o-rng.uniform(10,26);lo=c+rng.uniform(10,28);x=x0+i*step
         parts.append(f"<g class='fall2' data-d='{d0+i*dstep:.3f}'><line x1='{x+w/2:.1f}' x2='{x+w/2:.1f}' y1='{hi:.1f}' y2='{lo:.1f}' stroke='#e0483e' stroke-width='6'/><rect x='{x:.1f}' y='{o:.1f}' width='{w:.1f}' height='{c-o:.1f}' rx='4' fill='#e0483e'/></g>")
         lvl=c-rng.uniform(0,8)
     x=x0+n_red*step;o=lvl+6;c=o-96
     parts.append(f"<g class='fall2' data-d='{green_d:.2f}' style='filter:drop-shadow(0 0 22px rgba(46,204,113,.9))'><line x1='{x+w/2:.1f}' x2='{x+w/2:.1f}' y1='{c-20:.1f}' y2='{o+14:.1f}' stroke='#2ecc71' stroke-width='5'/><rect x='{x:.1f}' y='{c:.1f}' width='{w:.1f}' height='{o-c:.1f}' rx='4' fill='#2ecc71'/></g>")
+    if crash:
+        x=x0+(n_red+1)*step;top=c-6;ln=crash.get('len',330)
+        parts.append(f"<g class='growd' data-d='{crash.get('d',0.05):.2f}' data-dur='{crash.get('dur',0.45):.2f}' style='filter:drop-shadow(0 0 24px rgba(224,72,62,.9))'><line x1='{x+w/2:.1f}' x2='{x+w/2:.1f}' y1='{top-18:.1f}' y2='{top+ln+22:.1f}' stroke='#ff3b30' stroke-width='6'/><rect x='{x:.1f}' y='{top:.1f}' width='{w:.1f}' height='{ln:.1f}' rx='4' fill='#ff3b30'/></g>")
     return "<svg class='bg' viewBox='0 0 1080 1920'><g opacity='.95'>"+''.join(parts)+"</g></svg>"
 import math
 def gauge_svg():
@@ -96,6 +99,7 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  const art=c.querySelector('.art');if(art){art.style.transform=`translate(${-20*Math.min(1,lt/D[k])}px,0) scale(${1.02+0.08*Math.min(1,lt/D[k])})`;art.style.transformOrigin='70% 30%';}
  c.querySelectorAll('.draw').forEach(x=>x.style.strokeDashoffset=3000*(1-eo(lt/0.9)));
  c.querySelectorAll('.fall').forEach(g=>{const d=+g.dataset.d,q=Math.max(0,Math.min(1,(lt-0.3-d)/0.6));g.setAttribute('transform',`translate(0,${q*q*500})`);g.style.opacity=1-q*0.8;});
+ c.querySelectorAll('.growd').forEach(g=>{const d=+g.dataset.d,du=+(g.dataset.dur||0.45),q=clamp((lt-d)/du);g.style.opacity=q>0?1:0;g.style.transformBox='fill-box';g.style.transformOrigin='top';g.style.transform=`scaleY(${1-Math.pow(1-q,3)})`;});
  c.querySelectorAll('.fall2').forEach(g=>{const d=+g.dataset.d,q=clamp((lt-0.1-d)/0.22);g.style.opacity=q;g.style.transformBox='fill-box';g.style.transformOrigin='center';g.style.transform=`scale(${back(q)})`;});
  const tl=c.querySelector('.tilt');if(tl)tl.setAttribute('transform',`rotate(${-10*eo(lt/0.8)} 790 750)`);
  const cr=c.querySelector('.crack');if(cr){cr.style.opacity=clamp(lt/0.2);cr.setAttribute('transform',`translate(${Math.sin(lt*50)*6*Math.max(0,1-lt/0.6)},0)`);}
@@ -185,7 +189,7 @@ def build(spec,workdir):
         if 'fx_word' in s_:s_['fx_at']=max(0,wt[s_['fx_word']]-0.02)
         if 'swap' in s_ and 'word' in s_['swap']:s_['swap']['t']=wt[s_['swap']['word']]
         if 'step_words' in s_:s_['steps']=[[0 if w_ is None else wt[w_],txt] for w_,txt in s_['step_words']]
-        if 'candles' in s_:s_['candles']['green_d']=wt[s_['candles']['green_word']]-0.1
+        if 'candles' in s_ and 'green_word' in s_['candles']:s_['candles']['green_d']=wt[s_['candles']['green_word']]-0.1
         if s_.get('layout')=='chart':
             ch=s_['chart'];s_['chart_t0']=ch.get('t0',0.2)
             s_['chart_dur']=max(0.6,wt[ch['end_word']]+0.15-s_['chart_t0']) if 'end_word' in ch else ch.get('dur',2.2)
@@ -206,7 +210,7 @@ def build(spec,workdir):
             body=f"<div class='{cls}'>{eye}<div class='kw'{kwst}>{kwtxt}</div><div class='h'>{s['h']}</div>{h2}{note}</div>"
             artd=f"<div class='art'>{art(s['art'])}</div><div class='shade'></div>" if s.get('art') else ''
             if s.get('art_svg'):artd=f"<div class='art'><svg class='bg' viewBox='0 0 1080 1920'>{s['art_svg']}</svg></div><div class='shade'></div>"
-            if s.get('candles'):artd=f"<div class='art'>{candles_svg(s['candles'].get('n',9),s['candles']['green_d'])}</div><div class='shade' style='background:linear-gradient(90deg,rgba(11,11,11,.85) 0%,rgba(11,11,11,.35) 50%,rgba(11,11,11,0) 70%)'></div>"
+            if s.get('candles'):artd=f"<div class='art'>{candles_svg(s['candles'].get('n',9),s['candles'].get('green_d',-1),d0=s['candles'].get('d0',-0.32),crash=s['candles'].get('crash'))}</div><div class='shade' style='background:linear-gradient(90deg,rgba(11,11,11,.85) 0%,rgba(11,11,11,.35) 50%,rgba(11,11,11,0) 70%)'></div>"
             if s.get('chips'):artd+="<div class='chips'>"+''.join(f"<span class='chip'>{c_['text']}</span>" for c_ in s['chips'])+"</div>"
             if s.get('gauge'):artd+=f"<div class='gauge'>{gauge_svg()}</div>"
             if s.get('logos'):
