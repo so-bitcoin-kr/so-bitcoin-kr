@@ -79,7 +79,7 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  const kw=c.querySelector('.kw');
  if(k==0){kw.style.transform='scale(1)';kw.style.opacity=1;}
  else{const p=clamp(lt/0.38);kw.style.opacity=clamp(lt/0.1);kw.style.transform=`scale(${1.7-0.7*back(p)})`;}
- if(cfg.count){const cd=cfg.count.dur||0.9;const q=eo(clamp((lt-(k==0?0:0.05))/cd));kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*q,cfg.count);if(k==0&&lt>cd)kw.style.transform=`scale(${1+0.14*(1-eo((lt-cd)/0.25))})`;}
+ if(cfg.count){const cd=cfg.count.dur||0.9;const c0=(cfg.count.t0!=null?cfg.count.t0:(k==0?0:0.05));const q=eo(clamp((lt-c0)/cd));kw.textContent=fmt(cfg.count.from+(cfg.count.to-cfg.count.from)*q,cfg.count);if(k==0&&lt>cd)kw.style.transform=`scale(${1+0.14*(1-eo((lt-cd)/0.25))})`;}
  if(cfg.steps){let ts=-9,v=cfg.steps[0][1];for(const st of cfg.steps)if(lt>=st[0]){v=st[1];ts=st[0];}kw.textContent=v;if(ts>0){kw.style.transform=`scale(${1+0.18*(1-eo((lt-ts)/0.22))})`;}}
  if(cfg.logos){const tiles=c.querySelectorAll('.lt');let act=-1;cfg.logos.forEach((L,i)=>{const q=clamp((lt-L.t)/0.32);const e=tiles[i];e.style.opacity=q>0?1:0;e.style.transform=`scale(${0.2+0.8*back(q)}) rotate(${-14*(1-eo(q))}deg) translateY(${-40*(1-eo(q))}px)`;if(lt>=L.t)act=i;});cfg.logos.forEach((L,i)=>{const e=tiles[i];const on=i==act&&!(cfg.plus&&lt>=cfg.plus.t);e.style.borderColor=on?'#F7931A':'#333';e.style.boxShadow=on?'0 0 60px rgba(247,147,26,.7)':'none';});
   if(cfg.plus){const q=clamp((lt-cfg.plus.t)/0.3);const e=c.querySelector('.plus');e.style.opacity=q>0?1:0;e.style.transform=`scale(${back(q)})`;if(lt>=cfg.plus.t)tiles.forEach(e=>{e.style.borderColor='#F7931A';e.style.boxShadow='0 0 40px rgba(247,147,26,.45)';});}}
@@ -98,6 +98,7 @@ function render(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
  const wp=c.querySelector('.wipe');if(wp){const q=clamp(lt/0.35);wp.style.opacity=k==0?0:(q<1?0.9:0);wp.style.left=(-260+1400*q)+'px';}
  const art=c.querySelector('.art');if(art){art.style.transform=`translate(${-20*Math.min(1,lt/D[k])}px,0) scale(${1.02+0.08*Math.min(1,lt/D[k])})`;art.style.transformOrigin='70% 30%';}
  c.querySelectorAll('.draw').forEach(x=>x.style.strokeDashoffset=3000*(1-eo(lt/0.9)));
+ c.querySelectorAll('.drawd').forEach(x=>{const d=+x.dataset.d||0;x.style.strokeDashoffset=3000*(1-eo(clamp((lt-d)/0.35)));});
  c.querySelectorAll('.fall').forEach(g=>{const d=+g.dataset.d,q=Math.max(0,Math.min(1,(lt-0.3-d)/0.6));g.setAttribute('transform',`translate(0,${q*q*500})`);g.style.opacity=1-q*0.8;});
  c.querySelectorAll('.growd').forEach(g=>{const d=+g.dataset.d,du=+(g.dataset.dur||0.45),q=clamp((lt-d)/du);g.style.opacity=q>0?1:0;g.style.transformBox='fill-box';g.style.transformOrigin='top';g.style.transform=`scaleY(${1-Math.pow(1-q,3)})`;});
  c.querySelectorAll('.fall2').forEach(g=>{const d=+g.dataset.d,q=clamp((lt-0.1-d)/0.22);g.style.opacity=q;g.style.transformBox='fill-box';g.style.transformOrigin='center';g.style.transform=`scale(${back(q)})`;});
@@ -173,7 +174,7 @@ def build(spec,workdir):
     os.chdir(workdir)
     T_DIR=os.path.dirname(os.path.abspath(__file__))
     src=open(os.path.join(T_DIR,'reel_hook_halfdrop.html')).read()
-    css=src[src.index('<style>')+7:src.index('</style>')]+".draw{stroke-dasharray:3000;stroke-dashoffset:3000}"+CSS_ADD
+    css=src[src.index('<style>')+7:src.index('</style>')]+".draw{stroke-dasharray:3000;stroke-dashoffset:3000}.drawd{stroke-dasharray:3000;stroke-dashoffset:3000}"+CSS_ADD
     sc=spec['scenes'];n=len(sc)
     V=[float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'v/f{i}.wav']).strip()) for i in range(1,n+1)]
     LEAD=[spec.get('lead0',0.12)]+[0.12]*(n-1);GAP=spec.get('gap',0.25)
@@ -188,7 +189,12 @@ def build(spec,workdir):
         wt=WT[i]
         if 'fx_word' in s_:s_['fx_at']=max(0,wt[s_['fx_word']]-0.02)
         if 'swap' in s_ and 'word' in s_['swap']:s_['swap']['t']=wt[s_['swap']['word']]
-        if 'step_words' in s_:s_['steps']=[[0 if w_ is None else wt[w_],txt] for w_,txt in s_['step_words']]
+        if 'step_words' in s_:s_['steps']=[[0 if w_ is None else (wt[w_] if isinstance(w_,int) else float(w_)),txt] for w_,txt in s_['step_words']]
+        if 'count' in s_ and 'end_word' in s_['count']:s_['count']['t0']=max(0,wt[s_['count']['end_word']]+0.1-s_['count'].get('dur',0.9))
+        if 'chip_words' in s_:s_['chips']=[{'t':(wt[w_] if isinstance(w_,int) else float(w_)),'text':txt} for w_,txt in s_['chip_words']]
+        if s_.get('art_svg') and '{w' in s_['art_svg']:
+            import re as _re
+            s_['art_svg']=_re.sub(r'\{w(\d+)\}',lambda m:f"{wt[int(m.group(1))]:.2f}",s_['art_svg'])
         if 'candles' in s_ and 'green_word' in s_['candles']:s_['candles']['green_d']=wt[s_['candles']['green_word']]-0.1
         if s_.get('layout')=='chart':
             ch=s_['chart'];s_['chart_t0']=ch.get('t0',0.2)

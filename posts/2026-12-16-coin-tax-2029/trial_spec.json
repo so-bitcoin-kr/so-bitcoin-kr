@@ -1,0 +1,138 @@
+{
+ "bgm": null,
+ "lead0": 0.04,
+ "gap": 0.18,
+ "end_hold": 0.9,
+ "disc": "정보 제공용이며 투자·세무 조언이 아닙니다 · 개인 상황에 따라 다를 수 있습니다",
+ "preview_only": false,
+ "out": "B_1월1일아님.mp4",
+ "scenes": [
+  {
+   "eye": "코인 세금",
+   "eye_big": true,
+   "kw": "1월 1일",
+   "kw_size": 240,
+   "layout": "hero",
+   "h": "<span style='color:#bbb'>부터 낸다?</span>",
+   "swap": {
+    "word": 5,
+    "h": "<span class='bang'>아닙니다</span>"
+   },
+   "fx": [
+    "shake",
+    "flash"
+   ],
+   "fx_word": 5,
+   "art_svg": "<g class='fall2' data-d='0' opacity='.9'><rect x='660' y='300' width='340' height='360' rx='24' fill='#1c1c1c' stroke='#F7931A' stroke-width='6'/><rect x='660' y='300' width='340' height='84' rx='24' fill='#F7931A'/><text x='830' y='362' font-size='50' font-weight='900' fill='#0b0b0b' text-anchor='middle'>2027</text><text x='830' y='570' font-size='150' font-weight='900' fill='#fff' text-anchor='middle'>1/1</text></g><path class='drawd' data-d='{w5}' d='M690 410 L970 630 M970 410 L690 630' stroke='#e0483e' stroke-width='18' stroke-linecap='round' fill='none'/>",
+   "sub": "코인 세금, 1월 1일부터<br>낸다고요? 아닙니다."
+  },
+  {
+   "eye": "코인 세금 시작",
+   "kw": "2029년",
+   "kw_size": 200,
+   "h": "<span style='color:#bbb'>부터 과세</span>",
+   "chip_words": [
+    [
+     2,
+     "수익 1,000만 원"
+    ],
+    [
+     5,
+     "− 기본공제 250만 원"
+    ],
+    [
+     6,
+     "× 22%"
+    ]
+   ],
+   "fx": [
+    "shake"
+   ],
+   "fx_word": 6,
+   "note": "(1,000만 − 250만) × 22%(지방세 포함) · 12/2 국회 통과",
+   "sub": "2029년부터예요. 그때부터 1,000만 원<br>벌면 세금이 165만 원.",
+   "step_words": [
+    [
+     null,
+     "2029년"
+    ],
+    [
+     6,
+     "165만 원"
+    ]
+   ],
+   "swap": {
+    "word": 6,
+    "h": "<span class='bang'>1,000만 원 벌면 세금</span>"
+   }
+  },
+  {
+   "eye": "코인 과세 연기",
+   "kw": "1번째",
+   "step_words": [
+    [
+     null,
+     "1번째"
+    ],
+    [
+     0.45,
+     "2번째"
+    ],
+    [
+     0.8,
+     "3번째"
+    ],
+    [
+     7,
+     "4번째"
+    ]
+   ],
+   "chip_words": [
+    [
+     0.1,
+     "2022 → 2023"
+    ],
+    [
+     0.45,
+     "2023 → 2025"
+    ],
+    [
+     0.8,
+     "2025 → 2027"
+    ],
+    [
+     7,
+     "2027 → 2029"
+    ]
+   ],
+   "h": "12/2 국회 <span class='o'>2년 더</span> 유예",
+   "fx": [
+    "shake"
+   ],
+   "fx_word": 7,
+   "note": "당초 2022년 시행 예정 → 세 차례 연기 → 네 번째<br>출처: SBS Biz·딜사이트",
+   "sub": "12월 2일, 국회가 2년 더 미뤘고,<br>벌써 네 번째 연기입니다."
+  },
+  {
+   "eye": "대신 2029년부터",
+   "kw": "3년",
+   "h": "손실 <span class='o'>이월공제</span> 신설",
+   "fx": [
+    "shake"
+   ],
+   "fx_word": 3,
+   "art_svg": "<g opacity='.9'><g class='fall2' data-d='{w3}'><rect x='700' y='300' width='300' height='100' rx='20' fill='#141414' stroke='#F7931A' stroke-width='6'/><text x='850' y='372' font-size='62' font-weight='900' fill='#F7931A' text-anchor='middle'>2030</text></g><g class='fall2' data-d='{w4}'><rect x='700' y='430' width='300' height='100' rx='20' fill='#141414' stroke='#F7931A' stroke-width='6'/><text x='850' y='502' font-size='62' font-weight='900' fill='#F7931A' text-anchor='middle'>2031</text></g><g class='fall2' data-d='{w5}'><rect x='700' y='560' width='300' height='100' rx='20' fill='#141414' stroke='#F7931A' stroke-width='6'/><text x='850' y='632' font-size='62' font-weight='900' fill='#F7931A' text-anchor='middle'>2032</text></g></g>",
+   "note": "2029년 손실 → 2032년까지 이익에서 차감<br>기본공제 250만 원·세율 22% 유지 · 출처: 파이낸셜뉴스",
+   "sub": "대신 2029년부터는, 손실을<br>3년 동안 공제받을 수 있어요."
+  },
+  {
+   "eye": "아직 '1월부터 세금'인 줄 아는",
+   "kw": "동료에게",
+   "kw_size": 200,
+   "h": "<span class='o'>공유</span>해 주세요",
+   "art_svg": "<g class='fall2' data-d='{w6}' opacity='.9'><path d='M620 560 L1010 330 L900 760 L800 620 Z' fill='#F7931A'/><path d='M800 620 L1010 330 L770 660 Z' fill='#b86a10'/></g>",
+   "note": "팔로우하면 '내 지갑' 시리즈를 계속 받아볼 수 있어요",
+   "sub": "아직 1월부터 세금인 줄 아는<br>동료에게 보내 주세요."
+  }
+ ]
+}
