@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#0b0b0b;font-family:'Noto Sans CJK KR';overflow:hidden;position:relative}
+.rays{position:absolute;inset:-300px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(247,147,26,.10) 0deg 5deg,transparent 5deg 15deg)}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(247,147,26,.45),rgba(247,147,26,.08) 38%,rgba(11,11,11,0) 60%)}
+.vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 100%)}
+.brand{position:absolute;top:150px;left:70px;color:#F7931A;font-weight:900;font-size:44px}
+.top{position:absolute;top:250px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:94px;line-height:1.12;letter-spacing:-4px;text-shadow:0 8px 0 #000,0 0 40px rgba(0,0,0,.9)}
+.top .o{color:#F7931A}
+.receipt{position:absolute;top:650px;left:130px;width:800px;height:650px;background:#fffaf0;border-radius:20px 20px 0 0;transform:rotate(-4deg);box-shadow:0 40px 90px rgba(0,0,0,.8);padding:44px 56px}
+.receipt:after{content:'';position:absolute;left:0;right:0;bottom:-28px;height:28px;background:linear-gradient(-45deg,transparent 14px,#fffaf0 0) 0 0/28px 28px repeat-x,linear-gradient(45deg,transparent 14px,#fffaf0 0) 0 0/28px 28px repeat-x}
+.rt{display:flex;justify-content:space-between;align-items:center;font-size:46px;font-weight:900;color:#1a1a1a}
+.rt small{font-size:28px;color:#fff;background:#999;border-radius:10px;padding:2px 14px;font-weight:700}
+.row{display:flex;justify-content:space-between;font-size:44px;font-weight:700;color:#444;margin-top:16px}
+.row b{color:#1a1a1a}
+.hr{border-top:6px dashed #c9c2b4;margin:24px 0 10px}
+.tl{font-size:46px;font-weight:900;color:#1a1a1a}
+.total{font-size:170px;font-weight:900;color:#e0483e;letter-spacing:-7px;line-height:1.05}
+.stamp{z-index:5;position:absolute;top:500px;right:40px;width:250px;height:250px;border:14px solid #e0483e;border-radius:50%;transform:rotate(16deg);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#e0483e;font-weight:900;background:rgba(255,250,240,.92);box-shadow:0 0 0 8px rgba(224,72,62,.25)}
+.stamp:before{content:'';position:absolute;inset:14px;border:5px solid #e0483e;border-radius:50%}
+.stamp .a{font-size:80px;line-height:1;letter-spacing:-3px}
+.stamp .b{font-size:44px;line-height:1.2}
+.bottom{position:absolute;top:1395px;left:0;right:0;text-align:center}
+.q{display:inline-block;background:#F7931A;color:#0b0b0b;font-weight:900;font-size:96px;padding:8px 40px;border-radius:20px;transform:rotate(-2deg);letter-spacing:-3px;box-shadow:0 14px 0 #000}
+.q2{margin-top:30px;color:#fff;font-size:60px;font-weight:900;letter-spacing:-2px;text-shadow:0 5px 0 #000}
+.q2 .o{color:#F7931A}
+.disc{position:absolute;bottom:80px;left:0;right:0;text-align:center;color:#777;font-size:26px}
+</style></head><body>
+<div class="rays"></div><div class="glow"></div><div class="vig"></div>
+<div class="brand">그래서비트</div>
+<div class="top">코인으로<br><span class="o">1,000만 원</span> 벌면</div>
+<div class="receipt">
+ <div class="rt"><span>코인 세금 계산 <small>예시</small></span></div>
+ <div class="row"><span>수익</span><b>1,000만 원</b></div>
+ <div class="row"><span>기본공제</span><b>− 250만 원</b></div>
+ <div class="row"><span>세율</span><b>× 22%</b></div>
+ <div class="hr"></div>
+ <div class="tl">내야 할 세금</div>
+ <div class="total">165만 원</div>
+</div>
+<div class="stamp"><div class="a">2029</div><div class="b">년부터</div></div>
+<div class="bottom"><div class="q">1월부터 아닙니다</div><div class="q2">코인 세금 <span class="o">또 미뤄졌다</span></div></div>
+<div class="disc">정보 제공용이며 투자·세무 조언이 아닙니다</div>
+</body></html>
