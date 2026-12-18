@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+.brand{position:absolute;top:200px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;color:#F7931A;z-index:5}
+.sc{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;word-break:keep-all;white-space:nowrap}
+.o{color:#F7931A}.r{color:#FF3B30}.g{color:#2ECC71}
+.l1{font-size:56px;font-weight:700;color:#e8e8e8}
+.l2{font-size:78px;font-weight:900;letter-spacing:-2px}
+.sm{font-size:32px;color:#8a8a8a}
+.huge{font-weight:900;letter-spacing:-8px;line-height:1}
+#flash{position:absolute;inset:0;opacity:0;z-index:4;pointer-events:none}
+#rays{position:absolute;left:-460px;top:-140px;width:2000px;height:2000px;opacity:.18;
+ background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(247,147,26,.55) 0deg 6deg, transparent 6deg 18deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 62%);mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 62%)}
+/* chat */
+.title{position:absolute;top:255px;left:40px;right:40px;text-align:center;font-weight:900;line-height:1.1}
+#phone{position:absolute;left:70px;right:70px;top:640px;height:900px;background:#161616;border:3px solid #2a2a2a;border-radius:44px;overflow:hidden}
+.bar{height:110px;border-bottom:2px solid #262626;display:flex;align-items:center;padding:0 36px;gap:22px;font-size:40px;font-weight:700}
+.bar .back{font-size:46px;color:#888}.bar .sub{font-size:26px;color:#777;font-weight:400;margin-left:6px}
+.row{position:absolute;left:30px;right:30px;display:flex;align-items:flex-end;gap:16px;opacity:0;transform-origin:left bottom}
+.row.me{flex-direction:row-reverse;transform-origin:right bottom}
+.av{width:78px;height:78px;border-radius:50%;background:#3a3a3a;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#ccc;flex:none}
+.bub{max-width:660px;padding:18px 28px;border-radius:28px;font-size:40px;line-height:1.35;word-break:keep-all}
+.them .bub{background:#2c2c2c;border-bottom-left-radius:8px}
+.me .bub{background:#F7931A;color:#0b0b0b;font-weight:700;border-bottom-right-radius:8px}
+.tm{font-size:22px;color:#666;margin-bottom:6px;flex:none}
+.typing{display:flex;gap:12px;padding:30px 34px}
+.typing i{width:16px;height:16px;border-radius:50%;background:#999;display:block}
+/* info rows */
+.rowi{position:absolute;left:70px;right:70px;height:200px;border-radius:32px;background:#151515;border:2px solid #262626;display:flex;align-items:center;justify-content:space-between;padding:0 44px;opacity:0}
+.rowi .lab{font-size:54px;font-weight:900;line-height:1.15}
+.rowi .lab span{display:block;font-size:32px;font-weight:400;color:#8a8a8a}
+.rowi .val{font-size:150px;font-weight:900;letter-spacing:-5px;line-height:1}
+.foot{position:absolute;top:1565px;left:0;right:0;text-align:center;font-size:27px;color:#666;z-index:5}
+svg{position:absolute;left:0;top:0}
+</style></head>
+<body>
+<div id="rays"></div>
+<div class="brand">그래서비트</div>
+
+<!-- A: hook -->
+<div class="sc" id="sA">
+  <svg width="1080" height="1920"><polyline id="lineA" points="120,520 300,560 430,540 560,700 700,760 820,980 960,1060" fill="none" stroke="#FF3B30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/></svg>
+  <div class="c l1" style="top:420px">일본 금리 인상 닷새 뒤</div>
+  <div class="c huge r" id="nA" style="top:520px;font-size:310px">-15%</div>
+  <div class="c l2" style="top:880px">비트코인 하루 만에</div>
+  <div class="c sm" style="top:1010px">2024년 8월 5일 · 블록미디어 보도</div>
+</div>
+
+<!-- B: twist -->
+<div class="sc" id="sB">
+  <svg width="1080" height="1920"><polyline id="lineB" points="120,1060 300,1000 430,1020 560,860 700,800 820,620 960,540" fill="none" stroke="#2ECC71" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/></svg>
+  <div class="c l1" style="top:420px">그런데 지난 9월, 금리 인상 당일</div>
+  <div class="c huge g" id="nB" style="top:525px;font-size:250px">↑7.7만$</div>
+  <div class="c l2" style="top:880px">비트코인 오히려 상승</div>
+  <div class="c sm" style="top:1010px">2026년 9월 18일 · 코인데스크·crypto.news 보도</div>
+</div>
+
+<!-- C: chat -->
+<div class="sc" id="sC">
+  <div class="title"><div id="ct1" style="font-size:56px">그리고 오늘, 일본 금리</div>
+    <div id="ct2" class="o" style="font-size:210px;letter-spacing:-6px;margin-top:4px">1.5%</div></div>
+  <div class="c sm" id="ct3" style="top:575px">31년 만에 최고 · 2026년 12월 18일 일본은행 발표</div>
+  <div id="phone">
+    <div class="bar"><span class="back">‹</span>영업2팀 (4)<span class="sub">금요일 오후 12:01</span></div>
+    <div class="row them" id="b1" style="top:130px"><div class="av">김</div><div class="bub">일본 1.5% 올렸대요!!!</div></div>
+    <div class="row them" id="b2" style="top:240px"><div class="av">박</div><div class="bub">또 -15% 오는 거 아냐?</div></div>
+    <div class="row them" id="b3" style="top:350px"><div class="av">이</div><div class="bub">9월엔 올랐잖아요</div></div>
+    <div class="row me" id="b4" style="top:460px"><div class="bub">부장님은요?</div><div class="tm">12:02</div></div>
+    <div class="row them" id="ty" style="top:570px"><div class="av">부</div><div class="bub typing"><i id="d1"></i><i id="d2"></i><i id="d3"></i></div></div>
+    <div class="row them" id="b6" style="top:560px"><div class="av">부</div><div class="bub" style="font-size:62px;font-weight:900;color:#F7931A;line-height:1.2">…난 어제<br>이미 팔았어</div></div>
+    <div class="row me" id="b7" style="top:770px"><div class="bub">......</div><div class="tm">12:03</div></div>
+  </div>
+</div>
+
+<!-- D: info -->
+<div class="sc" id="sD">
+  <div class="c" style="top:330px;font-size:62px;font-weight:900">같은 ‘일본 금리 인상’</div>
+  <div class="c o" style="top:420px;font-size:62px;font-weight:900">비트코인 반응은?</div>
+  <div class="rowi" id="r1" style="top:560px"><div class="lab">2024년 8월<span>인상 닷새 뒤 하루</span></div><div class="val r">-15%</div></div>
+  <div class="rowi" id="r2" style="top:790px"><div class="lab">2026년 9월<span>인상 당일</span></div><div class="val g">상승↑</div></div>
+  <div class="rowi" id="r3" style="top:1020px;border-color:#F7931A"><div class="lab">2026년 12월<span>오늘, 1.5%로 인상</span></div><div class="val o" id="q">?</div></div>
+  <div class="c sm" style="top:1270px;font-size:28px">블록미디어(2024.8.5) · 코인데스크(2026.9.18) · 일본은행(2026.12.18)</div>
+</div>
+
+<!-- E: CTA -->
+<div class="sc" id="sE">
+  <div class="c" style="top:450px;font-size:82px;font-weight:900">오늘 비트코인 결과는</div>
+  <div class="c o huge" id="eBig" style="top:590px;font-size:190px;letter-spacing:-6px">월요일 아침</div>
+  <div class="c" style="top:820px;font-size:110px;font-weight:900">3줄로 정리</div>
+  <div class="c" style="top:1010px;font-size:46px;color:#bbb">놓치기 싫으면 @so.bitcoin.kr 팔로우</div>
+  <div class="c" style="top:1090px;font-size:40px;color:#777">직장인 단톡방 상황극, 매주 금요일</div>
+</div>
+
+<div id="flash"></div>
+<div class="foot">과거 가격이 미래 수익을 보장하지 않습니다 · 정보 제공용이며 투자 권유가 아닙니다</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const T={B:2.75,C:5.55,D:12.1,E:15.3};
+function pop(id,t,at,dur=0.26){const el=$(id);const p=clamp((t-at)/dur);el.style.opacity=t>=at?Math.min(1,p*1.6):0;el.style.transform=`scale(${t>=at?0.7+0.3*back(p):0.7})`;}
+function seg(t,a,b){return t>=a&&t<b}
+function lineDraw(id,p){const el=$(id);const L=1400;el.style.strokeDasharray=L;el.style.strokeDashoffset=L*(1-clamp(p));}
+function render(t){
+  ['sA','sB','sC','sD','sE'].forEach(s=>$(s).style.opacity=0);
+  let fl=0,fc='#FF3B30',sx=0,sy=0;
+  $('rays').style.transform=`rotate(${t*6}deg)`;
+  if(t<T.B){ // A
+    $('sA').style.opacity=1;
+    const p=clamp((t-0.05)/0.42);const v=Math.round(1+14*eo(p));
+    $('nA').textContent='-'+v+'%';
+    const land=t-0.5; if(land>=0&&land<0.7){const a=24*(1-land/0.7);sx=Math.sin(land*73)*a;sy=Math.cos(land*61)*a*0.6;}
+    if(land>=0&&land<0.35){fl=0.30*(1-land/0.35);fc='#FF3B30';}
+    $('nA').style.transform=`scale(${1.08-0.08*eo(t/0.5)})`;
+    lineDraw('lineA',t/0.9);
+  } else if(t<T.C){ // B
+    $('sB').style.opacity=1;const lt=t-T.B;
+    if(lt<0.3){fl=0.34*(1-lt/0.3);fc='#2ECC71';}
+    const p=clamp(lt/0.3);$('nB').style.transform=`scale(${1.35-0.35*back(p)})`;$('nB').style.opacity=Math.min(1,p*2);
+    lineDraw('lineB',lt/0.8);
+  } else if(t<T.D){ // C chat
+    $('sC').style.opacity=1;const lt=t-T.C;
+    const p=clamp((lt-0.05)/0.5);const v=(1.25+0.25*eo(p)).toFixed(2).replace(/0$/,'');
+    $('ct2').textContent=(p>=1?'1.5':v)+'%';$('ct2').style.transform=`scale(${1.1-0.1*eo(lt/0.5)})`;
+    pop('b1',t,T.C+0.15);pop('b2',t,7.8);pop('b3',t,8.6);pop('b4',t,9.3);
+    const tyOn=t>=9.8&&t<10.6;$('ty').style.opacity=tyOn?1:0;$('ty').style.transform='scale(1)';
+    ['d1','d2','d3'].forEach((d,i)=>{$(d).style.transform=`translateY(${-10*Math.max(0,Math.sin((t*6)-i*0.8))}px)`});
+    if(t>=10.6){const q=clamp((t-10.6)/0.25);$('b6').style.opacity=1;$('b6').style.transform=`scale(${1.22-0.22*eo(q)})`;
+      const lf=t-10.6; if(lf<0.6){const a=18*(1-lf/0.6);sx=Math.sin(lf*73)*a;sy=Math.cos(lf*61)*a*0.6;} if(lf<0.25){fl=0.22*(1-lf/0.25);fc='#F7931A';}}
+    else{$('b6').style.opacity=0;}
+    if(t>=11.45){pop('b7',t,11.45);}else{$('b7').style.opacity=0;}
+  } else if(t<T.E){ // D
+    $('sD').style.opacity=1;const lt=t-T.D;
+    [['r1',0.1],['r2',0.6],['r3',1.1]].forEach(([id,at])=>{const el=$(id);const p=clamp((lt-at)/0.3);el.style.opacity=lt>=at?Math.min(1,p*1.6):0;el.style.transform=`translateX(${(1-eo(p))*120}px) scale(${0.85+0.15*back(p)})`;});
+    const qp=lt-1.1; $('q').style.transform=`scale(${qp>0?1+0.12*Math.abs(Math.sin(qp*5)):1})`;
+  } else { // E
+    $('sE').style.opacity=1;const lt=t-T.E;
+    $('sE').querySelectorAll('.c').forEach((c,i)=>{const at=i*0.28;const p=clamp((lt-at)/0.3);c.style.opacity=lt>=at?p:0;c.style.transform=`scale(${0.75+0.25*back(p)})`;});
+  }
+  document.body.style.transform=`translate(${sx}px,${sy}px)`;
+  $('flash').style.background=fc;$('flash').style.opacity=fl;
+}
+window.render=render; render(0);
+</script></body></html>
