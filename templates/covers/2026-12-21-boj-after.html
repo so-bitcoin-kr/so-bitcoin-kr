@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070605;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#rays{position:absolute;left:-460px;top:-370px;width:2000px;height:2000px;opacity:.30;
+ background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(46,204,113,.6) 0deg 5deg, transparent 5deg 15deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 56%);mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 56%)}
+#glow{position:absolute;left:70px;top:180px;width:940px;height:940px;border-radius:50%;background:radial-gradient(circle, rgba(46,204,113,.38) 0%, rgba(46,204,113,.12) 42%, transparent 68%)}
+.brand{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:40px;font-weight:700;color:#F7931A}
+#coin{position:absolute;left:115px;top:215px;width:850px;height:850px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.75))}
+/* rate badge */
+.rate{position:absolute;left:632px;top:280px;width:404px;height:262px;border-radius:30px;transform:rotate(-5deg);
+ background:linear-gradient(160deg,#FF4A3D 0%,#E5281E 55%,#B3170F 100%);box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 0 0 6px rgba(255,255,255,.92);overflow:hidden}
+.rate svg{position:absolute;left:0;top:0}
+.rate .lab{position:absolute;left:30px;top:22px;font-size:44px;font-weight:900;letter-spacing:-1px}
+.rate .val{position:absolute;left:24px;top:74px;font-size:108px;font-weight:900;letter-spacing:-5px;line-height:1.05;white-space:nowrap}
+.rate .val i{font-style:normal;font-size:74px;margin-right:6px;vertical-align:14px}
+.rate .sub{position:absolute;left:30px;top:200px;font-size:34px;font-weight:700;color:#FFE3E0;white-space:nowrap}
+.c{position:absolute;left:20px;right:20px;text-align:center;white-space:nowrap;font-weight:900}
+.hl{background:#E5281E;color:#fff;border-radius:18px;padding:0 22px;margin-right:14px}
+</style></head>
+<body>
+<div id="rays"></div><div id="glow"></div>
+<div class="brand">그래서비트</div>
+<img id="coin" src="coin_green_3d.png">
+<div class="rate">
+  <svg width="404" height="262"><polyline points="196,96 262,156 300,134 372,226" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="390,262 392,196 342,226" fill="rgba(255,255,255,.5)"/></svg>
+  <div class="lab">공포·탐욕 지수</div>
+  <div class="val"><i>▼</i>12</div>
+  <div class="sub">극단적 공포 · 12/19</div>
+</div>
+<div id="A" style="display:none">
+  <div class="c" style="top:1080px;font-size:124px;letter-spacing:-4px"><span class="hl">일본 금리</span>올린 뒤</div>
+  <div class="c" style="top:1255px;font-size:158px;letter-spacing:-7px"><span style="color:#F7931A">비트코인</span> <span style="color:#2ECC71">+6.9%</span></div>
+  <div class="c" style="top:1475px;font-size:52px;font-weight:700;color:#ddd;letter-spacing:-1px">그런데 공포 지수는 아직 <span style="color:#FF3B30">12</span> · 3줄 요약</div>
+</div>
+<script>document.getElementById((location.hash||'#A').slice(1)).style.display='block';</script>
+</body></html>
