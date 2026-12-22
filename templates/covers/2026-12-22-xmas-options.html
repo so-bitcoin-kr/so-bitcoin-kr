@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070605;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#rays{position:absolute;left:-460px;top:-370px;width:2000px;height:2000px;opacity:.30;
+ background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(247,160,40,.6) 0deg 5deg, transparent 5deg 15deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 56%);mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 56%)}
+#glow{position:absolute;left:70px;top:180px;width:940px;height:940px;border-radius:50%;background:radial-gradient(circle, rgba(247,170,60,.36) 0%, rgba(247,170,60,.12) 42%, transparent 68%)}
+.brand{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:40px;font-weight:700;color:#F7931A}
+#coin{position:absolute;left:115px;top:215px;width:850px;height:850px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.75))}
+.rate{position:absolute;left:632px;top:280px;width:404px;height:262px;border-radius:30px;transform:rotate(-5deg);
+ background:linear-gradient(160deg,#FF4A3D 0%,#E5281E 55%,#B3170F 100%);box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 0 0 6px rgba(255,255,255,.92);overflow:hidden}
+.rate svg{position:absolute;left:0;top:0}
+.rate .lab{position:absolute;left:30px;top:22px;font-size:44px;font-weight:900;letter-spacing:-1px}
+.rate .val{position:absolute;left:26px;top:74px;font-size:112px;font-weight:900;letter-spacing:-5px;line-height:1.05;white-space:nowrap}
+.rate .sub{position:absolute;left:30px;top:200px;font-size:36px;font-weight:700;color:#FFE3E0;white-space:nowrap}
+.c{position:absolute;left:20px;right:20px;text-align:center;white-space:nowrap;font-weight:900}
+.hl{background:#E5281E;color:#fff;border-radius:18px;padding:0 22px;margin-right:14px}
+</style></head>
+<body>
+<div id="rays"></div><div id="glow"></div>
+<div class="brand">그래서비트</div>
+<img id="coin" src="coin_gold_3d.png">
+<div class="rate">
+  <svg width="404" height="262"><circle cx="338" cy="50" r="30" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="7"/>
+  <line x1="338" y1="50" x2="338" y2="31" stroke="rgba(255,255,255,.85)" stroke-width="7" stroke-linecap="round"/>
+  <line x1="338" y1="50" x2="352" y2="59" stroke="rgba(255,255,255,.85)" stroke-width="7" stroke-linecap="round"/></svg>
+  <div class="lab">옵션 만기</div>
+  <div class="val">12/25</div>
+  <div class="sub">금요일 오후 5시</div>
+</div>
+<div class="c" style="top:1085px;font-size:104px;letter-spacing:-4px"><span class="hl">크리스마스</span>옵션 만기</div>
+<div class="c" style="top:1240px;font-size:140px;letter-spacing:-7px"><span style="color:#F7931A">비트코인</span> 12조 원</div>
+<div class="c" style="top:1460px;font-size:52px;font-weight:700;color:#ddd;letter-spacing:-1px">그런데 그 전에 <span style="color:#FF3B30">수요일 밤 PCE</span> · 이번 주 체크</div>
+</body></html>

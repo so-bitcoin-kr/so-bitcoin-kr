@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+.brand{position:absolute;top:200px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;color:#F7931A;z-index:5}
+.sc{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:40px;right:40px;text-align:center;word-break:keep-all;white-space:nowrap}
+.o{color:#F7931A}.r{color:#FF3B30}.g{color:#2ECC71}
+.l1{font-size:58px;font-weight:700;color:#e8e8e8}
+.l2{font-size:80px;font-weight:900;letter-spacing:-2px}
+.sm{font-size:32px;color:#8a8a8a}
+.huge{font-weight:900;letter-spacing:-8px;line-height:1}
+#flash{position:absolute;inset:0;opacity:0;z-index:4;pointer-events:none}
+#rays{position:absolute;left:-460px;top:-140px;width:2000px;height:2000px;opacity:.16;
+ background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(247,160,40,.55) 0deg 6deg, transparent 6deg 18deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 62%);mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 62%)}
+#coinGlow{position:absolute;left:220px;top:1020px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle, rgba(247,170,60,.30) 0%, rgba(247,170,60,.10) 45%, transparent 70%)}
+#coinA{position:absolute;left:245px;top:1015px;width:590px;height:590px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
+/* day cards */
+.day{position:absolute;top:900px;width:300px;height:470px;border-radius:34px;background:#151515;border:3px solid #2a2a2a;opacity:0;text-align:center}
+.day .m{margin-top:34px;font-size:36px;font-weight:700;color:#8a8a8a}
+.day .d{font-size:150px;font-weight:900;letter-spacing:-6px;line-height:1.05}
+.day .w{font-size:44px;font-weight:700;color:#bbb}
+.day .e{position:absolute;left:14px;right:14px;bottom:26px;font-size:36px;font-weight:900;line-height:1.25;white-space:nowrap}
+/* rows */
+.row3{position:absolute;left:60px;right:60px;height:190px;border-radius:30px;background:#151515;border:2px solid #262626;display:flex;align-items:center;padding:0 36px;gap:30px;opacity:0}
+.row3 .n{flex:none;width:86px;height:86px;border-radius:50%;background:#F7931A;color:#0b0b0b;font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.row3 .t{font-size:54px;font-weight:900;line-height:1.18;letter-spacing:-1px;white-space:nowrap}
+.row3 .t span{display:block;font-size:36px;font-weight:700;color:#bdbdbd;letter-spacing:0}
+.btn{position:absolute;left:70px;right:70px;height:150px;border-radius:75px;background:#F7931A;color:#0b0b0b;display:flex;align-items:center;justify-content:center;gap:22px;font-size:46px;font-weight:900;letter-spacing:-1px;white-space:nowrap;opacity:0}
+.foot{position:absolute;top:1565px;left:0;right:0;text-align:center;font-size:27px;color:#666;z-index:5}
+svg{position:absolute;left:0;top:0}
+</style></head>
+<body>
+<div id="rays"></div>
+<div class="brand">그래서비트</div>
+
+<!-- A: hook -->
+<div class="sc" id="sA">
+  <div class="c l1" style="top:420px">12/25(금) 오후 5시, 한꺼번에 만기</div>
+  <div class="c huge o" id="nA" style="top:520px;font-size:280px">12조 원</div>
+  <div class="c l2" style="top:860px">비트코인 옵션</div>
+  <div class="c sm" style="top:985px">데리빗 약 20만 BTC · 약 93억 달러(12/22 가격) · 전체 옵션의 44%</div>
+  <div id="coinGlow"></div><img id="coinA" src="spin/hi/0069.png">
+</div>
+
+<!-- B: twist, the week -->
+<div class="sc" id="sB">
+  <div class="c r" style="top:380px;font-size:66px;font-weight:900">그런데 그 전에</div>
+  <div class="c huge o" id="nB" style="top:480px;font-size:132px;letter-spacing:-4px">수요일 밤 10:30</div>
+  <div class="c" style="top:650px;font-size:72px;font-weight:900">미국 11월 PCE 물가</div>
+  <div class="c sm" style="top:770px">12/23(수) 22:30 한국 시간 · 미국 상무부 경제분석국(BEA)</div>
+  <div class="day" id="dy1" style="left:60px;border-color:#F7931A"><div class="m">12월</div><div class="d o">23</div><div class="w">수</div><div class="e o">PCE 물가<br>밤 10:30</div></div>
+  <div class="day" id="dy2" style="left:390px"><div class="m">12월</div><div class="d" style="color:#555">24</div><div class="w">목</div><div class="e" style="color:#666">크리스마스<br>이브</div></div>
+  <div class="day" id="dy3" style="left:720px;border-color:#FF3B30"><div class="m">12월</div><div class="d r">25</div><div class="w">금</div><div class="e r">옵션 만기<br>오후 5:00</div></div>
+</div>
+
+<!-- C: PCE number -->
+<div class="sc" id="sC">
+  <div class="c l1" style="top:380px">11월 근원 PCE 물가가</div>
+  <div class="c huge r" id="nC" style="top:470px;font-size:300px">3.4%</div>
+  <div class="c l2" style="top:810px">나오면 <span class="r">3년 만의 최고</span></div>
+  <div class="c sm" style="top:930px">전망 3.3~3.4% (10월 3.3%) · 웰스파고·클리블랜드 연은</div>
+  <div class="c sm" style="top:975px">3.4%면 2023년 11월 이후 최고</div>
+  <div class="row3" id="c1" style="top:1080px;border-color:#FF3B30"><div class="n" style="background:#FF3B30;color:#fff">▲</div><div class="t">12/9 연준 금리 인상<span>기준금리 4.00~4.25%</span></div></div>
+  <div class="row3" id="c2" style="top:1300px"><div class="n">?</div><div class="t">물가가 높으면<span>추가 인상 걱정이 커집니다</span></div></div>
+</div>
+
+<!-- D: max pain -->
+<div class="sc" id="sD">
+  <div class="c" style="top:360px;font-size:54px;font-weight:700;color:#e8e8e8">옵션 산 사람이 가장 많이 잃는 가격</div>
+  <div class="c huge o" id="nD" style="top:450px;font-size:200px;letter-spacing:-6px">6만 달러대</div>
+  <div class="c sm" style="top:690px">최대 고통 가격(맥스 페인) · 데리빗 6만 2천~6만 4천 달러 · 12/13~20 집계</div>
+  <svg width="1080" height="1920">
+    <line x1="300" y1="830" x2="300" y2="1420" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+    <rect id="mpBand" x="240" y="820" width="120" height="70" rx="18" fill="#F7931A" opacity="0"/>
+    <circle id="nowDot" cx="300" cy="1380" r="30" fill="#fff" opacity="0"/>
+    <path id="arrowD" d="M 300 1330 L 300 920" stroke="#F7931A" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="20 18"/>
+    <polygon id="arrowHead" points="270,950 300,900 330,950" fill="#F7931A" opacity="0"/>
+  </svg>
+  <div id="mpLab" style="position:absolute;left:400px;top:808px;font-size:52px;font-weight:900;color:#F7931A;opacity:0;white-space:nowrap">6만 2천~6만 4천 달러<div style="font-size:34px;font-weight:700;color:#bbb">맥스 페인</div></div>
+  <div id="gapLab" style="position:absolute;left:400px;top:1080px;font-size:72px;font-weight:900;color:#fff;opacity:0;white-space:nowrap">30% 넘게 위</div>
+  <div id="nowLab" style="position:absolute;left:400px;top:1338px;font-size:52px;font-weight:900;color:#fff;opacity:0;white-space:nowrap">지금 4만 5천 달러대<div style="font-size:34px;font-weight:700;color:#bbb">12/22 저녁 · 코인게코</div></div>
+  <div class="c" id="dNote" style="top:1475px;font-size:38px;font-weight:700;color:#bbb;opacity:0">그렇다고 그 가격으로 간다는 보장은 없습니다</div>
+</div>
+
+<!-- E: save, share, next -->
+<div class="sc" id="sE">
+  <div class="btn" id="share" style="top:330px">
+    <svg width="64" height="56" style="position:relative"><path d="M2 26 L62 2 L44 54 L30 34 Z" fill="#0b0b0b"/><path d="M30 34 L62 2" stroke="#F7931A" stroke-width="4"/></svg>
+    크리스마스에 코인 볼 친구에게 보내기</div>
+  <div class="c" id="saveTag" style="top:530px;font-size:50px;font-weight:900;color:#F7931A;opacity:0">
+    <svg width="40" height="52" style="position:relative;display:inline-block;vertical-align:-8px;margin-right:12px"><path d="M4 2 h32 v48 l-16 -12 l-16 12 z" fill="#F7931A"/></svg>저장해 두고 이번 주 체크</div>
+  <div class="row3" id="e1" style="top:640px"><div class="n">수</div><div class="t">밤 10:30 미국 PCE 물가<span>3.4%면 3년 만의 최고</span></div></div>
+  <div class="row3" id="e2" style="top:850px;border-color:#FF3B30"><div class="n" style="background:#FF3B30;color:#fff">금</div><div class="t">오후 5:00 옵션 12조 원 만기<span>맥스 페인 6만 달러대</span></div></div>
+  <div class="c" id="d5" style="top:1085px;font-size:50px;font-weight:900;opacity:0">결과는 <span class="o">금요일 크리스마스 단톡방</span>에서</div>
+  <div class="c" id="d6" style="top:1190px;font-size:46px;font-weight:700;color:#ddd;opacity:0">크리스마스 오후 5시 비트코인은?</div>
+  <div class="c" id="d6b" style="top:1260px;font-size:46px;font-weight:700;color:#ddd;opacity:0">댓글로 <span class="o">1</span> 오른다 · <span class="o">2</span> 내린다</div>
+  <div class="c" id="d7" style="top:1360px;font-size:40px;color:#888;opacity:0">@so.bitcoin.kr 팔로우</div>
+</div>
+
+<div id="flash"></div>
+<div class="foot">과거 가격이 미래 수익을 보장하지 않습니다 · 정보 제공용이며 투자 권유가 아닙니다</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const T={B:3.05,C:6.4,D:10.85,E:14.6};
+const COIN=[];for(let f=0;f<=82;f++){const im=new Image();im.src=(f>=1&&f<=68)?`spin/lo/${String(f).padStart(4,'0')}.png`:'spin/hi/0069.png';COIN.push(im);}
+window.coinReady=()=>COIN.every(i=>i.complete&&i.naturalWidth>0);
+function appear(id,t,at,dur=0.3,mode='pop'){const el=$(id);const p=clamp((t-at)/dur);el.style.opacity=t>=at?Math.min(1,p*1.6):0;
+  el.style.transform=mode==='slide'?`translateX(${(1-eo(p))*120}px) scale(${0.88+0.12*back(p)})`:mode==='up'?`translateY(${(1-eo(p))*90}px)`:`scale(${0.75+0.25*back(p)})`;}
+function shake(lt,at,dur,amp){const k=lt-at;if(k>=0&&k<dur){const a=amp*(1-k/dur);return [Math.sin(k*73)*a,Math.cos(k*61)*a*0.6];}return [0,0];}
+function render(t){
+  ['sA','sB','sC','sD','sE'].forEach(s=>$(s).style.opacity=0);
+  let fl=0,fc='#F7931A',sx=0,sy=0;
+  $('rays').style.transform=`rotate(${t*6}deg)`;
+  if(t<T.B){
+    $('sA').style.opacity=1;
+    const p=clamp((t-0.05)/0.42);const v=Math.max(1,Math.round(12*eo(p)));
+    $('nA').textContent=v+'조 원';
+    $('nA').style.transform=`scale(${1.08-0.08*eo(t/0.5)})`;
+    [sx,sy]=shake(t,0.5,0.5,16);
+    if(t>=0.5&&t<0.82){fl=0.24*(1-(t-0.5)/0.32);fc='#F7931A';}
+    const cf=Math.min(82,Math.round(t*30)); $('coinA').src=COIN[cf].src;
+    $('coinA').style.transform=`translateY(${(1-eo(t/0.35))*-40}px)`;
+  } else if(t<T.C){
+    $('sB').style.opacity=1;const lt=t-T.B;
+    if(lt<0.3){fl=0.32*(1-lt/0.3);fc='#FF3B30';}
+    [sx,sy]=shake(lt,0.05,0.4,12);
+    $('nB').style.transform=`scale(${0.8+0.2*back(lt/0.35)})`;
+    appear('dy1',lt,0.45,0.3,'up');appear('dy2',lt,0.75,0.3,'up');appear('dy3',lt,1.05,0.3,'up');
+    if(lt>1.6){const k=(lt-1.6);$('dy1').style.transform=`scale(${1+0.045*Math.abs(Math.sin(k*5))})`;}
+    if(lt>2.3){const k=(lt-2.3);$('dy3').style.transform=`scale(${1+0.045*Math.abs(Math.sin(k*5))})`;}
+  } else if(t<T.D){
+    $('sC').style.opacity=1;const lt=t-T.C;
+    const steps=['3.0','3.1','3.2','3.3','3.4'];const k=Math.min(4,Math.floor(clamp(lt/0.5)*5));
+    $('nC').textContent=steps[k]+'%';
+    $('nC').style.transform=`scale(${lt>0.5&&lt<0.8?1.06-0.06*((lt-0.5)/0.3):1})`;
+    [sx,sy]=shake(lt,0.5,0.45,14);
+    if(lt>=0.5&&lt<0.8){fl=0.3*(1-(lt-0.5)/0.3);fc='#FF3B30';}
+    appear('c1',lt,1.5,0.3,'slide');appear('c2',lt,2.6,0.3,'slide');
+  } else if(t<T.E){
+    $('sD').style.opacity=1;const lt=t-T.D;
+    $('nD').style.transform=`scale(${0.7+0.3*back(lt/0.35)})`;
+    [sx,sy]=shake(lt,0.35,0.35,10);
+    $('nowDot').setAttribute('opacity',clamp((lt-0.7)/0.2));
+    appear('nowLab',lt,0.75,0.3,'slide');
+    const ap=clamp((lt-1.05)/0.7);const L=410;$('arrowD').setAttribute('d',`M 300 1330 L 300 ${1330-L*eo(ap)}`);
+    $('arrowD').style.opacity=lt>1.05?1:0;
+    $('arrowHead').setAttribute('opacity',ap>=1?1:0);
+    $('mpBand').setAttribute('opacity',lt>1.75?1:0);
+    appear('mpLab',lt,1.75,0.3,'slide');appear('gapLab',lt,2.1,0.3);
+    appear('dNote',lt,2.6,0.3,'up');
+  } else {
+    $('sE').style.opacity=1;const lt=t-T.E;
+    appear('share',lt,0.05,0.3);
+    $('share').style.transform+=` scale(${lt>0.4&&lt<2.4?1+0.035*Math.sin((lt-0.4)*8):1})`;
+    appear('saveTag',lt,0.5);
+    appear('e1',lt,0.75,0.3,'slide');appear('e2',lt,1.1,0.3,'slide');
+    appear('d5',lt,1.9);appear('d6',lt,2.4);appear('d6b',lt,2.55);appear('d7',lt,3.0);
+  }
+  document.body.style.transform=`translate(${sx}px,${sy}px)`;
+  $('flash').style.background=fc;$('flash').style.opacity=fl;
+}
+window.render=render; render(0);
+</script></body></html>
