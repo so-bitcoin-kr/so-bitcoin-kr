@@ -83,16 +83,16 @@ svg{position:absolute;left:0;top:0}
 <!-- D: why up, now -->
 <div class="sc" id="sD">
   <div class="c l1" id="dT" style="top:320px">새로울 게 없는데도 오른 이유</div>
-  <div class="c huge" id="nD" style="top:420px;font-size:200px;letter-spacing:-9px"><span class="r">절반 반납</span></div>
+  <div class="c huge" id="nD" style="top:420px;font-size:200px;letter-spacing:-9px"><span class="r">일부 반납</span></div>
   <svg width="1080" height="1920">
     <line x1="90" y1="1190" x2="990" y2="1190" stroke="#2a2a2a" stroke-width="4"/>
     <path id="up" d="M100 1130 L190 1112 L270 1136 L350 1100 L430 960 L500 830 L560 760" fill="none" stroke="#2ECC71" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-    <path id="dn" d="M560 760 L630 850 L700 830 L780 925 L860 900 L940 948" fill="none" stroke="#FF3B30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="dn" d="M560 760 L620 850 L670 835 L750 960 L830 1015 L880 930 L940 850" fill="none" stroke="#FF3B30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
     <circle id="dot" r="24" fill="#fff"/>
   </svg>
   <div id="pL" style="position:absolute;left:70px;top:1210px;font-size:42px;font-weight:900;white-space:nowrap;color:#ccc">4만 5천 달러</div>
   <div id="pH" style="position:absolute;left:380px;top:672px;font-size:50px;font-weight:900;white-space:nowrap;color:#2ECC71;opacity:0">4만 9천 달러</div>
-  <div id="pN" style="position:absolute;left:640px;top:985px;font-size:50px;font-weight:900;white-space:nowrap;color:#FF3B30;opacity:0;text-align:right;width:380px">4만 6,900달러<div style="font-size:32px;color:#bbb;font-weight:700">12/24 오전 · 코인게코</div></div>
+  <div id="pN" style="position:absolute;left:640px;top:692px;font-size:50px;font-weight:900;white-space:nowrap;color:#fff;opacity:0;text-align:right;width:390px">4만 8천 달러<div style="font-size:29px;color:#bbb;font-weight:700">12/24 저녁 6시 · 코인게코</div></div>
   <div class="card" id="d1" style="top:1300px;height:112px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;letter-spacing:-1px;border-color:#2ECC71">방어책이 나온다는 기대 + 공매도 청산</div>
   <div class="card" id="d2" style="top:1432px;height:112px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;letter-spacing:-1px;border-color:#FF3B30">아직 제안 단계 · 적용된 것은 없음</div>
   <div class="c" style="top:1566px;font-size:28px;color:#8a8a8a">이유는 블룸버그 인용 전문가 해석 · 차트 중간 흐름은 단순화</div>
@@ -178,7 +178,7 @@ function render(t){
     const pt=d>0?$('dn').getPointAtLength(DL*de):$('up').getPointAtLength(UL*ue);
     $('dot').setAttribute('cx',pt.x);$('dot').setAttribute('cy',pt.y);
     const half=lt>=1.8;
-    $('nD').innerHTML=half?'<span class="r">절반 반납</span>':'<span class="g">방어 기대</span>';
+    $('nD').innerHTML=half?'<span class="r">일부 반납</span>':'<span class="g">방어 기대</span>';
     $('dT').textContent=half?'그런데 지금은 상승분':'새로울 게 없는데도 오른 이유';
     const np=half?clamp((lt-1.8)/0.3):clamp(lt/0.3);$('nD').style.transform=`scale(${1.35-0.35*eo(np)})`;
     if(half&&lt<2.1){fl=0.28*(1-(lt-1.8)/0.3);fc='#FF3B30';}
