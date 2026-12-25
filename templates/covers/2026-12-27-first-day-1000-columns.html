@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070605;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 84% 70%,#86190f 0%,#2f0a06 34%,#0a0807 68%)}
+#rays{position:absolute;left:-90px;top:300px;width:2000px;height:2000px;opacity:.26;background:repeating-conic-gradient(from 0deg,rgba(247,160,40,.6) 0deg 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 60%)}
+.brand{position:absolute;top:180px;left:0;right:0;text-align:center;font-size:38px;font-weight:700;color:#F7931A}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:900}
+.col{position:absolute;border-radius:16px 16px 0 0;box-shadow:inset 0 5px 0 rgba(255,255,255,.45),inset -14px 0 24px rgba(0,0,0,.22)}
+.g{background:linear-gradient(180deg,#3be384,#13934a 60%,#0b5f30)}.r{background:linear-gradient(180deg,#ff5f52,#b81a10 60%,#7a0f08)}
+.col .v{position:absolute;left:-10px;right:-10px;top:8px;text-align:center;font-size:55px;font-weight:900;letter-spacing:-4px;white-space:nowrap;line-height:72px;color:#fff;text-shadow:0 4px 8px rgba(0,0,0,.6)}
+.col .n{position:absolute;left:-10px;right:-10px;top:78px;text-align:center;font-size:86px;font-weight:900;letter-spacing:-6px;line-height:.98;white-space:nowrap;text-shadow:0 5px 10px rgba(0,0,0,.7)}
+.col .n small{display:block;font-size:54px;letter-spacing:-2px;line-height:1.05}
+.col .k{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:92px;font-weight:900;letter-spacing:-5px;color:rgba(255,255,255,.94);line-height:1.1}
+.ic{position:absolute;filter:drop-shadow(0 14px 12px rgba(0,0,0,.65))}
+#ln{position:absolute;left:0;width:1080px;border-top:7px dashed rgba(255,255,255,.85)}
+#ll{position:absolute;left:452px;font-size:44px;font-weight:900;letter-spacing:-2px;white-space:nowrap}
+#st{position:absolute;background:#FFD23F;color:#111;border:8px solid #fff;border-radius:22px;padding:0 26px 12px;font-size:92px;font-weight:900;letter-spacing:-5px;line-height:1.2;transform:rotate(7deg);box-shadow:0 16px 30px rgba(0,0,0,.6);white-space:nowrap}
+</style></head><body><div id="bg"></div><div id="rays"></div><div class="brand">그래서비트</div>
+<div class="c" style="top:240px;font-size:108px;letter-spacing:-6px">올해 초 <span style="color:#FFD23F">1천만 원</span>씩</div>
+<div class="c" style="top:362px;font-size:180px;letter-spacing:-11px;line-height:1.2;color:#FFD23F">내 건 몇 등?</div>
+<div id="ln"></div><div id="ll">본전 1천만 원</div><div id="cols"></div><div id="st">꼴찌</div>
+<div class="c" style="top:1704px;font-size:34px;font-weight:700;color:#aaa">2026년 1월 2일 → 주식·금 12월 24일 종가 · 배당 제외</div>
+<script src="data.js"></script><script>{
+const F=RACE[RACE.length-1],N=['<small>SK</small>하이<br>닉스','삼성<br>전자','금','엔비<br>디아','비트<br>코인'],I=['hbm_c.png','ram_c.png','gold_c.png','gpu_c.png','coin_red_3d.png'],W=[204,214,200,232,330],H=[174,97,156,113,330];
+const B=1680,S=0.506,CW=206,X=i=>9+i*214;let s='';
+F.forEach((v,i)=>{const h=v*S,t=B-h;s+=`<div class="col ${v>=1000?'g':'r'}" style="left:${X(i)}px;top:${t}px;width:${CW}px;height:${h}px"><div class="v">${Math.round(v).toLocaleString()}만</div><div class="n">${N[i]}</div>${i<4?`<div class="k" style="${i===3?'font-size:78px;bottom:8px':''}">${i+1}등</div>`:''}</div>`;});
+[0,1,2,3,4].forEach(i=>{const t=B-F[i]*S,w=W[i],x=i===4?1080-w+20:i===3?X(3)-40:X(i)+CW/2-w/2;s+=`<img class="ic" src="${I[i]}" style="left:${x}px;top:${t-H[i]+(i===4?26:14)}px;width:${w}px">`;});
+document.getElementById('cols').innerHTML=s;const y=B-1000*S;document.getElementById('ln').style.top=y-4+'px';document.getElementById('ll').style.top=y-158+'px';
+const st=document.getElementById('st');st.style.left='790px';st.style.top=B-F[4]*S-330-80+'px';}</script></body></html>
