@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#wrap{position:absolute;inset:0}
+.brand{position:absolute;top:176px;left:0;right:0;text-align:center;font-size:34px;font-weight:700;color:#F7931A;z-index:5}
+.series{position:absolute;top:226px;left:50%;transform:translateX(-50%);background:#FFD23F;color:#111;font-size:36px;font-weight:900;border-radius:30px;padding:2px 30px 8px;z-index:5;letter-spacing:-1px;white-space:nowrap}
+.sc{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:20px;right:20px;text-align:center;white-space:nowrap}
+.y{color:#FFD23F}.r{color:#FF453A}.g{color:#2ECC71}.o{color:#F7931A}
+.l1{font-size:64px;font-weight:900;letter-spacing:-2px}
+.huge{font-weight:900;letter-spacing:-10px;line-height:1}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#rays{position:absolute;left:-460px;top:40px;width:2000px;height:2000px;opacity:.15;background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,210,63,.6) 0deg 6deg, transparent 6deg 18deg);-webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 62%)}
+.glow{position:absolute;border-radius:50%}
+#coinA{position:absolute;left:230px;top:760px;width:620px;height:620px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
+.tape{position:absolute;left:-120px;width:1320px;height:118px;background:#FFD23F;color:#111;font-size:64px;font-weight:900;letter-spacing:-2px;line-height:108px;white-space:nowrap;text-align:center;box-shadow:0 16px 30px rgba(0,0,0,.6);opacity:0;border-top:14px solid #111;border-bottom:14px solid #111;outline:6px solid #FFD23F;line-height:84px}
+.bar{position:absolute;height:104px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:900;color:#0b0b0b;white-space:nowrap;overflow:hidden}
+.ghost{position:absolute;height:104px;border-radius:20px;border:5px dashed #4a4a4a;color:#6a6a6a;font-size:46px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bl{position:absolute;font-size:54px;font-weight:900;letter-spacing:-2px;white-space:nowrap;opacity:0}
+.card{position:absolute;left:64px;right:64px;height:270px;border-radius:36px;background:#141414;border:6px solid #2ECC71;opacity:0;display:flex;align-items:center;padding:0 48px;gap:40px}
+.card .ic{flex:none;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:110px;font-weight:900;color:#0b0b0b;background:#2ECC71;line-height:1}
+.card .t{font-size:70px;font-weight:900;letter-spacing:-3px;line-height:1.15;white-space:nowrap}
+.card .t span{display:block;font-size:52px;letter-spacing:-1px}
+.btn{position:absolute;left:64px;right:64px;height:150px;border-radius:75px;background:#F7931A;color:#0b0b0b;display:flex;align-items:center;justify-content:center;gap:22px;font-size:56px;font-weight:900;letter-spacing:-2px;white-space:nowrap;opacity:0}
+#cap{position:absolute;left:0;right:0;top:1452px;text-align:center;font-size:64px;font-weight:900;letter-spacing:-2px;white-space:nowrap;z-index:6}
+#cap span{display:inline-block;margin:0 9px;text-shadow:0 0 14px #000,0 4px 10px #000,0 0 4px #000}
+.src{position:absolute;top:1564px;left:0;right:0;text-align:center;font-size:28px;color:#a0a0a0;white-space:nowrap;z-index:5}
+.foot{position:absolute;top:1612px;left:0;right:0;text-align:center;font-size:27px;color:#777;z-index:5}
+#flash{position:absolute;inset:0;opacity:0;z-index:7;pointer-events:none}
+</style></head>
+<body><div id="wrap"><div id="rays"></div>
+<div class="brand">그래서비트</div><div class="series">코인 알림</div>
+
+<div class="sc" id="sA">
+  <div class="c l1" style="top:306px"><span class="o">업비트 · 빗썸</span> 코인</div>
+  <div class="c huge y" id="nA" style="top:402px;font-size:246px">출금 중지</div>
+  <div class="c" style="top:664px;font-size:62px;font-weight:900;letter-spacing:-2px">12/31(목) 저녁부터 10시간씩</div>
+  <div class="glow" style="left:160px;top:690px;width:760px;height:760px;background:radial-gradient(circle,rgba(255,200,63,.30) 0%,rgba(255,200,63,.08) 45%,transparent 70%)"></div>
+  <img id="coinA" src="spin/hi/0069.png">
+  <div class="tape" id="tp1" style="top:842px">입출금 중지 · 입출금 중지 · 입출금 중지 · 입출금 중지</div>
+  <div class="tape" id="tp2" style="top:1196px">입출금 중지 · 입출금 중지 · 입출금 중지 · 입출금 중지</div>
+</div>
+
+<div class="sc" id="sB">
+  <div class="c l1" style="top:306px">그런데 거래소마다 다릅니다</div>
+  <div class="c huge y" id="nB" style="top:414px;font-size:205px">시간이 달라요</div>
+  <svg width="1080" height="1920">
+    <rect id="ov" x="347" y="770" width="386" height="560" fill="#FF453A" opacity="0"/>
+    <line x1="90" y1="1330" x2="990" y2="1330" stroke="#555" stroke-width="5"/>
+    <line id="mid" x1="540" y1="742" x2="540" y2="1330" stroke="#888" stroke-width="4" stroke-dasharray="12 12"/>
+    <g font-size="38" font-weight="700" fill="#cfcfcf" text-anchor="middle"><text x="100" y="1382">오후 5시</text><text x="347" y="1382">밤 9시</text><text x="733" y="1382">새벽 3시</text><text x="975" y="1382">아침 7시</text></g>
+    <text x="540" y="726" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">1월 1일 0시</text>
+  </svg>
+  <div class="ghost" style="left:90px;top:846px;width:643px">빗썸 ?</div><div class="ghost" style="left:347px;top:1096px;width:643px">업비트 ?</div>
+  <div class="bl o" id="l1" style="left:90px;top:762px">빗썸</div><div class="bar" id="b1" style="left:90px;top:846px;width:0;background:#F7931A"></div>
+  <div class="bl" id="l2" style="right:90px;top:1012px;color:#6EA8FF">업비트</div><div class="bar" id="b2" style="left:347px;top:1096px;width:0;background:#6EA8FF"></div>
+  <div class="c r" id="ovl" style="top:1236px;font-size:52px;font-weight:900;letter-spacing:-2px;opacity:0">둘 다 멈춤 6시간</div>
+</div>
+
+<div class="sc" id="sC">
+  <div class="c l1" style="top:306px">그럼 거래도 멈추나요?</div>
+  <div class="c huge g" id="nC" style="top:412px;font-size:178px">거래는 그대로</div>
+  <div class="card" id="k1" style="top:720px"><div class="ic">○</div><div class="t">코인 사고팔기<span class="g">그대로 됩니다</span></div></div>
+  <div class="card" id="k2" style="top:1050px;border-color:#FF453A"><div class="ic" style="background:#FF453A;color:#fff">×</div><div class="t">코인 입금 · 출금<span class="r">10시간씩 멈춥니다</span></div></div>
+</div>
+
+<div class="sc" id="sD">
+  <div class="c l1" style="top:306px">코인을 옮길 계획이라면</div>
+  <div class="c huge y" id="nD" style="top:408px;font-size:168px;letter-spacing:-8px">31일 오후 5시</div>
+  <div class="c" id="nD2" style="top:584px;font-size:104px;font-weight:900;letter-spacing:-4px">전에 끝내세요</div>
+  <div class="c" style="top:738px;font-size:46px;font-weight:700;color:#d0d0d0;letter-spacing:-1px">빗썸은 오후 5시 전 · 업비트는 밤 9시 전</div>
+  <svg id="clk" width="1080" height="1920"><g transform="translate(540 1112)"><circle r="262" fill="#141414" stroke="#FFD23F" stroke-width="16"/><path id="sec" fill="#FF453A" opacity="0"/><g id="tk"></g><line id="hh" x1="0" y1="24" x2="0" y2="-140" stroke="#fff" stroke-width="22" stroke-linecap="round"/><line id="mh" x1="0" y1="30" x2="0" y2="-205" stroke="#FFD23F" stroke-width="13" stroke-linecap="round"/><circle r="17" fill="#fff"/></g></svg>
+  <div class="btn" id="share" style="top:850px"><svg width="64" height="56" style="position:relative"><path d="M2 26 L62 2 L44 54 L30 34 Z" fill="#0b0b0b"/><path d="M30 34 L62 2" stroke="#F7931A" stroke-width="4"/></svg>코인 하는 친구에게 보내기</div>
+  <div class="c" id="save" style="top:1040px;font-size:50px;font-weight:900;letter-spacing:-1px;opacity:0"><svg width="40" height="52" style="position:relative;display:inline-block;vertical-align:-8px;margin-right:14px"><path d="M4 2 h32 v48 l-16 -12 l-16 12 z" fill="#FFD23F"/></svg>저장해 두고 31일에 다시 보기</div>
+  <div class="card" id="fol" style="top:1150px;height:236px;border-color:#FFD23F;justify-content:center;text-align:center;padding:0"><div class="t" style="font-size:54px;letter-spacing:-2px">놓치면 손해 보는 코인 공지<span class="y" style="font-size:60px;margin-top:6px">@so.bitcoin.kr 팔로우</span></div></div>
+</div>
+
+<div id="cap"></div>
+<div class="src">출처: 빗썸 12/24, 업비트 12/23 공지 · 연말 정기 실사 · 일정은 바뀔 수 있음</div>
+<div class="foot">정보 제공용이며 투자 권유가 아닙니다</div>
+<div id="flash"></div></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const COIN=[];for(let f=0;f<=82;f++){const im=new Image();im.src=(f>=1&&f<=68)?`spin/lo/${String(f).padStart(4,'0')}.png`:'spin/hi/0069.png';COIN.push(im);}
+window.coinReady=()=>COIN.every(i=>i.complete&&i.naturalWidth>0);
+function appear(id,t,at,dur=0.3,mode='pop'){const el=$(id);const p=clamp((t-at)/dur);el.style.opacity=t>=at?Math.min(1,p*1.6):0;
+  el.style.transform=mode==='left'?`translateX(${(1-eo(p))*-160}px)`:mode==='right'?`translateX(${(1-eo(p))*160}px)`:mode==='up'?`translateY(${(1-eo(p))*90}px)`:`scale(${0.75+0.25*back(p)})`;}
+function shake(lt,at,dur,amp){const k=lt-at;if(k>=0&&k<dur){const a=amp*(1-k/dur);return [Math.sin(k*73)*a,Math.cos(k*61)*a*0.6];}return [0,0];}
+const pulse=(t,at,d,a)=>t>at&&t<at+d?a*Math.sin((t-at)/d*Math.PI):0;
+let tk='';for(let k=0;k<12;k++){const a=k*30;tk+=`<line x1="0" y1="${k%3?-236:-228}" x2="0" y2="-206" stroke="${k===5?'#FF453A':'#888'}" stroke-width="${k===5?18:k%3?7:12}" stroke-linecap="round" transform="rotate(${a})"/>`;}$('tk').innerHTML=tk;
+{const R=250,a0=150*Math.PI/180,a1=359.9*Math.PI/180;const q=a=>[Math.sin(a)*R,-Math.cos(a)*R];const [x0,y0]=q(a0),[x1,y1]=q(a1);$('sec').setAttribute('d',`M0 0 L${x0} ${y0} A${R} ${R} 0 1 1 ${x1} ${y1} Z`);}
+let lastCap=-1;
+function caption(t){const k=CAPS.findIndex(c=>t>=c.s&&t<c.e);const el=$('cap');if(k<0){el.innerHTML='';lastCap=-1;return;}
+  const c=CAPS[k];if(k!==lastCap){el.innerHTML=c.words.map((w,i)=>`<span id="cw${i}">${w.t}</span>`).join('');lastCap=k;}
+  c.words.forEach((w,i)=>{const e=$('cw'+i);const n=c.words[i+1];const p=clamp((t-w.at+0.05)/0.13);const cur=t>=w.at-0.05&&(!n||t<n.at-0.05);const f0=k===0&&i===0;
+    e.style.opacity=f0?1:p;e.style.transform=`translateY(${f0?0:(1-eo(p))*34}px) scale(${cur?1.06:1})`;e.style.color=cur?'#FFD23F':'#fff';});}
+function render(t){
+  ['sA','sB','sC','sD'].forEach(s=>$(s).style.opacity=0);
+  let fl=0,fc='#FFD23F',sx=0,sy=0;$('rays').style.transform=`rotate(${t*6}deg)`;
+  if(t<T.B){
+    $('sA').style.opacity=1;
+    $('coinA').src=COIN[Math.min(82,Math.round(t*30*(69/(K.block*30))))].src;
+    $('nA').style.transform=`scale(${1.06-0.06*eo(t/0.4)+pulse(t,K.d31,0.35,0.04)+pulse(t,K.block,0.4,0.08)})`;
+    [['tp1',K.block,-9,-1],['tp2',K.block+0.13,8,1]].forEach(([id,at,rot,dir])=>{const p=clamp((t-at)/0.16);$(id).style.opacity=p>0?1:0;$(id).style.transform=`translateX(${dir*(1-eo(p))*1200}px) rotate(${rot}deg)`;});
+    if(t>=K.block+0.12&&t<K.block+0.42){fl=0.34*(1-(t-K.block-0.12)/0.3);fc='#FF453A';}
+    const a=shake(t,K.block+0.1,0.45,22);sx=a[0];sy=a[1];
+  } else if(t<T.C){
+    $('sB').style.opacity=1;const lt=t-T.B;
+    if(lt<0.22)fl=0.26*(1-lt/0.22);
+    const stage=t>=K.ten?2:t>=K.bit?1:0;
+    $('nB').textContent=stage===2?'10시간씩':stage===1?(t>=K.up?'밤 9시부터':'오후 5시부터'):'시간이 다름';
+    $('nB').style.fontSize=(stage===1&&t<K.up)?'184px':stage===2?'224px':'200px';$('nB').className='c huge '+(stage===2?'y':stage===1?(t>=K.up?'':'o'):'y');$('nB').style.color=(stage===1&&t>=K.up)?'#6EA8FF':'';
+    const at=stage===2?K.ten:stage===1?(t>=K.up?K.up:K.bit):T.B;$('nB').style.transform=`scale(${1.35-0.35*eo((t-at)/0.22)})`;
+    appear('l1',t,K.bit,0.25,'left');appear('l2',t,K.up,0.25,'right');
+    const p1=eo((t-K.bit-0.1)/0.9),p2=eo((t-K.up-0.1)/0.9);
+    $('b1').style.width=643*p1+'px';$('b1').textContent=p1>0.75?'10시간':'';$('b2').style.width=643*p2+'px';$('b2').textContent=p2>0.75?'10시간':'';
+    const ot=K.up+0.95,ov=clamp((t-ot)/0.25);$('ov').setAttribute('opacity',0.26*ov);appear('ovl',t,ot+0.05,0.25);
+    const a=shake(t,K.bit,0.3,8),b=shake(t,K.up,0.3,8),c=shake(t,K.ten,0.4,15);sx=a[0]+b[0]+c[0];sy=a[1]+b[1]+c[1];
+    if(t>=K.ten&&t<K.ten+0.28){fl=0.24*(1-(t-K.ten)/0.28);fc='#FF453A';}
+  } else if(t<T.D){
+    $('sC').style.opacity=1;const lt=t-T.C;
+    if(lt<0.22){fl=0.24*(1-lt/0.22);fc='#2ECC71';}
+    $('nC').style.transform=`scale(${1.4-0.4*eo(lt/0.28)})`;
+    appear('k1',lt,0.12,0.28,'left');appear('k2',t,K.inout-0.05,0.28,'right');
+    const s=pulse(t,K.stop,0.4,0.05);$('k2').style.transform+=` scale(${1+s})`;
+    if(t>=K.stop&&t<K.stop+0.3){fl=0.24*(1-(t-K.stop)/0.3);fc='#FF453A';}
+    const a=shake(t,K.stop,0.4,13);sx=a[0];sy=a[1];
+  } else {
+    $('sD').style.opacity=1;const lt=t-T.D;
+    if(lt<0.2)fl=0.22*(1-lt/0.2);
+    $('nD').style.transform=`scale(${1.4-0.4*eo(lt/0.26)+pulse(t,K.fin,0.35,0.05)})`;
+    const np=clamp((t-K.before)/0.22);$('nD2').style.opacity=np>0?1:0;$('nD2').style.transform=`scale(${1.7-0.7*eo(np)})`;
+    const cp=clamp((lt-0.1)/(K.before-T.D-0.1)),ce=cp*cp*(3-2*cp);$('hh').setAttribute('transform',`rotate(${150*ce})`);$('mh').setAttribute('transform',`rotate(${1800*ce})`);
+    $('sec').setAttribute('opacity',0.42*clamp((t-K.before)/0.2));const co=clamp((t-K.friend+0.16)/0.16);$('clk').style.opacity=clamp(lt/0.2)*(1-co);$('clk').style.transformOrigin='540px 1112px';$('clk').style.transform=`scale(${0.8+0.2*back(lt/0.35)+pulse(t,K.before,0.35,0.06)})`;
+    appear('share',t,K.friend,0.28);$('share').style.transform+=` scale(${t>K.friend+0.3?1+0.03*Math.sin((t-K.friend)*8):1})`;
+    appear('save',t,K.friend+0.45,0.28);appear('fol',t,K.friend+0.8,0.32,'up');
+    const a=shake(t,K.before,0.35,12);sx=a[0];sy=a[1];
+  }
+  caption(t);$('wrap').style.transform=`translate(${sx}px,${sy}px)`;$('flash').style.background=fc;$('flash').style.opacity=fl;
+}
+window.render=render;render(0);
+</script></body></html>

@@ -31,6 +31,7 @@
 - 운영 보드: https://claude.ai/artifact/Kh1QJfARVQ4N2uMA43ucx9 — 진행 상황, 체크리스트, 결정 사항
 - 30일 운영 계획 검토서: https://claude.ai/artifact/KtR8M6bPDZi7rzchS5ESni — 콘셉트, 캘린더, 규제 기준
 - 릴스 포맷 가이드: https://claude.ai/artifact/K4FAXDQuxMJoeridjmLKdV — 첫 1초 규칙, 정보형·후킹형·예능형, 소재 목록
+- 채널 성장 전략 (12/26~1/24, Wonki 님 승인 대기): https://claude.ai/artifact/XwoV9JRuzz5Szn2knbE8dj — 진단, 두 시리즈('그때 1천만 원'·'코인 알림'), 계속·전환·중단 기준, 자동화 순서
 - 주차별 계획은 매주 일요일 08:40 예약 작업이 새 문서로 만들고 운영 보드 '링크 모음'에 추가합니다.
 
 ## 바쁜 주 운영 (2026-11-29 Wonki 님 확정)
@@ -113,6 +114,7 @@
 2. **Metricool 커넥터 `createScheduledPost`로 예약**(blogId `8098130`, timezone `Asia/Seoul`, `autoPublish: true`). Metricool이 파일을 자기 서버로 옮겨 올리므로 영상 형식 문제가 없습니다.
    - 캐러셀: `instagramData.type: "POST"`, media에 이미지 주소를 순서대로. **2026-11-19부터 캐러셀은 반자동(Wonki 님 확정):** Metricool에 예약하지 않고, 게시일 19:30에 이 대화로 이미지(01~순서대로, SendUserFile attach)·복사용 캡션·안내 댓글·추천 곡·올리는 순서를 보내면 Wonki 님이 인스타 앱에서 음악을 넣어 직접 올립니다(음악 캐러셀은 릴스 탭 노출 자격). 게시 후 Windsor로 올라갔는지 확인합니다. 이미지는 그대로 posts/에 push해 기록을 남깁니다. 캐러셀마다 어울리는 곡 1~2개를 추천합니다(저장 목록 밖 곡도 가능).
    - 릴스: `type: "REEL"`, `videoThumbnailUrl`에 표지, 음원은 위 '릴스 소리' 참고.
+   - **AI 표시 필수 (2026-12-25):** AI 음성이 들어간 릴스는 `instagramData.isAiGenerated: true`로 예약합니다. 인스타는 2026-12-02부터 표시 없는 사실적인 AI 콘텐츠(사실적인 AI 음성 해설 포함)를 팔로워가 아닌 사람에게 추천하지 않고, 반복하면 프로필 전체가 추천에서 빠질 수 있습니다. 표시 자체로는 도달이 줄지 않는다고 안내합니다. 12/24까지 올린 편은 표시가 없었습니다.
    - 안내 댓글은 `firstCommentText`에 넣습니다(별도 댓글 작업 불필요).
    - 예약 전 `getScheduledPosts`로 같은 날 같은 편이 이미 있는지 확인(중복 방지). 무료 플랜은 예약 20개까지라 그 주 것만 걸어 둡니다.
    - 예약 후 응답의 `plannerUrl`을 Wonki 님에게 알려 줍니다.
