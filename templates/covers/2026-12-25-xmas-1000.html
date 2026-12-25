@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070605;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,#4d0d0a 0%,#240605 40%,#070605 70%)}
+#rays{position:absolute;left:-460px;top:-360px;width:2000px;height:2000px;opacity:.30;background:repeating-conic-gradient(from 0deg,rgba(247,160,40,.6) 0deg 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 56%)}
+.brand{position:absolute;top:172px;left:0;right:0;text-align:center;font-size:40px;font-weight:700;color:#F7931A}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.half{position:absolute;left:150px;top:262px;width:780px;height:780px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+#hL{clip-path:polygon(0 0,74% 0,66% 14%,71% 22%,58% 36%,63% 44%,46% 56%,51% 64%,36% 78%,41% 86%,30% 100%,0 100%);transform:translate(-52px,16px) rotate(-7deg)}
+#hR{clip-path:polygon(74% 0,100% 0,100% 100%,30% 100%,41% 86%,36% 78%,51% 64%,46% 56%,63% 44%,58% 36%,71% 22%,66% 14%);transform:translate(58px,-6px) rotate(8deg)}
+.pct{position:absolute;left:586px;top:268px;background:#E5281E;border:9px solid #fff;border-radius:26px;padding:2px 30px 14px;font-size:98px;font-weight:900;letter-spacing:-5px;transform:rotate(6deg);box-shadow:0 18px 36px rgba(0,0,0,.6);white-space:nowrap}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:900}
+</style></head><body><div id="bg"></div><div id="rays"></div><svg id="snow" width="1080" height="1920"></svg>
+<div class="brand">그래서비트</div>
+<svg width="1080" height="1920"><polygon points="190,880 890,880 830,800 250,800" fill="#5a0a07"/><polygon points="238,880 842,880 798,816 282,816" fill="#2c0403"/></svg>
+<img class="half" id="hL" src="coin_red_3d.png"><img class="half" id="hR" src="coin_red_3d.png">
+<svg width="1080" height="1920"><defs>
+<linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2372B"/><stop offset=".55" stop-color="#C21D14"/><stop offset="1" stop-color="#8A0E09"/></linearGradient>
+<linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98512"/><stop offset=".45" stop-color="#FFE08A"/><stop offset="1" stop-color="#D08A16"/></linearGradient></defs>
+<rect x="190" y="880" width="700" height="190" rx="18" fill="url(#bx)"/><rect x="172" y="862" width="736" height="58" rx="16" fill="#D9271C"/><rect x="172" y="908" width="736" height="14" fill="rgba(0,0,0,.28)"/>
+<rect x="484" y="862" width="112" height="208" fill="url(#rb)"/><rect x="484" y="908" width="112" height="14" fill="rgba(0,0,0,.22)"/></svg>
+<div class="pct" id="pct"></div>
+<div class="c" style="top:1092px;font-size:134px;letter-spacing:-6px"><span style="color:#F7931A">비트코인</span> <span style="color:#2ECC71">5만 달러</span></div>
+<div class="c" style="top:1290px"><span style="display:inline-block;background:#E5281E;border-radius:24px;padding:0 44px 12px;font-size:158px;letter-spacing:-7px;line-height:1.25">그래도 반토막</span></div>
+<div class="c" id="ln" style="top:1530px;font-size:62px;letter-spacing:-2px"></div>
+<script src="data.js"></script><script>
+const v=Math.round(1000*P/129236000),p=((P/129236000-1)*100).toFixed(1).replace('-','');
+document.getElementById('pct').textContent='▼'+p+'%';document.getElementById('ln').innerHTML=`작년 크리스마스 1천만 원 → <span style="color:#FFD23F">${v}만 원</span>`;
+let s='',r=5;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<90;i++)s+=`<circle cx="${R()*1080}" cy="${R()*1080}" r="${2+R()*6}" fill="#fff" opacity="${.15+R()*.5}"/>`;document.getElementById('snow').innerHTML=s</script></body></html>
