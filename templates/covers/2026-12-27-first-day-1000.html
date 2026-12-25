@@ -21,9 +21,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070605;font-fam
 <div id="rows"></div><div id="btc"></div><img id="coin" src="coin_red_3d.png">
 <div style="position:absolute;left:470px;top:1326px;font-size:146px;font-weight:900;letter-spacing:-11px;white-space:nowrap;line-height:1.16;text-shadow:0 6px 14px rgba(0,0,0,.6)">비트코인</div>
 <div id="bv" style="position:absolute;left:474px;top:1504px;font-size:102px;font-weight:900;letter-spacing:-6px;white-space:nowrap;line-height:1.15;color:#fff;text-shadow:0 6px 14px rgba(0,0,0,.6)"></div><div id="st">꼴찌</div>
-<div class="c" style="top:1704px;font-size:34px;font-weight:700;color:#aaa">2026년 1월 2일 → 주식·금 12월 24일 종가 · 배당 제외</div>
+<div class="c" id="dt" style="top:1704px;font-size:33px;font-weight:700;color:#b4b4b4"></div>
 <script src="data.js"></script><script>{
 const F=RACE[RACE.length-1],N=['SK하이닉스','삼성전자','금','엔비디아'],I=['hbm_c.png','ram_c.png','gold_c.png','gpu_c.png'],W=[172,184,172,186],Y=[2,34,6,30],L=[92,82,92,82];
 document.getElementById('rows').innerHTML=N.map((n,i)=>`<div class="row ${F[i]>=1000?'g':'r'}" style="top:${638+i*166}px"><div class="bar" style="width:${1032*F[i]/F[0]}px"></div><div class="rk">${i+1}</div><img class="ic" src="${I[i]}" style="left:${L[i]}px;top:${Y[i]}px;width:${W[i]}px"><div class="nm">${n}</div><div class="vl" style="color:${F[i]>=1000?'#fff':'#ff7d72'}"><span style="font-size:54px">${F[i]>=1000?'▲':'▼'}</span>${Math.round(F[i]).toLocaleString()}만</div></div>`).join('');
 document.getElementById('bv').innerHTML=`<span style="font-size:72px">▼</span>${Math.round(F[4])}만`;
+document.getElementById('dt').textContent=`1월 2일 → 주식·금 12/24 종가, 비트코인 ${PT} 시세 · 배당 제외`;
 }</script></body></html>

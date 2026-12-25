@@ -19,11 +19,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070605;font-fam
 <div class="c" style="top:240px;font-size:108px;letter-spacing:-6px">올해 초 <span style="color:#FFD23F">1천만 원</span>씩</div>
 <div class="c" style="top:362px;font-size:180px;letter-spacing:-11px;line-height:1.2;color:#FFD23F">내 건 몇 등?</div>
 <div id="ln"></div><div id="ll">본전 1천만 원</div><div id="cols"></div><div id="st">꼴찌</div>
-<div class="c" style="top:1704px;font-size:34px;font-weight:700;color:#aaa">2026년 1월 2일 → 주식·금 12월 24일 종가 · 배당 제외</div>
+<div class="c" id="dt" style="top:1704px;font-size:33px;font-weight:700;color:#b4b4b4"></div>
 <script src="data.js"></script><script>{
 const F=RACE[RACE.length-1],N=['<small>SK</small>하이<br>닉스','삼성<br>전자','금','엔비<br>디아','비트<br>코인'],I=['hbm_c.png','ram_c.png','gold_c.png','gpu_c.png','coin_red_3d.png'],W=[204,214,200,232,330],H=[174,97,156,113,330];
 const B=1680,S=0.506,CW=206,X=i=>9+i*214;let s='';
 F.forEach((v,i)=>{const h=v*S,t=B-h;s+=`<div class="col ${v>=1000?'g':'r'}" style="left:${X(i)}px;top:${t}px;width:${CW}px;height:${h}px"><div class="v">${Math.round(v).toLocaleString()}만</div><div class="n">${N[i]}</div>${i<4?`<div class="k" style="${i===3?'font-size:78px;bottom:8px':''}">${i+1}등</div>`:''}</div>`;});
 [0,1,2,3,4].forEach(i=>{const t=B-F[i]*S,w=W[i],x=i===4?1080-w+20:i===3?X(3)-40:X(i)+CW/2-w/2;s+=`<img class="ic" src="${I[i]}" style="left:${x}px;top:${t-H[i]+(i===4?26:14)}px;width:${w}px">`;});
 document.getElementById('cols').innerHTML=s;const y=B-1000*S;document.getElementById('ln').style.top=y-4+'px';document.getElementById('ll').style.top=y-158+'px';
-const st=document.getElementById('st');st.style.left='790px';st.style.top=B-F[4]*S-330-80+'px';}</script></body></html>
+const st=document.getElementById('st');st.style.left='790px';st.style.top=B-F[4]*S-330-80+'px';document.getElementById('dt').textContent=`1월 2일 → 주식·금 12/24 종가, 비트코인 ${PT} 시세 · 배당 제외`;
+}</script></body></html>
