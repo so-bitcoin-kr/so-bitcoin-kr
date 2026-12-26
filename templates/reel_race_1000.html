@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- 순위 경주 릴스(그때 1천만 원 비교 편). 같은 폴더에 data.js(reel_race_1000_timing.py가 만듦), coinA.png(coin_red_3d.png를 480px로), coinS.png(160px로), covers/icons의 hbm_c·ram_c·gold_c·gpu_c.png가 필요. render(t)로 30fps 렌더. 이름·출발 순서는 NM·INIT, 다른 날짜 예시는 V20과 달력 부분을 바꾼다. -->
 <html><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +20,8 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 .row{position:absolute;left:0;width:1080px;height:104px}
 .row .bg{position:absolute;left:28px;right:28px;top:0;bottom:0;border-radius:22px;background:rgba(247,147,26,.16);border:4px solid #F7931A;opacity:0}
 .row .rk{position:absolute;left:44px;top:18px;width:68px;height:68px;border-radius:50%;background:#2b2b2b;color:#fff;font-size:42px;font-weight:900;text-align:center;line-height:62px}
-.row .nm{position:absolute;left:126px;top:19px;font-size:45px;font-weight:900;letter-spacing:-3px;white-space:nowrap}
+.row .lb{position:absolute;left:122px;top:3px;width:218px;height:98px;border-radius:20px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;letter-spacing:-4px;white-space:nowrap;box-shadow:0 7px 14px rgba(0,0,0,.55);padding-bottom:0}
+.row .lb img{position:static;height:auto;filter:none}
 .row .b{position:absolute;left:352px;top:16px;height:72px;border-radius:12px;background:#2ECC71}
 .row .gh{position:absolute;left:352px;top:16px;height:72px;border-radius:12px;border:4px dashed #8a8a8a;opacity:0}
 .row .vl{position:absolute;top:18px;font-size:46px;font-weight:900;letter-spacing:-2px;white-space:nowrap}
@@ -33,8 +33,9 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 #tlf{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:#FFD23F}
 #tlk{position:absolute;top:-13px;width:36px;height:36px;border-radius:50%;background:#FFD23F;border:6px solid #111}
 #q{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:330px;font-weight:900;letter-spacing:-18px;line-height:1.1;white-space:nowrap}
-.chip{position:relative;display:flex;align-items:center;gap:16px;padding:6px 36px 12px 24px;border-radius:62px;background:#1d1d1d;border:5px solid #6a6a6a;font-size:62px;height:120px;font-weight:900;letter-spacing:-2px;white-space:nowrap}
-#chips{position:absolute;left:10px;right:10px;top:964px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px 22px}
+.chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:318px;height:204px;border-radius:34px;background:#fff;border:10px solid #fff;box-shadow:0 16px 26px rgba(0,0,0,.6);white-space:nowrap}
+.chip b{font-size:54px;font-weight:900;letter-spacing:-3px;line-height:62px}
+#chips{position:absolute;left:20px;right:20px;top:940px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 26px}
 #bills{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
 .bill{position:absolute;width:176px;height:176px;border-radius:26px;background:linear-gradient(150deg,#FFE58F,#F7B733 55%,#C98512);border:5px solid #fff2c4;color:#3a2300;text-align:center;font-weight:900;font-size:62px;line-height:158px;letter-spacing:-3px;box-shadow:0 12px 20px rgba(0,0,0,.55)}
 .hole{position:absolute;width:176px;height:176px;border-radius:26px;border:5px dashed #6b2a26;opacity:0}
@@ -111,21 +112,21 @@ $('src').textContent=`주식·금 12/24 종가 · 비트코인 ${PT} 업비트 �
 // 계단
 const SX=60,SW=192,SY=[960,1030,1100,1170,1240];
 const IC=['hbm_c.png','ram_c.png','gold_c.png','gpu_c.png','coinS.png'],IA=[628/536,620/282,605/471,612/299,1]; // 가로÷세로
-const OW=[148,176,150,180],OH=OW.map((w,i)=>w/IA[i]);
+const OS=['','logo/p_ss.png','gold_c.png','logo/p_nv.png'],OW=[172,190,152,184],OH=[128,190*310/768,152*471/605,184*464/617];
 {let s='<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#141414"/></linearGradient><linearGradient id="sr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C21D14"/><stop offset="1" stop-color="#3a0705"/></linearGradient></defs>';
- SY.forEach((y,i)=>{const x=SX+SW*i,nm=['','삼성전자','금','엔비디아','비트코인'][i];s+=`<rect x="${x}" y="${y}" width="${SW}" height="${1412-y}" fill="url(#${i===4?'sr':'sg'})"/><rect x="${x}" y="${y}" width="${SW}" height="12" fill="${i===4?'#FF6A5E':i?'#777':'#FFD23F'}"/><text x="${x+SW/2}" y="${y+64}" font-size="46" font-weight="900" letter-spacing="-3" text-anchor="middle" fill="#fff">${nm}</text><text x="${x+SW/2}" y="${i===4?1384:y+138}" font-size="60" font-weight="900" text-anchor="middle" fill="${i===4?'#fff':i?'#b8b8b8':'#FFD23F'}" id="sl${i}">${i+1}등</text>`;});
+ SY.forEach((y,i)=>{const x=SX+SW*i,nm=['','','금','','비트코인'][i];s+=`<rect x="${x}" y="${y}" width="${SW}" height="${1412-y}" fill="url(#${i===4?'sr':'sg'})"/><rect x="${x}" y="${y}" width="${SW}" height="12" fill="${i===4?'#FF6A5E':i?'#777':'#FFD23F'}"/><text x="${x+SW/2}" y="${y+64}" font-size="46" font-weight="900" letter-spacing="-3" text-anchor="middle" fill="#fff">${nm}</text><text x="${x+SW/2}" y="${i===4?1384:i===2?y+138:y+108}" font-size="60" font-weight="900" text-anchor="middle" fill="${i===4?'#fff':i?'#b8b8b8':'#FFD23F'}" id="sl${i}">${i+1}등</text>`;});
  $('st').innerHTML=s;
- $('on').innerHTML=[0,1,2,3].map(i=>`<img id="ob${i}" src="${IC[i]}" style="position:absolute;width:${OW[i]}px;left:${SX+SW*i+SW/2-OW[i]/2}px;top:${SY[i]-OH[i]+8}px;filter:${i?'drop-shadow(0 10px 10px rgba(0,0,0,.6))':'brightness(0) drop-shadow(0 0 10px #FFD23F)'}">`).join('')+`<div style="position:absolute;left:${SX}px;width:${SW}px;top:${SY[0]-OH[0]-6}px;text-align:center;font-size:104px;font-weight:900;color:#FFD23F;line-height:1.2">?</div>`;}
+ $('on').innerHTML=[0,1,2,3].map(i=>{const st=`position:absolute;width:${OW[i]}px;left:${SX+SW*i+SW/2-OW[i]/2}px;top:${SY[i]-OH[i]+(i===2?8:2)}px;`;return i?`<img id="ob${i}" src="${OS[i]}" style="${st}filter:drop-shadow(0 10px 10px rgba(0,0,0,.6))">`:`<div id="ob0" style="${st}height:${OH[0]}px;border-radius:20px;background:#fff;color:#E5281E;text-align:center;font-size:108px;font-weight:900;line-height:118px;box-shadow:0 0 26px rgba(255,210,63,.8)">?</div>`;}).join('');}
 const HOP=[0.12,0.36,0.60,0.84,1.10]; // 각 계단에 닿는 시각(0번은 출발)
 function coinPos(t){const x=i=>SX+SW*i+SW/2,y=i=>i===4?SY[4]-106:SY[i]-OH[i]-92;
   if(t<HOP[0])return [x(0),y(0)-10*Math.sin(t/HOP[0]*Math.PI)];
   for(let i=0;i<4;i++)if(t<HOP[i+1]){const p=(t-HOP[i])/(HOP[i+1]-HOP[i]);return [x(i)+(x(i+1)-x(i))*p,y(i)+(y(i+1)-y(i))*p-Math.sin(p*Math.PI)*70];}
   const k=t-HOP[4];return [x(4),y(4)-(k<0.22?Math.sin(k/0.22*Math.PI)*34:0)];}
 // 이름표
-$('chips').innerHTML=NM.map((n,i)=>`<div class="chip" id="ch${i}" style="${i===BT?'border-color:#F7931A;color:#F7931A':''}"><img src="${IC[i]}" style="height:${i===BT?92:i%2?62:86}px;margin-top:6px">${n}</div>`).join('');
+$('chips').innerHTML=NM.map((n,i)=>`<div class="chip" id="ch${i}">${i===2||i===BT?`<img src="${i===2?'gold_c.png':'coinA.png'}" style="height:${i===2?112:118}px"><b style="color:${i===2?'#8a5a00':'#D9720A'}">${n}</b>`:`<img src="logo/${['sk','ss2','','nv'][i]}.png" style="width:${[262,282,0,196][i]}px">`}</div>`).join('');
 // 순위 막대
-const RW=[108,126,108,128,100];
-$('rows').innerHTML=NM.map((n,i)=>`<div class="row" id="rw${i}"><div class="bg" id="bg${i}"></div><div class="rk" id="rk${i}"></div><div class="nm" style="${i===BT?'color:#F7931A':''}">${n}</div><div class="gh" id="gh${i}"></div><div class="b" id="b${i}"></div><img id="${i===BT?'cS':'rn'+i}" src="${IC[i]}" style="width:${RW[i]}px;height:${RW[i]/IA[i]}px;top:${52-RW[i]/IA[i]/2}px"><div class="vl" id="vl${i}"></div><div class="pc" id="pc${i}"></div></div>`).join('');
+const RW=[108,126,108,128,100],LC=['#fff','#fff','#FFD23F','#fff','#F7931A'],LB=['<img src="logo/sk.png" style="width:160px">','<img src="logo/ss2.png" style="width:200px">','금','<img src="logo/nv.png" style="width:114px">','비트코인'];
+$('rows').innerHTML=NM.map((n,i)=>`<div class="row" id="rw${i}"><div class="bg" id="bg${i}"></div><div class="rk" id="rk${i}"></div><div class="lb" style="background:${LC[i]}">${LB[i]}</div><div class="gh" id="gh${i}"></div><div class="b" id="b${i}"></div><img id="${i===BT?'cS':'rn'+i}" src="${IC[i]}" style="width:${RW[i]}px;height:${RW[i]/IA[i]}px;top:${52-RW[i]/IA[i]/2}px"><div class="vl" id="vl${i}"></div><div class="pc" id="pc${i}"></div></div>`).join('');
 const X0=352,R0=796,RH=120,INIT=[4,3,1,2,0]; // 출발선 순서(비트코인이 맨 위)
 $('bills').innerHTML=[...Array(10)].map((_,j)=>{const x=60+(j%5)*196,y=966+Math.floor(j/5)*200;return `<div class="hole" id="ho${j}" style="left:${x}px;top:${y}px"></div><div class="bill" id="bi${j}" style="left:${x}px;top:${y}px">100만</div>`}).join('');
 const HIT=K.peak+0.34,NOW=K.now+0.55;
@@ -157,7 +158,7 @@ function render(t){
   } else if(t<K.this-0.06){ // 1등은?
     $('sB').style.opacity=1;const lt=t-T.B;flash(T.B,0.2,0.3,'#FFD23F');
     const at=K.first-0.05,p=clamp((t-T.B)/0.2);$('qw').style.transformOrigin='540px 700px';$('qw').style.transform=`scale(${0.7+0.3*back(p)+pulse(t,at,0.3,0.12)}) rotate(${Math.sin(lt*16)*2.2}deg)`;
-    NM.forEach((_,i)=>{const e=$('ch'+i),a=clamp((lt-0.05-i*0.05)/0.2);e.style.opacity=a>0?1:0;const hot=Math.floor(lt*14)%5===i;e.style.transform=`translateY(${(1-eo(a))*120}px) scale(${hot?1.1:1})`;e.style.background=hot?'#FFD23F':'#1d1d1d';e.style.color=hot?'#111':(i===BT?'#F7931A':'#fff');});
+    NM.forEach((_,i)=>{const e=$('ch'+i),a=clamp((lt-0.05-i*0.05)/0.2);e.style.opacity=a>0?1:0;const hot=Math.floor(lt*14)%5===i;e.style.transform=`translateY(${(1-eo(a))*120}px) scale(${hot?1.1:1})`;e.style.borderColor=hot?'#FFD23F':'#fff';e.style.zIndex=hot?2:1;e.style.boxShadow=hot?'0 0 50px 12px rgba(255,210,63,.75)':'0 16px 26px rgba(0,0,0,.6)';});
     add(shake(t,at,0.3,10));
   } else if(t<T.E){ // 순위 경주
     $('sC').style.opacity=1;const a0=K.this-0.06;flash(a0,0.18,0.24,'#fff');
