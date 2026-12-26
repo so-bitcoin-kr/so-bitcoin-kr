@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#060505;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,#6b140b 0%,#260805 42%,#060505 74%)}
+#rays{position:absolute;left:-460px;top:-360px;width:2000px;height:2000px;opacity:.2;background:repeating-conic-gradient(from 0deg,rgba(255,150,63,.6) 0deg 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 62%)}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:900}
+.box{display:inline-block;background:#E5281E;border-radius:30px;padding:0 34px 20px 28px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+svg{position:absolute;left:0;top:0;filter:drop-shadow(0 24px 24px rgba(0,0,0,.7))}
+#co{position:absolute;left:305px;top:380px;width:470px;filter:drop-shadow(0 34px 34px rgba(0,0,0,.8))}
+</style></head><body><div id="bg"></div><div id="rays"></div>
+<div class="c" style="top:180px;font-size:38px;font-weight:700;color:#F7931A">그래서비트</div>
+<svg width="1080" height="1920"><defs><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#8d120b"/><stop offset=".35" stop-color="#ff5a4e"/><stop offset=".75" stop-color="#d2231a"/><stop offset="1" stop-color="#7a0f08"/></linearGradient></defs>
+<path d="M110 262 h210 v330 h100 L215 812 L10 592 h100 Z" fill="url(#r)" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M760 262 h210 v500 h100 L865 1000 L660 762 h100 Z" fill="url(#r)" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<g font-family="Noto Sans CJK KR" font-weight="900" fill="#fff" text-anchor="middle"><text x="215" y="356" font-size="80" letter-spacing="-3">2025</text><text x="865" y="356" font-size="80" letter-spacing="-3">2026</text></g></svg>
+<img id="co" src="../kit/coin_red.png">
+<div class="c" style="top:1044px;font-size:132px;letter-spacing:-8px;line-height:1.2">비트코인 <span style="color:#FFD23F">사상 처음</span></div>
+<div class="c" style="top:1226px;font-size:168px;letter-spacing:-11px;line-height:1.22"><span class="box">2년 연속 하락</span></div>
+<div class="c" id="m" style="top:1476px;font-size:78px;letter-spacing:-4px"></div>
+<div class="c" id="dt" style="top:1700px;font-size:34px;font-weight:700;color:#b4b4b4"></div>
+<script src="../kit/px.js"></script><script>{
+const day=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(2017,8,25))/864e5),J=day(2027,1,1),PN=O[J]||P/1e4;
+document.getElementById('m').innerHTML=`2년 전 1천만 원 → <span style="color:#FF6A5E">${Math.round(1000*PN/O[day(2025,1,1)])}만</span>`;document.getElementById('dt').textContent=`매년 1월 1일 오전 9시 업비트 시세 · ${O[J]?'2027년 1월 1일 확정':PT+' 시세'}`;
+}</script></body></html>

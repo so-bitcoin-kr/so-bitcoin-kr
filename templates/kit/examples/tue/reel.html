@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../kit/kit.css"><style>
+#cv{position:absolute;left:0;top:0;z-index:1}
+#st{position:absolute;z-index:6;font-size:128px;font-weight:900;letter-spacing:-8px;line-height:1.15;color:#fff;background:#E5281E;border:10px solid #fff;border-radius:28px;padding:0 38px 14px 28px;opacity:0;white-space:nowrap;box-shadow:0 24px 46px rgba(0,0,0,.7)}
+.bar{position:absolute;left:300px;height:112px;border-radius:18px}
+.bl{position:absolute;left:56px;font-size:62px;font-weight:900;letter-spacing:-3px;line-height:104px;white-space:nowrap}
+.bv{position:absolute;font-size:60px;font-weight:900;letter-spacing:-3px;line-height:104px;white-space:nowrap}
+#box{position:absolute;left:70px;right:70px;top:1262px;height:140px;border-radius:70px;background:#1a1a1a;border:6px solid #F7931A;opacity:0;z-index:5}
+#tx{position:absolute;left:50px;top:26px;font-size:54px;font-weight:700;white-space:nowrap;letter-spacing:-2px}
+#sd{position:absolute;right:16px;top:14px;width:100px;height:100px;border-radius:50%;background:#F7931A}
+</style></head><body><div id="wrap">
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div class="c l1" id="l1"></div><div class="c huge" id="hu"></div><div class="c sub" id="sb"></div><div id="st"></div>
+<div class="sc" id="sF"><div id="bars"></div><div id="box"><div id="tx"></div><div id="sd"><svg width="88" height="88"><path d="M22 46 L68 22 L56 68 L42 52 Z" fill="#111"/><path d="M42 52 L68 22" stroke="#F7931A" stroke-width="4"/></svg></div></div>
+<div class="next" id="nx" style="top:648px;opacity:0">목요일 저녁 8시 · 월급날마다 나눠 샀다면?</div></div>
+<img id="ci" src="../kit/coin_gold.png" style="display:none"><img id="cr" src="../kit/coin_red.png" style="display:none"><img id="cg" src="../kit/coin_green.png" style="display:none">
+</div><script src="t.js"></script><script src="../kit/px.js"></script><script src="../kit/kit.js"></script><script>
+setup({series:'그때 1천만 원',color:'#F7931A',src:`업비트 하루 최고가 기준 · 현재가 ${PT} · 배당·수수료·세금 제외`.replace('배당·',''),foot:'과거 가격이 미래 수익을 보장하지 않습니다 · 투자 권유가 아닙니다'});
+const day=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(2017,8,25))/864e5),TD=H.length-1,PN=P/1e4,POST=day(2026,12,29);
+H[TD]=PN; // 마지막 점은 현재가
+const C=[{a:day(2018,1,6),b:day(2020,12,26)},{a:day(2021,11,9),b:day(2024,2,28)},{a:day(2025,10,9),b:TD}];C.forEach(c=>c.p=H[c.a]);
+const ym=n=>{const m=Math.floor(n/30.44),y=Math.floor(m/12),r=m%12;return (y?`${y}<small>년</small> `:'')+`${r}<small>개월</small>`;};
+const L=Math.log10,cam=(x0,x1,p0,p1)=>[x0,x1,L(p0),L(p1)];
+const CA=cam(day(2025,5,20),day(2027,2,10),4400,23500),CB=cam(day(2017,7,1),day(2027,8,1),240,42000),CC=cam(day(2017,10,20),day(2021,2,10),290,4900),CD=cam(day(2021,7,10),day(2024,5,10),1650,12500),CE=cam(day(2025,5,20),day(2027,6,10),4400,23500);
+const KF=[[-9,CA],[K.but-0.05,CB],[K.c1-0.1,CC],[K.c2-0.1,CD],[K.c3-0.1,CE]];
+const X0=50,X1=1030,Y0=1396,Y1=752;let cm=CA;
+const camAt=t=>{let i=KF.length-1;while(KF[i][0]>t)i--;if(i===0)return KF[0][1];const p=io((t-KF[i][0])/0.45);return KF[i][1].map((v,j)=>lerp(KF[i-1][1][j],v,p));};
+const X=d=>X0+(d-cm[0])/(cm[1]-cm[0])*(X1-X0),Y=p=>Y0-(L(p)-cm[2])/(cm[3]-cm[2])*(Y0-Y1);
+const pr=x=>{const a=clamp(Math.floor(x),0,TD),b=Math.min(TD,a+1),f=clamp(x-a);return H[a]*(1-f)+H[b]*f;};
+const g=$('cv').getContext('2d');
+function curve(a,b,st){g.beginPath();const s=Math.max(1,Math.floor((cm[1]-cm[0])/1400));for(let d=Math.max(0,Math.floor(a));d<=b;d+=s){const x=X(d),y=Y(H[Math.min(TD,Math.floor(d))]);st&&d<=a+s?g.moveTo(x,y):g.lineTo(x,y);}g.lineTo(X(b),Y(pr(b)));}
+function under(c,x){if(x<=c.a)return;g.save();curve(c.a,x,true);g.lineTo(X(x),Y(c.p));g.lineTo(X(c.a),Y(c.p));g.closePath();const q=g.createLinearGradient(0,Y1,0,Y0);q.addColorStop(0,'rgba(255,69,58,.16)');q.addColorStop(1,'rgba(255,69,58,.62)');g.fillStyle=q;g.fill();g.restore();}
+function line(a,b,col,w){if(b<=a)return;curve(a,b,true);g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke();}
+function dash(c,x,lab,al){g.save();g.globalAlpha=al;g.setLineDash([20,16]);g.lineWidth=6;g.strokeStyle='#fff';g.beginPath();g.moveTo(X(c.a),Y(c.p));g.lineTo(x,Y(c.p));g.stroke();g.setLineDash([]);if(lab){g.font='900 40px "Noto Sans CJK KR"';g.fillStyle='#fff';g.textAlign='right';g.fillText(lab,x-6,Y(c.p)-20);}g.restore();}
+function roll(x,R,img,t){const w=Math.max(1,(cm[1]-cm[0])/220);let m=0;for(let k=-2;k<=2;k++)m=Math.max(m,pr(clamp(x+k*w,0,TD)));const cx=X(x),cy=Y(m)-R+6;g.save();g.translate(cx,cy);g.rotate((cx-X0)/R*1.25);g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=26;g.shadowOffsetY=14;g.drawImage(img,-R,-R,R*2,R*2);g.restore();return [cx,cy];}
+function txt(s,x,y,f,c,al){g.font=f;g.fillStyle=c;g.textAlign=al||'center';g.lineWidth=12;g.strokeStyle='rgba(0,0,0,.85)';g.lineJoin='round';g.strokeText(s,x,y);g.fillText(s,x,y);}
+$('bars').innerHTML=[['2018년',1085,'#2ECC71'],['2021년',841,'#2ECC71'],['이번',POST-C[2].a,'#FF453A']].map((b,i)=>`<div class="bl" id="bl${i}" style="top:${760+i*156}px;${i===2?'color:#FFD23F':''}">${b[0]}</div><div class="bar" id="ba${i}" style="top:${760+i*156}px;background:${b[2]};width:0"></div><div class="bv" id="bv${i}" style="top:${760+i*156}px"></div>`).join('')+`<div id="ext" style="position:absolute;top:1072px;height:112px;border-radius:0 18px 18px 0;border:6px dashed #FF453A;border-left:none;opacity:0;text-align:center;font-size:74px;font-weight:900;color:#FF453A;line-height:92px">?</div>`;
+const S5=K.warn-0.08;
+function draw(t){
+  cm=camAt(t);g.clearRect(0,0,1080,1920);const F=t>=S5;$('sF').style.opacity=F?1:0;$('cv').style.opacity=F?0:1;
+  let a='',h='',s='',col='#fff',big=234,at=0,sc=0;$('sb').style.opacity=1;$('st').style.opacity=0;
+  if(!F){
+    g.save();g.beginPath();g.rect(0,700,1080,720);g.clip();
+    curve(Math.max(0,cm[0]-20),Math.min(TD,cm[1]),true);g.lineTo(X(Math.min(TD,cm[1])),1420);g.lineTo(X(Math.max(0,cm[0]-20)),1420);g.closePath();const q=g.createLinearGradient(0,760,0,1410);q.addColorStop(0,'rgba(247,147,26,.20)');q.addColorStop(1,'rgba(247,147,26,.02)');g.fillStyle=q;g.fill();
+    line(Math.max(0,cm[0]-20),Math.min(TD,cm[1]),'#6a4a1e',9);g.restore();
+    if(t<K.but-0.05){ // 최고점에서 굴러떨어짐
+      const p=io((t-0.05)/(K.three-0.05)),x=lerp(C[2].a,TD,p);under(C[2],x);line(C[2].a,x,'#FF453A',13);dash(C[2],1030,'산 가격',1);
+      roll(x,92,p>0.05?$('cr'):$('ci'),t);const v=1000*pr(x)/C[2].p;a='<span class="o">비트코인 최고점</span>에 산 1천만 원';h=`${fm(t<0.05?1000:v)}<small>만 원</small>`;col=v<985?'#FF453A':'#fff';at=K.three;const k=seg(t,K.three,0.2);s=`<span class="r">▼${(100-PN/C[2].p*100).toFixed(1)}%</span>`;$('sb').style.opacity=k;
+      shake(t,K.three,0.4,20);flash(t,K.three,0.25,0.35,'#FF453A');sc=pulse(t,K.three,0.3,0.09);
+    } else if(t<K.c1-0.1){ // 전체 그래프
+      $('sb').style.opacity=1;C.forEach((c,i)=>{const e=eo((t-K.but-0.25-0.12*i)/0.25);if(i<2){const u=lerp(c.a,c.b,io((t-K.fin+0.1)/0.5));under(c,u);line(c.a,u,'#2ECC71',12);dash(c,X(c.b),'',e);}else{under(c,TD);line(c.a,TD,'#FF453A',12);}
+        g.save();g.globalAlpha=e;txt(['2018년','2021년','2025년'][i],X(c.a),Y(c.p)-28-(1-e)*50,'900 50px "Noto Sans CJK KR"',i===2?'#FF453A':'#FFD23F');
+        if(i<2){const z=seg(t,K.even-0.05+0.12*i,0.2);if(z>0){const cx=X(c.b),cy=Y(c.p),r=44*back(z);g.beginPath();g.arc(cx,cy,r,0,7);g.fillStyle='#2ECC71';g.fill();g.lineWidth=11;g.strokeStyle='#fff';g.lineCap='round';g.beginPath();g.moveTo(cx-19,cy+1);g.lineTo(cx-5,cy+16);g.lineTo(cx+21,cy-15);if(z>0.4)g.stroke();}}g.restore();});
+      roll(TD,54,$('cr'),t);const ev=t>=K.fin-0.05;a=ev?'결국':'그런데 <span class="y">지난 두 번</span>은';h=ev?'본전이 왔다':'어땠을까';big=ev?204:214;col=ev?'#2ECC71':'#FFD23F';at=ev?K.even:K.two;sc=pulse(t,at,0.3,0.08);s=ev?'걸린 시간은 서로 달랐습니다':'';flash(t,K.but-0.05,0.2,0.25,'#FFD23F');flash(t,K.even,0.25,0.25,'#2ECC71');
+    } else { // 한 번씩
+      const i=t<K.c2-0.1?0:t<K.c3-0.1?1:2,c=C[i],s0=[K.c1,K.c2,K.c3][i]+0.12,s1=[K.c1y+0.55,K.c2y+0.55,K.c3y+0.35][i],p=io((t-s0)/(s1-s0)),x=lerp(c.a,c.b,p),end=[c.b-c.a,c.b-c.a,POST-c.a][i],n=end*p;
+      under(c,x);line(c.a,x,p>=1&&i<2?'#2ECC71':'#FF453A',13);dash(c,i===2?1030:X(c.b)+30,i===2?'산 가격':'',1);
+      txt(['2018년 1월','2021년 11월','2025년 10월'][i],clamp(X(c.a),170,900),Y(c.p)-34,'900 46px "Noto Sans CJK KR"','#FFD23F');
+      const [cx,cy]=roll(x,84,p>=1&&i<2?$('cg'):$('cr'),t);if(i<2&&p>=1){const z=back(seg(t,s1,0.2));g.save();g.translate(cx-255,Y(c.p)-34);g.scale(z,z);txt('본전!',0,0,'900 92px "Noto Sans CJK KR"','#2ECC71');g.restore();}
+      a=`<span class="y">${['2018년','2021년','이번'][i]} 최고점</span>${i===2?'은 지금':'에서 본전까지'}`;h=ym(n);col=i===2?'#FF453A':p>=1?'#2ECC71':'#fff';s=`${fm(n)}일${i===2?'째':''}`;at=s1;sc=pulse(t,s1,0.3,0.09);big=i===2?214:210;
+      if(i<2){flash(t,s1,0.25,0.3,'#2ECC71');shake(t,s1,0.2,8);}
+      if(i===2){slam($('st'),seg(t,K.yet-0.05,0.16),-7,2.2);$('st').textContent='아직';$('st').style.left='600px';$('st').style.top='930px';shake(t,K.yet+0.06,0.4,20);flash(t,K.yet+0.06,0.25,0.35,'#FF453A');if(t>K.yet+0.1){s=`지금 값의 <span class="y">${(c.p/PN).toFixed(1)}배</span>가 돼야 본전`;}}
+      flash(t,[K.c1,K.c2,K.c3][i]-0.1,0.16,0.18,'#fff');}
+  } else {
+    const ask=t>=K.ask-0.06,cmt=t>=K.cmt-0.05,mx=1085,W=470;flash(t,S5,0.18,0.22,'#fff');
+    a=ask?(cmt?'언제 샀는지':'당신은 비트코인을'):'이번에도 온다는';h=ask?(cmt?'댓글로':'언제 샀나요?'):'보장은 없다';big=ask&&!cmt?178:cmt?234:200;col=ask?'#FFD23F':'#fff';at=ask?(cmt?K.cmt:K.ask):K.grt;sc=0.3*(1-eo((t-(ask?at:S5)+0.05)/0.2))+(ask?0:pulse(t,K.grt,0.3,0.08));
+    [1085,841,POST-C[2].a].forEach((d,i)=>{const p=eo((t-S5-0.06*i)/0.4),w=W*d/mx*p,y=760+i*156;$('ba'+i).style.width=w+'px';$('bl'+i).style.opacity=clamp(p*2);$('bv'+i).style.left=(i===2?300+W+18:300+w+18)+'px';$('bv'+i).textContent=`${fm(d*p)}일${i===2?'째':''}`;$('bv'+i).style.color=i===2?'#FF453A':'#fff';});
+    const w2=W*(POST-C[2].a)/mx,e=$('ext');e.style.left=300+w2-8+'px';e.style.width=(W-w2+8)*eo((t-K.grt)/0.3)+'px';e.style.opacity=t>K.grt?0.7+0.3*Math.sin(t*9):0;$('bars').style.transform=`translateY(${ask?-6:0}px)`;
+    const b=seg(t,K.ask,0.25);$('box').style.opacity=b;$('box').style.transform=`translateY(${(1-eo(b))*120}px)`;const full='2021년 11월에 샀어요',n=Math.floor(seg(t,K.ask+0.2,0.9)*full.length);$('tx').innerHTML=full.slice(0,n)+(Math.floor(t*5)%2?'<span class="o">|</span>':'');$('sd').style.transform=`scale(${1+(t>K.cmt+0.4?0.08*Math.sin((t-K.cmt)*10):0)})`;
+    pop($('nx'),seg(t,K.cmt+0.1,0.2),{pre:'translateX(-50%)'});
+  }
+  $('l1').innerHTML=a;$('hu').innerHTML=h;$('hu').style.color=col;$('hu').style.fontSize=big+'px';$('hu').style.top=372+(234-big)*0.5+'px';$('hu').style.transform=`scale(${1+sc})`;$('sb').innerHTML=F?'':s;
+}
+const E1=[K.c1y+0.55,K.c2y+0.55];
+const SFX=[['slide',0.05,0.05,1100,300,1.6],...[...Array(9)].map((_,i)=>['tick',0.15+i*0.18,0.05,2600-i*170]),['thud',K.three,0.5],['crack',K.three+0.02,0.12],['whoosh',K.but-0.12,0.12,0.45],['ding',K.even,0.09,1480],['ding',K.even+0.12,0.08,1976],
+ ['whoosh',K.c1-0.15,0.10,0.35],['slide',K.c1+0.1,0.04,500,900,1.2],['ding',E1[0],0.10,1760],['whoosh',K.c2-0.15,0.10,0.35],['slide',K.c2+0.1,0.04,500,900,1.2],['ding',E1[1],0.10,1760],['whoosh',K.c3-0.15,0.10,0.35],['thud',K.yet+0.04,0.5],
+ ['whoosh',S5-0.08,0.10],['knock',K.grt,0.22,130],['pop',K.ask,0.15],...[...Array(10)].map((_,i)=>['tick',K.ask+0.22+0.085*i,0.035,i%3?2300:1800]),['ding',K.cmt+0.05,0.09,1568],['ding',K.cmt+0.15,0.07,2093]];
+render(0);
+</script></body></html>

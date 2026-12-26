@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../kit/kit.css"><style>
+#cv{position:absolute;left:0;top:0}
+.cd{position:absolute;border-radius:18px;background:linear-gradient(90deg,#8d120b,#ff4a3f 35%,#c21d14 75%,#7a0f08);box-shadow:0 20px 34px rgba(0,0,0,.6)}
+.wk{position:absolute;width:12px;background:#ff6a5e;border-radius:6px}
+.lb{position:absolute;font-weight:900;text-align:center;white-space:nowrap}
+.tr{position:absolute;left:0;width:1080px;height:150px}
+.ti{position:absolute;top:0;width:392px;height:146px;border-radius:28px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:20px;font-size:78px;letter-spacing:-3px;color:#fff;box-shadow:0 12px 22px rgba(0,0,0,.55),inset 0 5px 0 rgba(255,255,255,.28);opacity:0;backface-visibility:hidden}
+.dnn{background:linear-gradient(180deg,#ff5247,#b81a10)}.upp{background:linear-gradient(180deg,#38df80,#128a45)}.qq{background:linear-gradient(180deg,#5a5a5a,#2a2a2a)}
+.ar{position:absolute;left:490px;top:12px;width:100px;text-align:center;font-size:88px;font-weight:900;color:#fff;opacity:0;line-height:1.2}
+#st{position:absolute;z-index:6;font-size:150px;font-weight:900;letter-spacing:-9px;line-height:1.15;color:#fff;background:#E5281E;border:11px solid #fff;border-radius:30px;padding:0 42px 16px 32px;opacity:0;white-space:nowrap;box-shadow:0 24px 46px rgba(0,0,0,.7)}
+#capb{position:absolute;left:170px;top:930px;width:740px;height:330px;border-radius:165px;background:linear-gradient(180deg,#cfd6df,#8b95a3 45%,#4c5561);box-shadow:0 36px 60px rgba(0,0,0,.75),inset 0 10px 0 rgba(255,255,255,.5)}
+#capw{position:absolute;left:60px;right:60px;top:54px;height:222px;border-radius:111px;background:radial-gradient(circle at 50% 30%,#3b2a10,#0d0a06);box-shadow:inset 0 10px 26px #000;overflow:hidden}
+#capl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:111px;background:linear-gradient(180deg,#dfe5ec,#98a2b0 50%,#5a6470);color:#111;font-size:74px;font-weight:900;letter-spacing:-3px;text-align:center;line-height:206px;white-space:nowrap}
+</style></head><body><div id="wrap">
+<div class="c l1" id="l1"></div><div class="c huge" id="hu"></div><div class="c sub" id="sb"></div><div id="st">깨짐</div>
+<div class="sc" id="sA"><div id="gh" style="position:absolute;border:8px dashed #a8322a;border-radius:18px;text-align:center;font-weight:900;font-size:230px;color:#a8322a;background:rgba(255,69,58,.08)">?</div><div class="wk" id="w0"></div><div class="cd" id="c0"></div><div class="wk" id="w1"></div><div class="cd" id="c1"></div><div class="lb" id="y0" style="left:60px;width:420px;font-size:80px;letter-spacing:-3px">2025년</div><div class="lb" id="y1" style="left:580px;width:420px;font-size:80px;letter-spacing:-3px">2026년</div><div class="lb r" id="p0" style="left:60px;width:420px;font-size:112px;letter-spacing:-6px"></div><div class="lb" id="p1" style="left:560px;width:460px;font-size:124px;letter-spacing:-8px;color:#fff;text-shadow:0 6px 14px rgba(0,0,0,.7)"></div><img id="ca" src="../kit/coin_red.png" style="position:absolute;width:300px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.75))"></div>
+<div class="sc" id="sB"></div>
+<div class="sc" id="sE"><canvas id="cv" width="1080" height="1920"></canvas></div>
+<div class="sc" id="sF"><div class="lb" style="left:0;width:1080px;top:790px;font-size:62px;letter-spacing:-2px">2년 전 1천만 원, 오늘 <span class="r" id="fv"></span></div><div id="capb"><div id="capw"><img src="../kit/coin_gold.png" id="cc" style="position:absolute;left:220px;top:16px;width:190px"><div id="capl">2028년 1월 1일 열기</div></div></div><div class="next" id="nx" style="top:1320px;opacity:0">내일 저녁 8시 · 해외 거래소 코인, 국세청으로</div></div>
+<img id="ci" src="../kit/coin_red.png" style="display:none">
+</div><script src="t.js"></script><script src="../kit/px.js"></script><script src="../kit/kit.js"></script><script>
+const day=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(2017,8,25))/864e5),J=day(2027,1,1),TD=Math.min(H.length-1,J),PN=O[J]||P/1e4,done=!!O[J],A25=O[day(2025,1,1)],A26=O[day(2026,1,1)];
+setup({series:'그때 1천만 원',color:'#F7931A',src:`매년 1월 1일 오전 9시 업비트 시세 · 2014·2015년은 달러 기준 · ${done?'1/1 오전 9시':PT+' 시세'}`,foot:'과거 가격이 미래 수익을 보장하지 않습니다 · 투자 권유가 아닙니다'});
+const g25=(1-A26/A25)*100,g26=(1-PN/A26)*100,V=1000*PN/A25;
+$('p0').textContent='▼'+g25.toFixed(1)+'%';$('p1').textContent='▼'+g26.toFixed(1)+'%';$('fv').textContent=fm(V)+'만 원';
+const Yv=v=>806+(A25-v)/(A25-Math.min(PN,6000)*0.97)*530;
+const R=[['2014','2015','y14'],['2018','2019','y18'],['2022','2023','y22'],['2025','2026','rule']];
+$('sB').innerHTML=R.map((r,i)=>`<div class="tr" id="tr${i}" style="top:${742+i*166}px"><div class="ti dnn" id="a${i}" style="left:76px">${r[0]}<span>▼</span></div><div class="ar" id="r${i}">→</div><div class="ti ${i===3?'qq':'upp'}" id="b${i}" style="left:612px">${r[1]}<span>${i===3?'?':'▲'}</span></div></div>`).join('');
+const S2=K.but-0.05,S5=K.ago-0.1,S6=K.ny-0.08,g=$('cv').getContext('2d');
+function txt(s,x,y,f,c,al){g.font=f;g.fillStyle=c;g.textAlign=al||'center';g.lineWidth=12;g.strokeStyle='rgba(0,0,0,.85)';g.lineJoin='round';g.strokeText(s,x,y);g.fillText(s,x,y);}
+function flip(e,q){q=clamp(q);e.style.opacity=q>0?1:0;e.style.transform=`perspective(900px) rotateX(${(1-eo(q))*-90}deg) scale(${1+0.12*Math.sin(clamp(q)*Math.PI)})`;}
+function draw(t){
+  let a='',h='',s='',col='#fff',big=234,sc=0;$('sb').style.opacity=1;$('st').style.opacity=0;
+  if(t<S2){show('sA');const p0=t<0.02?0.35:clamp(0.35+0.65*io(t/0.62)),p1=ei((t-0.72)/(K.fell+0.05-0.72)),bw=340;
+    const y25a=Yv(A25),y25b=lerp(y25a+20,Yv(A26),p0),y26a=Yv(A26),y26b=lerp(y26a,Yv(PN),p1);
+    const c0=$('c0').style,c1=$('c1').style;c0.left='100px';c0.width=bw+'px';c0.top=y25a+'px';c0.height=y25b-y25a+'px';$('w0').style.left='264px';$('w0').style.top=y25a-44+'px';$('w0').style.height=y25b-y25a+70+'px';
+    c1.left='620px';c1.width=bw+'px';c1.top=y26a+'px';c1.height=Math.max(8,y26b-y26a)+'px';$('w1').style.left='784px';$('w1').style.top=y26a-40+'px';$('w1').style.height=(p1>0?y26b-y26a+64:40)+'px';$('w1').style.opacity=t>0.6?1:0;c1.opacity=t>0.6?1:0;{const q=$('gh').style;q.left='620px';q.width=bw+'px';q.top=y26a+'px';q.height=Yv(PN)-y26a+'px';q.lineHeight=Yv(PN)-y26a-40+'px';q.opacity=p1<1?0.55+0.35*Math.sin(t*14):0;}
+    $('y0').style.top=y25a-142+'px';$('y1').style.top=y26a-150+'px';$('p0').style.top=Yv(A26)+(t<0.62?150:30)+'px';$('p0').style.opacity=clamp((t-0.35)/0.15);const m=(y26a+y26b)/2;$('p1').style.top=m-100+'px';$('p1').style.opacity=seg(t,K.fell-0.1,0.15);
+    const co=$('ca').style,x=t<0.62?270:lerp(270,790,eo((t-0.62)/0.2)),y=t<0.62?y25b:y26b;co.left=x-150+'px';co.top=y-(t<0.62?74:168)-(t>=0.62&&t<0.82?Math.sin((t-0.62)/0.2*Math.PI)*120:0)+'px';co.transform=`rotate(${t*150}deg)`;
+    a='비트코인 <span class="r">사상 처음</span>';h='2년 연속 <span class="r">하락</span>';big=190;sc=pulse(t,K.two,0.3,0.06)+pulse(t,K.fell+0.05,0.3,0.08);shake(t,0.60,0.2,8);shake(t,K.fell+0.05,0.45,24);flash(t,K.fell+0.05,0.28,0.4,'#FF453A');
+  } else if(t<S5){show('sB');
+    for(let i=0;i<4;i++){const at=K[R[i][2]]-0.06,q=i<3?(t-at)/0.22:(t-K.rule+0.08)/0.22,tr=$('tr'+i),gh=eo((t-S2-0.05*i)/0.25);tr.style.transform=`translateY(${(1-gh)*200}px)`;flip($('a'+i),q);$('r'+i).style.opacity=clamp(q*2-1);
+      if(i<3){flip($('b'+i),(t-at-0.24)/0.22);}
+      else{const b=$('b3'),br=t>=K.brk-0.02;flip(b,(t-K.rule-0.18)/0.22);b.className='ti '+(br?'dnn':'qq');b.innerHTML=`2026<span>${br?'▼':(Math.floor(t*12)%2?'▲':'?')}</span>`;if(br){const k=clamp((t-K.brk+0.02)/0.2);b.style.transform=`perspective(900px) rotateX(${(1-eo(k))*180}deg) scale(${1+pulse(t,K.brk,0.35,0.16)})`;}}
+      tr.style.opacity=t>=K.rule-0.1&&i<3?0.45:1;}
+    if(t<K.y14-0.08){const u=t>=K.next-0.05;a=u?'떨어진 <span class="y">다음 해마다</span>':'그런데 <span class="y">전에는</span>';h=u?'올랐다':'달랐다';col=u?'#2ECC71':'#FFD23F';sc=pulse(t,u?K.up:S2+0.05,0.3,0.1);flash(t,S2,0.2,0.25,'#FFD23F');flash(t,K.up,0.25,0.25,'#2ECC71');
+      }
+    else if(t<K.rule-0.1){const n=t>=K.y22-0.06?3:t>=K.y18-0.06?2:1;a='떨어진 다음 해엔';h=t>=K.three-0.05?'3번 다 상승':`${n}번째 상승`;big=t>=K.three-0.05?186:200;col='#2ECC71';sc=pulse(t,K.three,0.3,0.09)+pulse(t,K[R[n-1][2]]+0.2,0.25,0.06);}
+    else{const br=t>=K.brk-0.02;a='그런데 이번엔';h=br?'처음 깨졌다':'2026년은?';big=br?180:196;col=br?'#FF453A':'#FFD23F';sc=pulse(t,K.brk,0.35,0.1);shake(t,K.brk+0.02,0.45,24);flash(t,K.brk,0.28,0.42,'#FF453A');}
+    if(t<K.y14-0.08){for(let i=0;i<4;i++){$('a'+i).style.opacity=0.16;$('a'+i).style.transform='none';$('b'+i).style.opacity=0.16;$('b'+i).style.transform='none';$('r'+i).style.opacity=0.16;}$('b3').className='ti qq';}
+  } else if(t<S6){show('sE');const D0=day(2025,1,1),x0=70,x1=1000,y0=1384,y1=800,lo=Math.min(5600,PN*0.9),hi=18600,X=d=>x0+(d-D0)/(TD-D0)*(x1-x0),Y=p=>y0-(p-lo)/(hi-lo)*(y0-y1);H[TD]=PN;
+    const p=io((t-K.ago-0.05)/(K.four+0.1-K.ago)),xe=lerp(D0,TD,p),ip=Math.floor(xe),pr=d=>{const a=Math.floor(d),b=Math.min(TD,a+1),f=d-a;return (d<=D0?A25:H[a]*(1-f)+H[b]*f);};
+    g.clearRect(0,0,1080,1920);const path=e=>{g.beginPath();for(let d=D0;d<=e;d++){const x=X(d),y=Y(d===D0?A25:H[d]);d===D0?g.moveTo(x,y):g.lineTo(x,y);}};path(TD);g.strokeStyle='#5c421b';g.lineWidth=8;g.lineJoin='round';g.stroke();
+    path(ip);g.lineTo(X(xe),Y(pr(xe)));g.strokeStyle=pr(xe)>=A25?'#2ECC71':'#FF453A';g.lineWidth=13;g.lineCap='round';g.stroke();g.setLineDash([20,16]);g.strokeStyle='#fff';g.lineWidth=6;g.beginPath();g.moveTo(X(D0),Y(A25));g.lineTo(1040,Y(A25));g.stroke();g.setLineDash([]);txt('산 가격',1036,Y(A25)-20,'900 40px "Noto Sans CJK KR"','#fff','right');txt('2025.1.1',X(D0)+50,Y(A25)+64,'900 38px "Noto Sans CJK KR"','#FFD23F');
+    const r=80,cx=X(xe),cy=Y(pr(xe))-r+8;g.save();g.translate(cx,cy);g.rotate(cx/r*1.2);g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=24;g.shadowOffsetY=12;g.drawImage($('ci'),-r,-r,2*r,2*r);g.restore();
+    const v=1000*pr(xe)/A25;a='<span class="y">2년 전 새해</span>에 산 1천만 원';h=`${fm(v)}<small>만 원</small>`;col=v>=1000?(p>0.01?'#2ECC71':'#fff'):'#FF453A';s=`<span class="r">▼${(100-V/10).toFixed(1)}%</span>`;$('sb').style.opacity=seg(t,K.four+0.1,0.2);sc=pulse(t,K.four+0.1,0.3,0.09);shake(t,K.four+0.1,0.35,16);flash(t,K.four+0.1,0.25,0.32,'#FF453A');flash(t,S5,0.18,0.22,'#fff');
+  } else {show('sF');const sv=t>=K.save-0.05,p=io((t-K.how+0.1)/0.45);flash(t,S6,0.18,0.25,'#FFD23F');$('capl').style.transform=`translateX(${(1-p)*102}%)`;$('cc').style.transform=`rotate(${t*60}deg)`;$('capb').style.transform=`rotate(${Math.sin(t*3)*2}deg) scale(${0.8+0.2*back((t-S6)/0.25)+pulse(t,K.how+0.35,0.25,0.05)})`;
+    a=sv?'내년 새해에 다시 보려면':'내년 새해엔';h=sv?'<svg width="150" height="196" viewBox="0 0 150 196" style="position:relative;display:inline-block;top:26px;margin-right:34px"><path d="M10 6 H140 V188 L75 138 L10 188 Z" fill="#FFD23F"/></svg>저장':'어떨까?';col='#FFD23F';sc=0.3*(1-eo((t-(sv?K.save:S6)+0.05)/0.2))+(sv?0.04*Math.sin((t-K.save)*7):0);pop($('nx'),seg(t,K.then,0.2),{pre:'translateX(-50%)'});shake(t,K.how+0.36,0.25,10);}
+  $('l1').innerHTML=a;$('hu').innerHTML=h;$('hu').style.color=col;$('hu').style.fontSize=big+'px';$('hu').style.top=372+(234-big)*0.5+'px';$('hu').style.transform=`scale(${1+sc})`;$('sb').innerHTML=s;
+}
+const SFX=[['knock',0.02,0.15,150],['knock',0.58,0.17,120],['slide',0.75,0.035,1200,260,1.15],['thud',K.fell+0.03,0.42],['crack',K.fell+0.05,0.1],['whoosh',S2-0.08,0.10],['ding',K.up,0.10,1568],...['y14','y18','y22'].flatMap((k,i)=>[['knock',K[k]-0.04,0.2,130],['ding',K[k]+0.2,0.08,1400+180*i]]),['ding',K.three,0.09,1976],
+ ['knock',K.rule-0.04,0.2,130],...[...Array(8)].map((_,i)=>['tick',K.rule+0.25+0.085*i,0.05,1800+120*i]),['thud',K.brk,0.6],['crack',K.brk,0.25],['whoosh',S5-0.08,0.10],['slide',K.ago+0.1,0.04,700,1100,0.7],['slide',K.ago+0.8,0.05,1200,300,1.1],['thud',K.four+0.08,0.45],['whoosh',S6-0.08,0.10],['slide',K.how-0.08,0.05,400,700,0.4],['metal',K.how+0.34,0.25],['ding',K.save,0.09,1568],['ding',K.save+0.1,0.07,2093]];
+render(0);
+</script></body></html>

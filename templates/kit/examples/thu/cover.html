@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#060505;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,#5f150c 0%,#250805 42%,#060505 74%)}
+#rays{position:absolute;left:-460px;top:-360px;width:2000px;height:2000px;opacity:.2;background:repeating-conic-gradient(from 0deg,rgba(255,170,63,.6) 0deg 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 62%)}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:900}
+.box{display:inline-block;background:#E5281E;border-radius:30px;padding:0 34px 20px 28px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+#pp{position:absolute;left:310px;top:262px;width:660px;height:500px;background:#fdfcf7;border-radius:16px 16px 0 0;box-shadow:0 26px 50px rgba(0,0,0,.6);overflow:hidden}
+#pp .t{height:116px;background:#2b4a8a;font-size:72px;font-weight:900;text-align:center;line-height:104px;letter-spacing:-3px}
+#pp .r{position:absolute;left:250px;font-size:56px;font-weight:900;letter-spacing:-2px;color:#333;white-space:nowrap}
+#sh{position:absolute;left:150px;top:730px;width:880px;height:124px;border-radius:28px;background:linear-gradient(180deg,#6a707b,#22252b);box-shadow:0 26px 46px rgba(0,0,0,.75);z-index:3}
+#sh i{position:absolute;left:70px;right:70px;top:18px;height:24px;border-radius:12px;background:#07080a}#sh b{position:absolute;right:46px;top:62px;width:32px;height:32px;border-radius:50%;background:#FF453A;box-shadow:0 0 26px #FF453A}
+.sp{position:absolute;top:838px;width:32px;background:repeating-linear-gradient(180deg,#fdfcf7 0 40px,#c8ccd6 40px 47px);box-shadow:0 6px 8px rgba(0,0,0,.4);transform-origin:50% 0}
+#co{position:absolute;left:18px;top:296px;width:480px;z-index:4;filter:drop-shadow(0 30px 30px rgba(0,0,0,.75))}
+</style></head><body><div id="bg"></div><div id="rays"></div>
+<div class="c" style="top:180px;font-size:38px;font-weight:700;color:#F7931A">그래서비트</div>
+<div id="pp"><div class="t">월급날 적립</div><div class="r" style="top:140px">9월 25일 <span style="color:#0b7a3b">83만</span></div><div class="r" style="top:230px">10월 25일 <span style="color:#0b7a3b">83만</span></div><div class="r" style="top:320px">11월 25일 <span style="color:#0b7a3b">83만</span></div></div><div id="sps"></div><div id="sh"><i></i><b></b></div><img id="co" src="../kit/coin_gold.png">
+<div class="c" style="top:1056px;font-size:136px;letter-spacing:-8px;line-height:1.2"><span style="color:#FFD23F">월급날마다</span> 샀더니</div>
+<div class="c" id="n" style="top:1240px;font-size:158px;letter-spacing:-11px;line-height:1.22"></div>
+<div class="c" id="m" style="top:1474px;font-size:80px;letter-spacing:-4px"></div>
+<div class="c" id="dt" style="top:1700px;font-size:34px;font-weight:700;color:#b4b4b4"></div>
+<script src="../kit/px.js"></script><script>{
+const day=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(2017,8,25))/864e5),PN=P/1e4;let u=0;for(let m=1;m<=12;m++)u+=1000/12/O[day(2026,m,25)];
+const f=v=>Math.round(v).toLocaleString();document.getElementById('sps').innerHTML=[...Array(19)].map((_,i)=>`<div class="sp" style="left:${324+i*34}px;height:${120+((i*47)%70)}px;transform:rotate(${((i*31)%9-4)*2}deg)"></div>`).join('');
+document.getElementById('n').innerHTML=`<span class="box">1천만<span style="color:#FFD23F">→</span>${f(u*PN)}만</span>`;document.getElementById('m').innerHTML=`한 번에 샀다면 <span style="color:#FF6A5E">${f(1000*PN/O[day(2026,1,1)])}만</span>`;document.getElementById('dt').textContent=`2026년 매달 25일 매수 → ${PT} 업비트 시세`;
+}</script></body></html>

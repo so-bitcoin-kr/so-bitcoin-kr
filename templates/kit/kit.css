@@ -1,0 +1,21 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#wrap{position:absolute;inset:0}
+.brand{position:absolute;top:176px;left:0;right:0;text-align:center;font-size:34px;font-weight:700;color:#F7931A;z-index:5}
+.series{position:absolute;top:226px;left:50%;transform:translateX(-50%);color:#111;font-size:36px;font-weight:900;border-radius:30px;padding:2px 30px 8px;z-index:5;letter-spacing:-1px;white-space:nowrap}
+.sc{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.a{position:absolute;white-space:nowrap}
+.y{color:#FFD23F}.r{color:#FF453A}.g{color:#2ECC71}.o{color:#F7931A}.d{color:#9a9a9a}
+.l1{font-size:64px;font-weight:900;letter-spacing:-2px;top:290px;z-index:4}
+.huge{font-weight:900;letter-spacing:-9px;line-height:1;top:372px;font-size:234px;z-index:4}
+.huge small{font-size:108px;letter-spacing:-5px;margin-left:14px}
+.sub{font-size:58px;font-weight:900;letter-spacing:-2px;top:640px;z-index:4}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#rays{position:absolute;left:-460px;top:40px;width:2000px;height:2000px;opacity:.14;background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,210,63,.6) 0deg 6deg, transparent 6deg 18deg);-webkit-mask:radial-gradient(circle at 50% 50%, #000 0%, transparent 62%)}
+#cap{position:absolute;left:0;right:0;top:1452px;text-align:center;font-size:64px;font-weight:900;letter-spacing:-2px;white-space:nowrap;z-index:8}
+#cap span{display:inline-block;margin:0 9px;text-shadow:0 0 14px #000,0 4px 10px #000,0 0 4px #000}
+.src{position:absolute;top:1562px;left:0;right:0;text-align:center;font-size:27px;color:#a0a0a0;white-space:nowrap;z-index:5;letter-spacing:-.5px}
+.foot{position:absolute;top:1608px;left:0;right:0;text-align:center;font-size:27px;color:#777;z-index:5}
+#flash{position:absolute;inset:0;opacity:0;z-index:9;pointer-events:none}
+.next{position:absolute;left:50%;transform:translateX(-50%);background:#1d1d1d;border:3px solid #555;border-radius:40px;padding:4px 34px 10px;font-size:40px;font-weight:700;color:#ddd;white-space:nowrap;letter-spacing:-1px}

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../kit/kit.css"><style>
+#shop{position:absolute;left:62px;top:742px;width:956px;height:664px;border-radius:26px;background:linear-gradient(180deg,#3a2a12,#191107);border:10px solid #6b4a1c;box-shadow:0 26px 50px rgba(0,0,0,.7);overflow:hidden}
+#awn{position:absolute;left:36px;top:716px;width:1008px;height:86px;border-radius:20px 20px 0 0;background:repeating-linear-gradient(90deg,#F7931A 0 84px,#fff3df 84px 168px);z-index:3;box-shadow:0 14px 18px rgba(0,0,0,.55);-webkit-mask:radial-gradient(circle at 42px 44px,#000 42px,transparent 43px) 0 0/84px 100%,linear-gradient(#000 0 50%,transparent 50%)}
+.sh{position:absolute;left:0;right:0;height:16px;background:linear-gradient(180deg,#c9954a,#6b4a1c)}
+.ci{position:absolute;filter:drop-shadow(0 14px 10px rgba(0,0,0,.6))}
+#shut{position:absolute;left:0;right:0;top:0;height:664px;background:repeating-linear-gradient(180deg,#d9dde2 0 10px,#a9afb8 10px 34px,#7c828c 34px 40px);box-shadow:0 14px 30px rgba(0,0,0,.8);z-index:2}
+#shut b{position:absolute;left:0;right:0;top:196px;text-align:center;font-size:196px;letter-spacing:-12px;font-weight:900;color:#D8180E;line-height:1.2;white-space:nowrap}
+#shut i{position:absolute;left:0;right:0;bottom:0;height:34px;background:#555b64}
+#cal{position:absolute;left:70px;top:690px;width:940px;height:716px;border-radius:34px;background:#fafafa;overflow:hidden;color:#111;box-shadow:0 26px 50px rgba(0,0,0,.6)}
+#cal .h{height:112px;background:#E5281E;color:#fff;font-size:70px;font-weight:900;text-align:center;line-height:102px;letter-spacing:-2px}
+#cal .q{position:absolute;width:134px;text-align:center;font-weight:900}
+.mk{position:absolute;width:122px;height:88px;border-radius:24px;background:#E5281E;color:#fff;text-align:center;font-weight:900;font-size:54px;line-height:80px;box-shadow:0 10px 18px rgba(229,40,30,.45);opacity:0}
+.row{position:absolute;left:36px;width:1008px;height:154px;border-radius:26px;background:#171717;border:4px solid #3a3a3a}
+.dt{position:absolute;left:12px;top:12px;width:164px;height:122px;border-radius:20px;background:linear-gradient(180deg,#ff5247,#b81a10);text-align:center;color:#fff;font-weight:900}
+.dt b{display:block;font-size:66px;letter-spacing:-3px;line-height:76px}.dt span{font-size:31px;line-height:32px;display:block}
+.cell{position:absolute;top:0;height:146px}
+.cell img{position:absolute;left:0;top:18px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}
+.cell .n{position:absolute;top:13px;font-weight:900;letter-spacing:-3px;white-space:nowrap;line-height:1.05}
+.cell .e{position:absolute;top:66px;font-size:30px;font-weight:700;color:#c2c2c2;letter-spacing:-1.5px;white-space:nowrap;line-height:1.1}
+.cell .w{position:absolute;top:102px;font-size:33px;font-weight:900;color:#FFD23F;letter-spacing:-1px;white-space:nowrap;opacity:0;line-height:1.1}
+.one .n{font-size:62px!important;top:20px!important}.one .e{top:92px!important;font-size:34px!important}.one .w{left:auto!important;right:24px;top:50%!important;margin-top:-52px;height:104px;display:flex;align-items:center;font-size:52px;text-align:right;line-height:1.12}
+.gh{position:absolute;left:206px;top:34px;font-size:62px;font-weight:900;color:#4b4b4b}
+#bm{position:absolute;left:250px;top:384px;z-index:4}
+</style></head><body><div id="wrap">
+<div class="sc" id="sA"><div class="c l1"><span class="o">업비트 · 빗썸 · 코인원</span></div><div class="c huge y" id="hA">코인 7개</div><div class="c sub">1월에 거래가 끝납니다</div>
+ <div id="shop"><div class="sh" style="top:352px"></div><div class="sh" style="top:628px"></div><div id="cs"></div><div id="shut"><b>거래 종료</b><i></i></div></div><div id="awn"></div></div>
+<div class="sc" id="sB"><div class="c l1">그런데 끝나는 날이</div><div class="c huge y" id="hB" style="font-size:196px;top:392px">다 다릅니다</div><div id="cal"><div class="h">2027년 1월</div><div id="days"></div></div></div>
+<div class="sc" id="sC"><div class="c l1" id="l1"></div><div class="c huge" id="hC"></div><div class="c sub" id="sb"></div><div id="rows"></div>
+ <div class="next" id="nx" style="top:640px;opacity:0">내일 저녁 8시 · 비트코인 최고점에 샀다면?</div></div>
+</div><script src="t.js"></script><script src="../kit/kit.js"></script><script>
+setup({series:'코인 알림',color:'#FFD23F',src:'업비트·빗썸·코인원 공지 기준(12월 26일 확인) · 일정은 바뀔 수 있습니다',foot:'정보 제공용이며 투자 권유가 아닙니다'});
+const T=['PYR','WAVES','MAPO','AHT','CVC','REI','INIT'],P=[[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1]];
+$('cs').innerHTML=T.map((n,i)=>{const [c,r]=P[i],w=r?212:200,x=r?92+c*262:46+c*222,y=(r?628:352)-w+6;return `<img class="ci" id="c${i}" src="../kit/tickers/${n}.png" style="left:${x}px;top:${y}px;width:${w}px">`;}).join('');
+{let s=['일','월','화','수','목','금','토'].map((d,i)=>`<div class="q" style="left:${1+i*134}px;top:118px;font-size:36px;color:${i?i===1?'#E5281E':'#777':'#E5281E'}">${d}</div>`).join('');
+ for(let d=1;d<=31;d++){const k=d+4,c=k%7,r=Math.floor(k/7);s+=`<div class="q" style="left:${1+c*134}px;top:${176+r*88}px;font-size:48px;color:${c?'#222':'#E5281E'}">${d}</div>`;}
+ [4,11,18,25].forEach((d,i)=>{s+=`<div class="mk" id="mk${i}" style="left:${7+134}px;top:${170+(i+1)*88}px">${d}</div>`;});$('days').innerHTML=s;}
+const D=[{d:'1/4',k:'d4',o:'~2/4',c:[['PYR','불칸포지드','빗썸','pyr']]},{d:'1/11',k:'d11',o:'~2/10',c:[['WAVES','웨이브','업비트·빗썸·코인원','waves'],['MAPO','맵프로토콜','빗썸·코인원','mapo']]},{d:'1/18',k:'d18',o:'~2/17',c:[['AHT','아하토큰','업비트·빗썸','aht'],['CVC','시빅','업비트·빗썸','cvc'],['REI','레이','업비트·빗썸','rei']]},{d:'1/25',k:'d25',o:'',c:[['INIT','이니시아','업비트·빗썸·코인원','init']]}];
+const FULL=['1월 4일','1월 11일','1월 18일','1월 25일'],Y=i=>736+i*166;
+$('rows').innerHTML=D.map((r,i)=>`<div class="row" id="r${i}" style="top:${Y(i)}px"><div class="dt"><b>${r.d}</b><span>월요일</span></div><div class="gh" id="g${i}">?</div>${r.c.map((c,j)=>{const n=r.c.length,w=n===3?264:n===2?406:800,z=n===3?92:112,f=n===3?40:50;return `<div class="cell ${n===1?'one':''}" id="e${c[0]}" style="left:${196+j*w}px;width:${w}px"><img src="../kit/tickers/${c[0]}.png" style="width:${z}px"><div class="n" style="left:${z+12}px;font-size:${f}px">${c[1]}</div><div class="e" style="left:${z+12}px">${c[2]}</div><div class="w" id="w${c[0]}" style="left:${z+12}px">${r.o?'출금 '+r.o:'<span class="r" style="font-size:42px">지금 출금 중단<br>재개 뒤 한 달</span>'}</div></div>`}).join('')}</div>`).join('');
+const S1=K.but-0.05,S2=K.d4-0.08;
+function draw(t){
+  if(t<S1){show('sA');const e=K.end;
+    $('hA').style.transform=`scale(${1+pulse(t,K.seven-0.04,0.28,0.09)})`;
+    T.forEach((_,i)=>{const b=Math.abs(Math.sin((t*5.2+i*0.9)))*(t<e-0.1?16:0);$('c'+i).style.transform=`translateY(${-b}px) rotate(${Math.sin(t*6+i)*5}deg)`;});
+    const p=t<0.12?0:t<e-0.12?0.34*eo((t-0.12)/0.9)+0.015*Math.sin(t*40):0.34+0.66*ei((t-e+0.12)/0.14);
+    const bo=t>e+0.02?Math.exp(-(t-e-0.02)*16)*0.035*Math.abs(Math.sin((t-e-0.02)*34)):0;
+    $('shut').style.transform=`translateY(${-664*(1-Math.min(1,p)+bo)}px)`;
+    shake(t,e+0.02,0.4,24);flash(t,e+0.02,0.25,0.4,'#FF453A');
+  }else if(t<S2){show('sB');flash(t,S1,0.2,0.3,'#FFD23F');const lt=t-S1;
+    $('hB').style.transform=`scale(${0.75+0.25*back(lt/0.2)+pulse(t,K.diff,0.3,0.08)})`;$('cal').style.transform=`translateY(${(1-eo(lt/0.24))*260}px)`;
+    [0,1,2,3].forEach(i=>{const a=S1+0.26+i*0.2;slam($('mk'+i),(t-a)/0.14,-3,2.4);shake(t,a+0.1,0.14,7);});
+  }else{show('sC');flash(t,S2,0.18,0.25,'#fff');
+    const cur=[0,1,2,3].filter(i=>t>=K[D[i].k]-0.08).pop();const list=t<K.both-0.05;
+    D.forEach((r,i)=>{const a=eo((t-S2-0.05*i)/0.25),on=t>=K[r.k]-0.08,e=$('r'+i);e.style.transform=`translateX(${(1-a)*1080}px) scale(${list&&i===cur?1.02:1})`;
+      const hot=(list&&i===cur)||(t>=K.stop-0.05&&t<K.my-0.05&&i===3);e.style.borderColor=hot?(i===3&&!list?'#FF453A':'#FFD23F'):'#3a3a3a';e.style.background=hot?(i===3&&!list?'#3a0f0c':'#2a2410'):'#171717';
+      e.style.opacity=(t>=K.stop-0.05&&t<K.my-0.05&&i!==3)?0.35:1;$('g'+i).style.opacity=on?0:1;
+      r.c.forEach(c=>{const q=(t-K[c[3]]+0.04)/0.2,el=$('e'+c[0]);el.style.opacity=q>0?1:0;el.querySelector('img').style.transform=`translateY(${(1-back(q))*-190}px) rotate(${(1-eo(q))*-220+Math.sin(t*3+i)*4}deg)`;
+        const w=$('w'+c[0]),wa=r.o?K.wd-0.05+0.06*i:K.wd+0.2;pop(w,(t-wa)/0.18,{from:1.5});});});
+    let a,h,s,col='#FFD23F',at,big=234;
+    if(list){a='거래가 끝나는 날';h=FULL[cur];s='월요일 오후 3시';at=K[D[cur].k];}
+    else if(t<K.after-0.05){a='7개 모두 월요일';h='오후 3시';s='이 시각 뒤엔 사고팔 수 없음';at=K.pm;}
+    else if(t<K.stop-0.05){a='그 뒤엔';h='출금만';s='마감일은 코인마다 다름';at=t<K.wd?K.after:K.wd;col='#fff';}
+    else if(t<K.my-0.05){a='<span class="o">이니시아</span>는 지금';h='출금도 막힘';s='재개되면 한 달 동안 출금 지원 예정';at=K.blk;col='#FF453A';big=196;}
+    else{a='내 코인이 있는지 보고';h='<svg width="150" height="196" viewBox="0 0 150 196" style="position:relative;display:inline-block;top:26px;margin-right:34px"><path d="M10 6 H140 V188 L75 138 L10 188 Z" fill="#FFD23F"/></svg>저장';s='';at=K.save;}
+    $('l1').innerHTML=a;$('hC').innerHTML=h;$('hC').style.color=col;$('hC').style.fontSize=big+'px';$('sb').innerHTML=s;$('sb').style.color=list?'#fff':'#cfcfcf';
+    const f=list?(t-K[D[cur].k]+0.08)/0.22:1;$('hC').style.transform=(list&&f<1?`perspective(1200px) rotateX(${(1-eo(f))*-80}deg)`:'')+` scale(${1+pulse(t,at-0.04,0.3,0.09)})`;
+    pop($('nx'),(t-K.save+0.1)/0.2,{pre:'translateX(-50%)'});
+    if(t>=K.my-0.05)$('hC').style.transform=`scale(${1+0.05*Math.sin((t-K.my)*7)})`;
+    shake(t,K.blk,0.35,16);flash(t,K.blk,0.25,0.32,'#FF453A');flash(t,K.pm,0.2,0.2,'#FFD23F');
+    ['pyr','waves','mapo','aht','cvc','rei','init'].forEach(k=>shake(t,K[k]+0.08,0.12,5));
+  }}
+const SFX=[['rattle',0.12,0.10,0.9],['metal',K.end,0.42],['thud',K.end,0.5],['whoosh',S1-0.08,0.10],...[0,1,2,3].map(i=>['knock',S1+0.36+i*0.2,0.20,170-15*i]),['whoosh',S2-0.08,0.10],
+ ...D.map(r=>['whoosh',K[r.k]-0.1,0.07,0.2]),...['pyr','waves','mapo','aht','cvc','rei','init'].map((k,i)=>['coin',K[k]+0.06,0.09,2000+120*i]),['ding',K.pm,0.09,1480],['pop',K.wd,0.12],['pop',K.wd+0.08,0.1],['knock',K.blk,0.3,120],['crack',K.blk,0.15],['whoosh',K.my-0.1,0.08],['ding',K.save,0.10,1568],['ding',K.save+0.1,0.08,2093]];
+render(0);
+</script></body></html>

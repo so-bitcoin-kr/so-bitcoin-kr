@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#060505;font-family:'Noto Sans CJK KR',sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 62% 34%,#6b140b 0%,#260805 42%,#060505 74%)}
+#rays{position:absolute;left:-340px;top:-340px;width:2000px;height:2000px;opacity:.2;background:repeating-conic-gradient(from 0deg,rgba(255,150,63,.6) 0deg 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 62%)}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:900}
+.box{display:inline-block;background:#E5281E;border-radius:30px;padding:0 36px 20px 30px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+#co{position:absolute;left:560px;top:430px;width:520px;transform:rotate(38deg);filter:drop-shadow(0 34px 34px rgba(0,0,0,.75))}
+#fl{position:absolute;left:96px;top:262px;background:#FFD23F;color:#111;font-size:64px;font-weight:900;letter-spacing:-3px;border-radius:18px;padding:2px 26px 12px;white-space:nowrap;box-shadow:0 14px 26px rgba(0,0,0,.6)}
+svg{position:absolute;left:0;top:0}
+</style></head><body><div id="bg"></div><div id="rays"></div>
+<div class="c" style="top:180px;font-size:38px;font-weight:700;color:#F7931A">그래서비트</div>
+<svg width="1080" height="1920" id="sv"></svg><div id="fl">비트코인 최고점</div><img id="co" src="../kit/coin_red.png">
+<div class="c" style="top:1046px;font-size:142px;letter-spacing:-8px;line-height:1.2">최고점에 산 <span style="color:#FFD23F">1천만</span></div>
+<div class="c" id="n" style="top:1232px;font-size:196px;letter-spacing:-12px;line-height:1.2"></div>
+<div class="c" id="m" style="top:1500px;font-size:78px;letter-spacing:-4px"></div>
+<div class="c" id="dt" style="top:1700px;font-size:34px;font-weight:700;color:#b4b4b4"></div>
+<script src="../kit/px.js"></script><script>{
+const day=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(2017,8,25))/864e5),TD=H.length-1,a=day(2025,10,9),PK=H[a],PN=P/1e4;H[TD]=PN;const s0=day(2025,4,10),X=d=>-20+(d-s0)/(TD-s0)*1010,Y=p=>1010-(Math.log(p)-Math.log(4600))/(Math.log(PK)-Math.log(4600))*590;
+let q='',r='';for(let d=s0;d<=TD;d++){const c=`${X(d).toFixed(1)} ${Y(H[d]).toFixed(1)} `;q+=(d===s0?'M':'L')+c;if(d>=a)r+=(d===a?'M':'L')+c;}
+document.getElementById('sv').innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset="1" stop-color="#F7931A" stop-opacity="0"/></linearGradient></defs><path d="${q}L${X(TD)} 1030 L-20 1030 Z" fill="url(#g)"/><path d="${q}" fill="none" stroke="#F7931A" stroke-width="14" stroke-linejoin="round"/><path d="${r}" fill="none" stroke="#FF453A" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><line x1="${X(a)}" y1="${Y(PK)}" x2="1080" y2="${Y(PK)}" stroke="#fff" stroke-width="7" stroke-dasharray="22 18"/><circle cx="${X(a)}" cy="${Y(PK)}" r="24" fill="#FFD23F" stroke="#fff" stroke-width="9"/>`;
+document.getElementById('n').innerHTML=`<span class="box">지금 ${Math.round(1000*PN/PK)}만</span>`;document.getElementById('m').innerHTML='본전까지 <span style="color:#FFD23F">얼마나 걸릴까?</span>';document.getElementById('dt').textContent=`2025년 10월 최고가 → ${PT} 업비트 시세`;
+}</script></body></html>
