@@ -58,7 +58,7 @@ function draw(t){
     const p=ei((t-K.fr)/0.75);$('pg').setAttribute('transform',`translate(${lerp(820,1120,p)} ${lerp(660,240,p)+Math.sin(t*9)*8}) scale(1.05)`);$('pg').style.opacity=t>S6+0.1?1:0;}
   $('l1').innerHTML=a;$('hu').innerHTML=h;$('hu').style.color=col;$('hu').style.fontSize=big+'px';$('hu').style.top=372+(234-big)*0.5+'px';$('hu').style.transform=`scale(${1+sc})`;$('sb').innerHTML=s;
 }
-const SFX=[['scan',0.05,0.06,0.7],['pop',K.rec-0.1,0.12],['pop',K.yr,0.12],['pop',K.nts+0.1,0.12],['scan',1.2,0.05,0.7],['ding',K.get,0.09,1568],['whoosh',S2-0.08,0.10],['thud',K.not+0.08,0.45],['whoosh',S3-0.08,0.10],['coin',K.jp,0.08,1900],['coin',K.uk,0.08,2050],['ding',K.n46,0.09,1480],['coin',K.sg,0.08,1900],['coin',K.hk,0.08,2050],['ding',K.y28,0.07,1320],['coin',K.us,0.08,1900],['knock',K.y29,0.25,120],
+const SFX=[['scan',0.05,0.06,0.7],['pop',K.rec-0.1,0.12],['pop',K.yr,0.12],['pop',K.nts+0.1,0.12],['scan',1.2,0.05,0.7],['ding',K.get+0.42,0.07,1568],['whoosh',S2-0.08,0.10],['thud',K.not+0.08,0.45],['whoosh',S3-0.08,0.10],['coin',K.jp,0.08,1900],['coin',K.uk,0.08,2050],['ding',K.n46,0.09,1480],['coin',K.sg,0.08,1900],['coin',K.hk,0.08,2050],['ding',K.y28,0.07,1320],['coin',K.us,0.08,1900],['knock',K.y29,0.25,120],
  ['whoosh',S4-0.08,0.10],['thud',K.t29+0.34,0.45],['whoosh',S5-0.08,0.10],...BV.map((_,i)=>['tick',S5+0.1+0.055*i,0.05,1500+90*i]),['ding',K.five,0.08,1480],['thud',K.over,0.45],['crack',K.over,0.12],['knock',K.june,0.25,130],['whoosh',S6-0.08,0.10],...[0,1,2].map(i=>['pop',S6+0.1+0.12*i,0.10]),['whoosh',K.fr,0.12,0.6],['ding',K.send,0.09,1568],['ding',K.send+0.1,0.07,2093]];
 render(0);
 </script></body></html>
