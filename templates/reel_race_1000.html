@@ -205,7 +205,7 @@ function render(t){
       $('nE').innerHTML=flipped?'<span class="d">3등</span>':'<span class="d">5등</span>';$('nE').style.color=flipped?'#2ECC71':'#FF453A';
       $('subE').innerHTML=flipped?`1천만 원 → <span class="g">${fm(Math.round(V20/10)*10)}만 원</span>`:`1천만 원 → <span class="r">${fm(FIN[BT])}만 원</span>`;
       $('nE').style.transform=`scale(${1+(flipped?0.4*(1-eo((t-F-0.17)/0.22)):0)+pulse(t,K.chg,0.3,0.06)})`;
-    } else {$('hE').innerHTML='궁금한 <span class="y">날짜</span>를';$('nE').innerHTML=`<span class="d">${cmt?'댓글로':'몇 월 며칠?'}</span>`;$('nE').style.color='#FFD23F';if(!cmt)$('nE').firstChild.style.fontSize='178px';$('subE').innerHTML='다음 비교 편에서 계산합니다';
+    } else {$('hE').innerHTML='궁금한 <span class="y">날짜</span>를';$('nE').innerHTML=`<span class="d">${cmt?'댓글로':'몇 월 며칠?'}</span>`;$('nE').style.color='#FFD23F';if(!cmt)$('nE').firstChild.style.fontSize='178px';$('subE').innerHTML='답글로 계산해 드립니다';
       const at=cmt?K.cmt:K.ask;$('nE').style.transform=`scale(${1+0.35*(1-eo((t-at+0.05)/0.2))})`;}
     const b=clamp((t-K.ask+0.02)/0.25);$('box').style.opacity=b;$('box').style.transform=`translateY(${(1-eo(b))*120}px)`;
     const full='2021년 1월 1일 궁금해요',n=Math.floor(clamp((t-K.ask-0.2)/0.95)*full.length);$('tx').innerHTML=full.slice(0,n)+(Math.floor(t*5)%2?'<span class="o">|</span>':'');
