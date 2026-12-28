@@ -29,7 +29,7 @@ def rank(s):
     print('[확인용]',' / '.join(f'{k}등 {NAME[r[1]]} {won(r[0])}({r[2]})' for k,r in enumerate(R,1)))
     return f'{kor(d)}에 1천만 원씩 샀다면 {t}{note} {RISK}'
 def btc(s):
-    d=day(s); v=next(r for r in compare(s,[]) if r[1]=='비트코인')
+    d=day(s); v=compare(s,[],base=False)[0]
     return f'{kor(d)}에 산 비트코인 1천만 원은 지금 약 {won(v[0])}입니다. {RISK}'
 def payday(k,y=2026):
     u=0; now=json.loads(get('https://api.upbit.com/v1/ticker?markets=KRW-BTC'))[0]['trade_price']

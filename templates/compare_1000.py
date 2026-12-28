@@ -12,7 +12,9 @@
 허용된 웹사이트: api.upbit.com, *.stock.naver.com"""
 import json,os,re,subprocess,sys,time,datetime as D
 from concurrent.futures import ThreadPoolExecutor
-CACHE=f'/tmp/cmp1000_{D.date.today()}'; os.makedirs(CACHE,exist_ok=True)
+from zoneinfo import ZoneInfo
+KST=D.timezone(D.timedelta(hours=9)); NOW=D.datetime.now(KST)
+CACHE=f'/tmp/cmp1000_{NOW:%Y%m%d_%H}'; os.makedirs(CACHE,exist_ok=True)   # 장중 값이 장 마감 뒤에 남지 않게 시간마다 새로 받는다
 AFTER='2026-09-14'
 def get(u,tries=3):
     for i in range(tries):
@@ -53,20 +55,29 @@ def first(s,day):
     k=min((k for k in s if k>=day),default=None)
     if k is None or min(s)>day: raise SystemExit(f'{day} 자료가 없습니다(자료 시작 {min(s)}).')
     return k
-def compare(day,syms):
+def last(s,zone=KST,close='15:35'):
+    """마지막 확정 종가일. 오늘 장이 아직 안 끝났으면 앞 거래일을 쓴다."""
+    n=NOW.astimezone(zone); e=max(s)
+    return max(k for k in s if k<e) if e==n.date().isoformat() and f'{n:%H:%M}'<close else e
+def pair(s,day,**k):
+    a,e=first(s,day),last(s,**k)
+    if a>e: raise SystemExit(f'{day}은 아직 확정된 종가가 없습니다.')
+    return a,e
+def compare(day,syms,base=True):
     R=[]
     t=(D.date.fromisoformat(day)+D.timedelta(1)).isoformat()
     b=json.loads(get(f'https://api.upbit.com/v1/candles/days?market=KRW-BTC&count=1&to={t}T00:00:00Z'))[0]
     assert b['candle_date_time_kst'][:10]==day,b['candle_date_time_kst']
     n=json.loads(get('https://api.upbit.com/v1/ticker?markets=KRW-BTC'))[0]
     R.append(('비트코인',day,b['opening_price'],iso(n['trade_date_kst'])+' '+n['trade_time_kst'][:2]+':'+n['trade_time_kst'][2:4],n['trade_price'],1))
-    s=index('metals/M04020000'); k=first(s,day); e=max(s); R.append(('금 1g',k,s[k],e,s[e],1))
-    s=krx_daily('KOSPI'); k=first(s,day); e=max(s); R.append(('코스피',k,s[k],e,s[e],1))
+    if not base: return [(1000*R[0][4]/R[0][2],)+R[0]]   # 비트코인만
+    s=index('metals/M04020000'); k,e=pair(s,day); R.append(('금 1g',k,s[k],e,s[e],1))
+    s=krx_daily('KOSPI'); k,e=pair(s,day); R.append(('코스피',k,s[k],e,s[e],1))
     for c in syms:
         if c.isdigit():
-            s=krx_daily(c); k=first(s,day); e=max(s); R.append((c,k,krx_close(c,k),e,krx_close(c,e),1))
+            s=krx_daily(c); k,e=pair(s,day); R.append((c,k,krx_close(c,k),e,krx_close(c,e),1))
         else:
-            fx=index('exchange/FX_USDKRW'); s=us_daily(c); k=first(s,day); e=max(s)
+            fx=index('exchange/FX_USDKRW'); s=us_daily(c); k,e=pair(s,day,zone=ZoneInfo('America/New_York'),close='16:05')
             f=lambda d: fx[max(x for x in fx if x<=d)]
             R.append((c,k,s[k],e,s[e],f(e)/f(k)))
     return sorted([(1000*r[4]/r[2]*r[5],)+r for r in R],reverse=True)
