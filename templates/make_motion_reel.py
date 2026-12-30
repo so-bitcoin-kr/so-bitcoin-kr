@@ -1,4 +1,4 @@
-"""모션 강화 음성 해설 릴스 생성기 (2026-12-04 Wonki 님 요청: 포인트마다 움직임, 숫자 카운트, 그래프 하락 모션).
+"""모션 강화 음성 해설 릴스 생성기 (2026-12-04 운영자님 요청: 포인트마다 움직임, 숫자 카운트, 그래프 하락 모션).
 사용: python3 make_motion_reel.py spec.json   (작업 폴더에 v/f1~fN.wav)
 장면 키: eye, eye_big, kw, h, note, sub, art(make_voice_reel의 그림 이름), fx(["shake","flash"]),
         count({"from":59000,"to":50730,"pre":"$","suf":"","dur":0.9,"dec":0}),
