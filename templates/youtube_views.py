@@ -4,6 +4,9 @@
 사용: python3 templates/youtube_views.py
 """
 import re
+import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -11,8 +14,16 @@ URL = "https://www.youtube.com/feeds/videos.xml?channel_id=UCc8j_Me7sB-dBMa6mdjB
 KST = timezone(timedelta(hours=9))
 
 
-def views():
-    xml = urllib.request.urlopen(URL, timeout=20).read().decode("utf-8")
+def views(tries=6):
+    # 피드가 가끔 503을 돌려주므로(12/30 오후 여러 번) 잠시 쉬었다가 다시 받는다
+    for k in range(tries):
+        try:
+            xml = urllib.request.urlopen(URL, timeout=20).read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or k == tries - 1:
+                sys.exit(f"유튜브 피드 응답 {e.code}: 잠시 뒤 다시 실행하거나 크롬으로 유튜브 스튜디오에서 봅니다")
+            time.sleep(10 + 10 * k)
     out = []
     for e in re.findall(r"<entry>.*?</entry>", xml, re.S):
         def pick(p, d="0"):
